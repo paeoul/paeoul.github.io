@@ -10,8 +10,8 @@
   <head>
     <meta charset="UTF-8" />
     <title>DokuSwift: Resistenztabelle</title>
-    <link rel="icon" href="DS_resize.png" type="image/png" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="./assets/DS_resize.png" type="image/png" />
+    <link rel="stylesheet" href="./abs/css/styles.css" />
     <style>
       /* Simple Transition Style for the Container (used for Disease switch only) */
       #table-container {
@@ -129,7 +129,7 @@
 
       <div id="right-sidebar">
         <a class="img-container" href="index.html">
-          <img src="finished_icon.png" alt="DokuSwift Logo" id="logo-img" />
+          <img src="./assets/finished_icon.png" alt="DokuSwift Logo" id="logo-img" />
         </a>
 
         <div id="sidebar-content"></div>
@@ -409,8 +409,8 @@
 
       // Load disease_config and antibiotic_dosing together
       Promise.all([
-        d3.json("disease_config.json"),
-        d3.json("antibiotic_dosing.json"),
+        d3.json("./abs/data/disease_config.json"),
+        d3.json("./abs/data/antibiotic_dosing.json"),
       ]).then(function ([config, dosingData]) {
         diseaseConfig = config;
         antibioticDosingData = dosingData; // global variable
@@ -494,9 +494,9 @@
         currentSeverityImage = null;
 
         const dataPromise = Promise.all([
-          d3.json("antibiotics_data.json"),
-          d3.json("default_prevalence.json"),
-          d3.json("default_focus_antibiotics.json"),
+          d3.json("./abs/data/antibiotics_data.json"),
+          d3.json("./abs/data/default_prevalence.json"),
+          d3.json("./abs/data/default_focus_antibiotics.json"),
         ]);
 
         dataPromise.then(function ([
