@@ -1,0 +1,4 @@
+# Local AI instructions & settings (keep private)
+CLAUDE.local.md
+.claude/
+.DS_Store
