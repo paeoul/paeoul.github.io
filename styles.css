@@ -8,8 +8,8 @@
   --border-subtle: #e2e8f0; /* Slate 200 (For lines and borders) */
 
   /* TEXT */
-  --body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
+  --body-font-family:
+    system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --text-main: #334155; /* Slate 700 (Main Text) */
   --text-muted: #64748b; /* Slate 500 (Labels/Secondary) */
 
@@ -45,7 +45,7 @@ body {
 }
 
 #disclaimer-modal {
-  display: flex; /* <--- HIDDEN WHILE CODING */ /* Flex to center */
+  display: none; /* <--- HIDDEN WHILE CODING */ /* Flex to center */
   position: fixed;
   z-index: 10000; /* Highest priority */
   left: 0;
@@ -64,7 +64,8 @@ body {
   border-radius: 12px;
   max-width: 500px;
   width: 90%;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
     0 10px 10px -5px rgba(0, 0, 0, 0.04);
   text-align: left;
   border-top: 6px solid #ef4444; /* Red Warning Line */
@@ -160,7 +161,8 @@ h1 {
   overflow-y: auto;
   background: var(--bg-card); /* White */
   border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.5);
   color: var(--text-main);
@@ -428,7 +430,9 @@ h1 {
   margin-bottom: 0;
 
   /* THE SMOOTH TRANSITION */
-  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease,
+  transition:
+    max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease,
     margin 0.3s ease;
 }
 
@@ -592,7 +596,10 @@ h1 {
   font-weight: 600;
 
   /* Smooth "SaaS" transitions */
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s,
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s,
     transform 0.1s ease;
   user-select: none;
   outline: none;
@@ -636,7 +643,8 @@ h1 {
   box-sizing: border-box;
   background: var(--bg-card); /* White */
   border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.5);
   color: var(--text-main);
@@ -772,7 +780,9 @@ h1 {
   overflow: hidden;
 
   /* Smooth Slide & Fade */
-  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease,
+  transition:
+    max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease,
     margin-bottom 0.3s ease;
 
   margin-bottom: 0; /* No space when closed */
@@ -819,7 +829,8 @@ h1 {
 
 /* Swatch Colors (Match your Table Cells exactly) */
 .primary-swatch {
-  box-shadow: inset 4px 0 0 0 var(--primary-recommendation-color),
+  box-shadow:
+    inset 4px 0 0 0 var(--primary-recommendation-color),
     inset 0 0 0 1.5px var(--primary-recommendation-color);
   background-color: color-mix(
     in srgb,
@@ -829,7 +840,8 @@ h1 {
 }
 
 .secondary-swatch {
-  box-shadow: inset 4px 0 0 0 var(--secondary-recommendation-color),
+  box-shadow:
+    inset 4px 0 0 0 var(--secondary-recommendation-color),
     inset 0 0 0 1.5px var(--secondary-recommendation-color);
   background-color: color-mix(
     in srgb,
@@ -839,7 +851,8 @@ h1 {
 }
 
 .tertiary-swatch {
-  box-shadow: inset 4px 0 0 0 var(--tertiary-recommendation-color),
+  box-shadow:
+    inset 4px 0 0 0 var(--tertiary-recommendation-color),
     inset 0 0 0 1.5px var(--tertiary-recommendation-color);
   background-color: color-mix(
     in srgb,
@@ -886,7 +899,8 @@ h1 {
   background-color: var(--bg-card);
   border-radius: 12px;
   /* Shared Border/Shadow (Matches sidebars) */
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.5);
   /* --- 3. SAFETY --- */
@@ -1020,7 +1034,8 @@ td.bacterial-group-start {
 /* 1. Bacterium Header (Top) */
 .bacterium-name-hover {
   box-shadow: 
-    /* Left Border */ inset 2px 0 0 0 #000,
+    /* Left Border */
+    inset 2px 0 0 0 #000,
     /* Top Border */ inset 0 2px 0 0 #000,
     /* Right Border */ inset -2px 0 0 0 #000,
     /* The Background Tint (Underneath) */ inset 0 0 0 1000px
@@ -1224,7 +1239,8 @@ tfoot {
 
 /* PRIMARY */
 .primary-recommendation {
-  box-shadow: inset 4px 0 0 0 var(--primary-recommendation-color),
+  box-shadow:
+    inset 4px 0 0 0 var(--primary-recommendation-color),
     /* The Anchor */ inset 0 0 0 1.5px var(--primary-recommendation-color); /* The Frame */
 
   background-color: color-mix(
@@ -1239,7 +1255,8 @@ tfoot {
 
 /* SECONDARY */
 .secondary-recommendation {
-  box-shadow: inset 4px 0 0 0 var(--secondary-recommendation-color),
+  box-shadow:
+    inset 4px 0 0 0 var(--secondary-recommendation-color),
     inset 0 0 0 1.5px var(--secondary-recommendation-color);
 
   background-color: color-mix(
@@ -1254,7 +1271,8 @@ tfoot {
 
 /* TERTIARY */
 .tertiary-recommendation {
-  box-shadow: inset 4px 0 0 0 var(--tertiary-recommendation-color),
+  box-shadow:
+    inset 4px 0 0 0 var(--tertiary-recommendation-color),
     inset 0 0 0 1.5px var(--tertiary-recommendation-color);
 
   background-color: color-mix(
@@ -1326,7 +1344,9 @@ tfoot {
   padding: 0;
   border: 0;
   user-select: none;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 /* The Vertical Separator Line */
@@ -1363,7 +1383,8 @@ tfoot {
 
   /* Subtle border, deep shadow */
   border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 10px 15px -3px rgba(0, 0, 0, 0.1); /* The "Float" effect */
 
   border-radius: 8px;

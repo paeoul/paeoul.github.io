@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <!--
   No License Granted
@@ -190,7 +190,7 @@
 
           // Trigger animations after accept
           const diseaseContainer = document.getElementById(
-            "disease-selection-container"
+            "disease-selection-container",
           );
           if (diseaseContainer) diseaseContainer.classList.add("animated");
           setTimeout(() => {
@@ -372,7 +372,7 @@
 
       function initThreeWayToggle() {
         const radioButtons = document.querySelectorAll(
-          '.three-way-toggle input[type="radio"]'
+          '.three-way-toggle input[type="radio"]',
         );
         radioButtons.forEach((rb) => {
           rb.addEventListener("change", function () {
@@ -386,7 +386,7 @@
       function updateFilterModeOptions() {
         const highFocusRadio = document.getElementById("filterMode2");
         const highFocusLabel = document.querySelector(
-          'label[for="filterMode2"]'
+          'label[for="filterMode2"]',
         );
 
         if (!selectedDisease) {
@@ -659,17 +659,17 @@
             if (val === 0.0) {
               bacteriumHeaderCells[bacterium].classed(
                 "bacterium-low-sensitivity",
-                true
+                true,
               );
             } else if (val === 0.5) {
               bacteriumHeaderCells[bacterium].classed(
                 "bacterium-intermedium-sensitivity",
-                true
+                true,
               );
             } else if (val === 1.0) {
               bacteriumHeaderCells[bacterium].classed(
                 "bacterium-high-sensitivity",
-                true
+                true,
               );
             }
           }
@@ -904,7 +904,7 @@
         // Filter bacteria
         if (selectedDisease) {
           bacteria = bacteria.filter(
-            (bacterium) => bacterium in diseasePrevalenceData
+            (bacterium) => bacterium in diseasePrevalenceData,
           );
         }
 
@@ -971,7 +971,7 @@
         switch (filterMode) {
           case 1: // Fokus
             antibiotics = antibiotics.filter((entry) =>
-              focusAntibioticsData.focus_antibiotics.includes(entry.antibiotic)
+              focusAntibioticsData.focus_antibiotics.includes(entry.antibiotic),
             );
             break;
           case 2: // Empfehlung
@@ -981,8 +981,8 @@
             ) {
               antibiotics = antibiotics.filter((entry) =>
                 highFocusAntibioticsData.high_focus_antibiotics.includes(
-                  entry.antibiotic
-                )
+                  entry.antibiotic,
+                ),
               );
             }
             break;
@@ -1021,7 +1021,7 @@
         //    b. If the result is less than 800px, force it up to 800px.
         const totalBacteriaWidth = Math.max(
           minBacteriaWidth,
-          Math.min(maxBacteriaWidth, availableSpace)
+          Math.min(maxBacteriaWidth, availableSpace),
         );
 
         const bacteriaWidths = {};
@@ -1066,12 +1066,12 @@
           .attr("class", (d, i) =>
             i === 0 || i > 0
               ? "bacteria-group bacterial-group-start"
-              : "bacteria-group"
+              : "bacteria-group",
           )
           .attr("colspan", (d) => d.span)
           .style(
             "background-color",
-            (d) => bacteriaGroupColors[d.group] || "#e2e3e5"
+            (d) => bacteriaGroupColors[d.group] || "#e2e3e5",
           )
           .text((d) => d.group);
 
@@ -1084,11 +1084,11 @@
           .enter()
           .append("th")
           .attr("class", (d) =>
-            d.isGroupStart ? "bacterium bacterial-group-start" : "bacterium"
+            d.isGroupStart ? "bacterium bacterial-group-start" : "bacterium",
           )
           .style(
             "background-color",
-            (d) => bacteriaGroupColors[d.group] || "#f2f2f2"
+            (d) => bacteriaGroupColors[d.group] || "#f2f2f2",
           )
           .text((d) => d.name)
           .each(function (d) {
@@ -1101,7 +1101,7 @@
             const dataCells = dataCellsByBacterium[bacterium];
             if (dataCells)
               dataCells.forEach((cellData) =>
-                cellData.cell.classed("highlighted-column", true)
+                cellData.cell.classed("highlighted-column", true),
               );
             antibiotics.forEach((entry) => {
               const sens = entry.sensitivities
@@ -1125,7 +1125,7 @@
             const dataCells = dataCellsByBacterium[bacterium];
             if (dataCells)
               dataCells.forEach((cellData) =>
-                cellData.cell.classed("highlighted-column", false)
+                cellData.cell.classed("highlighted-column", false),
               );
             antibiotics.forEach((entry) => {
               const abCell = antibioticNameCells[entry.antibiotic];
@@ -1173,17 +1173,17 @@
                   if (sens[b] === 0.0)
                     bacteriumHeaderCells[b].classed(
                       "bacterium-low-sensitivity",
-                      true
+                      true,
                     );
                   else if (sens[b] === 0.5)
                     bacteriumHeaderCells[b].classed(
                       "bacterium-intermedium-sensitivity",
-                      true
+                      true,
                     );
                   else if (sens[b] === 1.0)
                     bacteriumHeaderCells[b].classed(
                       "bacterium-high-sensitivity",
-                      true
+                      true,
                     );
                 }
               }
@@ -1253,7 +1253,7 @@
                 if (antibioticNameCells[d.antibiotic]) {
                   antibioticNameCells[d.antibiotic].classed(
                     "antibiotic-name-hover",
-                    true
+                    true,
                   );
                   // REMOVED: The line that added 'highlighted-row' to the parentNode (TR)
                 }
@@ -1262,7 +1262,7 @@
                 if (bacteriumHeaderCells[d.bacterium])
                   bacteriumHeaderCells[d.bacterium].classed(
                     "bacterium-name-hover",
-                    true
+                    true,
                   );
 
                 // 4. Highlight the Row (Data Cells ONLY)
@@ -1273,7 +1273,7 @@
                 // 5. Highlight the Column
                 if (dataCellsByBacterium[d.bacterium])
                   dataCellsByBacterium[d.bacterium].forEach((c) =>
-                    c.cell.classed("highlighted-column", true)
+                    c.cell.classed("highlighted-column", true),
                   );
               })
               .on("mouseout", function (e, d) {
@@ -1286,7 +1286,7 @@
                 if (antibioticNameCells[d.antibiotic]) {
                   antibioticNameCells[d.antibiotic].classed(
                     "antibiotic-name-hover",
-                    false
+                    false,
                   );
                   // REMOVED: The line that removed 'highlighted-row' from parentNode (TR)
                 }
@@ -1295,7 +1295,7 @@
                 if (bacteriumHeaderCells[d.bacterium])
                   bacteriumHeaderCells[d.bacterium].classed(
                     "bacterium-name-hover",
-                    false
+                    false,
                   );
 
                 // 4. Un-highlight Row
@@ -1306,7 +1306,7 @@
                 // 5. Un-highlight Column
                 if (dataCellsByBacterium[d.bacterium])
                   dataCellsByBacterium[d.bacterium].forEach((c) =>
-                    c.cell.classed("highlighted-column", false)
+                    c.cell.classed("highlighted-column", false),
                   );
               });
 
@@ -1477,7 +1477,7 @@
         // Math.min(1.0, ...) ensures we don't stretch small tables
         let targetZoom = Math.min(
           1.0,
-          (containerRect.width - 32) / naturalTableWidth
+          (containerRect.width - 32) / naturalTableWidth,
         );
 
         // 4. Clamp strictly between 0.25 and 2.0
@@ -1486,8 +1486,8 @@
         // --- TRACKING ---
         console.log(
           `Zoom Level: ${currentZoom.toFixed(2)} (Natural Width: ${Math.round(
-            naturalTableWidth
-          )}px | Container: ${Math.round(containerRect.width)}px)`
+            naturalTableWidth,
+          )}px | Container: ${Math.round(containerRect.width)}px)`,
         );
 
         // 5. Apply the new zoom only once
@@ -1498,7 +1498,7 @@
 
       document.addEventListener("DOMContentLoaded", function () {
         const diseaseContainer = document.getElementById(
-          "disease-selection-container"
+          "disease-selection-container",
         );
         if (diseaseContainer) {
           diseaseContainer.classList.add("animated");
