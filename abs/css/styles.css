@@ -1277,14 +1277,23 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 /* ------------------------------- 8 Therapy panel ------------------------- */
 #right-sidebar {
   grid-area: guide;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
   min-height: 0;
   overflow-y: auto;
-  padding: var(--col-top) var(--pad) var(--pad);
+  padding: var(--col-top) var(--pad) var(--s2);
   border-left: 1px solid var(--line);
 }
 
 #sidebar-content {
+  flex-shrink: 0;
   animation: rise 0.25s ease;
+}
+
+/* Sits at the bottom; follows the text when the panel scrolls */
+#right-sidebar .impressum-link {
+  margin-top: auto;
 }
 
 .guidance-empty {
