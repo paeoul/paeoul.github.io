@@ -16,6 +16,13 @@
   </head>
 
   <body data-mode="overview">
+    <!-- Line icons (Lucide style) -->
+    <svg xmlns="http://www.w3.org/2000/svg" hidden>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="M12 2l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
+      </symbol>
+    </svg>
+
     <div id="disclaimer-modal">
       <div class="disclaimer-content">
         <h2 class="disclaimer-title">⚠️ ACHTUNG: PROTOTYP</h2>
@@ -127,7 +134,8 @@
           </div>
 
           <button type="button" class="tool-button" id="spotlight-btn" aria-pressed="true" title="Nicht markierte Substanzen abblenden" hidden>
-            ★ Hervorheben
+            <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>
+            Hervorheben
           </button>
         </div>
 
