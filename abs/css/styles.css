@@ -295,6 +295,8 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
 }
 
 .impressum-link {
+  align-self: center;
+  flex-shrink: 0;
   color: var(--muted);
   font-size: 12px;
   text-decoration: none;
