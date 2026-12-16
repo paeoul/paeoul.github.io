@@ -1291,9 +1291,9 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   animation: rise 0.25s ease;
 }
 
-/* Einteilung chosen: unfolds from the top, timed like the allergy filter */
+/* Einteilung chosen: unfolds from the top */
 #sidebar-content.unfold {
-  animation: unfold 0.3s ease;
+  animation: unfold 0.55s ease;
 }
 
 @keyframes unfold {
