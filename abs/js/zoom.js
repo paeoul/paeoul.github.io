@@ -100,6 +100,13 @@ function fitTable() {
     const heightFit = (availableHeight - 4) / table.offsetHeight;
     zoom = heightFit >= 0.8 ? Math.min(1.4, heightFit) : 0.9;
 
+    // Keep spare width, otherwise every column sits at the minimum and
+    // the widths no longer show prevalence. Only ever lowers the zoom.
+    if (hasPrevalenceView()) {
+      const widthFit = availableWidth / (fixedWidth + minimumTotal * 1.6);
+      zoom = Math.min(zoom, Math.max(0.9, widthFit));
+    }
+
     const total = Math.max(
       minimumTotal,
       Math.min(1500, Math.floor(availableWidth / zoom - fixedWidth)),
