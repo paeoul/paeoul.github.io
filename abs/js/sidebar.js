@@ -174,9 +174,6 @@ function renderRecommendationTiers(parent, severityLevel, allergyKey) {
   if (!levelData || !levelData[allergyKey]) return;
 
   const wrapper = createElement("section", "rx-list");
-  wrapper.appendChild(
-    createElement("h4", "sidebar-section-header", "In der Tabelle markiert"),
-  );
   parent.appendChild(wrapper);
 
   let total = 0;
