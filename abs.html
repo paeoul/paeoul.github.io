@@ -68,30 +68,30 @@
       <aside id="left-sidebar">
         <div id="severity-container" style="display: none"></div>
 
-        <div class="allergy-toggle-container" id="allergy-toggle-container">
-          <h3 class="sidebar-section-header">Allergie-Filter</h3>
+        <!-- Green: settings that change which antibiotics are shown -->
+        <div class="rail-bottom">
+          <div class="allergy-toggle-container" id="allergy-toggle-container">
+            <h3 class="sidebar-section-header">Allergie-Filter</h3>
 
-          <label class="toggle-container" id="penicillin-toggle-container">
-            <span class="toggle-switch">
-              <input type="checkbox" id="penicillin-toggle" />
-              <span class="toggle-slider"></span>
-            </span>
-            <span class="allergy-toggle-label">nur Penicilline ausblenden</span>
-          </label>
+            <label class="toggle-container" id="penicillin-toggle-container">
+              <span class="toggle-switch">
+                <input type="checkbox" id="penicillin-toggle" />
+                <span class="toggle-slider"></span>
+              </span>
+              <span class="allergy-toggle-label">nur Penicilline ausblenden</span>
+            </label>
 
-          <label class="toggle-container" id="blactam-toggle-container">
-            <span class="toggle-switch">
-              <input type="checkbox" id="blactam-toggle" />
-              <span class="toggle-slider"></span>
-            </span>
-            <span class="allergy-toggle-label">alle ß-Lactame ausblenden</span>
-          </label>
-        </div>
-      </aside>
+            <label class="toggle-container" id="blactam-toggle-container">
+              <span class="toggle-switch">
+                <input type="checkbox" id="blactam-toggle" />
+                <span class="toggle-slider"></span>
+              </span>
+              <span class="allergy-toggle-label">alle ß-Lactame ausblenden</span>
+            </label>
+          </div>
 
-      <main id="header_table_container">
-        <div id="header-container">
           <div id="three-way-toggle-container" style="display: none">
+            <h3 class="sidebar-section-header">Antibiotika-Auswahl</h3>
             <div class="three-way-toggle" role="radiogroup" aria-label="Antibiotika-Auswahl">
               <input type="radio" name="filterMode" id="filterMode0" value="0" />
               <label for="filterMode0">Alle</label>
@@ -103,7 +103,11 @@
               <label for="filterMode2">Empfehlung</label>
             </div>
           </div>
+        </div>
+      </aside>
 
+      <main id="header_table_container">
+        <div id="header-container">
           <div id="search-box">
             <input
               type="search"
