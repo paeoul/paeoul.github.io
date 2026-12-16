@@ -214,7 +214,7 @@ function createRecommendationItem(antibiotic) {
   if (!inData) {
     item.disabled = true;
     item.appendChild(
-      createElement("span", "rx-flag", "nicht in der Tabelle hinterlegt"),
+      createElement("span", "rx-flag", "nicht in Tabelle"),
     );
   }
 

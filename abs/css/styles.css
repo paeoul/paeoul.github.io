@@ -1260,7 +1260,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 
 /* Guideline text stays first, but recedes behind the list */
 .right-sidebar-content {
-  margin-bottom: 28px;
+  margin-bottom: var(--rx-space-group);
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
@@ -1271,11 +1271,17 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   color: var(--ink-2);
 }
 
+/* Spacing grows with window height: tight on laptops, airy on tall screens */
+#sidebar-content {
+  --rx-space-group: clamp(28px, calc(9vh - 62px), 56px);
+  --rx-space-item: clamp(8px, calc(2.2vh - 12px), 16px); /* half the gap */
+}
+
 /* Recommendations: groups set apart by space, no boxes */
 .rx-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--rx-space-group);
 }
 
 .rx-tier {
@@ -1287,7 +1293,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   color: var(--ink-2);
   font-size: 12.5px;
   font-weight: 600;
@@ -1327,7 +1333,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   display: block;
   width: calc(100% - 1px);
   margin-left: 1px;
-  padding: 6px 0 6px 14px;
+  padding: var(--rx-space-item) 0 var(--rx-space-item) 14px;
   border: 0;
   border-left: 2px solid var(--tier);
   border-radius: 0;
@@ -1344,29 +1350,29 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 }
 
 .rx-name {
-  display: block;
   color: var(--ink);
   font-size: 14.5px;
   font-weight: 650;
 }
 
+/* Sits beside the drug name */
 .rx-flag {
   display: inline-block;
-  margin: 2px 0;
-  padding: 1px 6px;
-  border-radius: 5px;
+  margin-left: 8px;
+  padding: 0 6px;
   background: var(--surface-2);
   color: var(--muted);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: 1px;
 }
 
 .rx-dose {
   display: block;
-  margin-top: 1px;
   color: var(--ink-2);
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .rx-dose.is-missing,
