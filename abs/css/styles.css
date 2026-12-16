@@ -29,7 +29,7 @@
   --filter-soft: #e8f6ef;
   --filter-line: #a7dcc4;
 
-  /* Susceptibility: differs in lightness AND symbol, not only in hue */
+  /* Susceptibility: colour only, so keep the three clearly different in lightness */
   --sens-high: #2f9e63;
   --sens-medium: #ffd254;
   --sens-low: #f5b5b0;
@@ -772,17 +772,14 @@ body[data-mode="overview"] #right-sidebar {
 
 .swatch-high {
   background: var(--sens-high);
-  color: #fff;
 }
 
 .swatch-medium {
   background: var(--sens-medium);
-  color: #5a4200;
 }
 
 .swatch-low {
   background: var(--sens-low);
-  color: #8c1d18;
 }
 
 .swatch-unknown {
@@ -954,12 +951,9 @@ td.antibiotic-name {
   opacity: 0.75;
 }
 
-/* Data cells: colour + symbol */
+/* Data cells: colour only */
 td.data-cell {
   cursor: pointer;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1;
   transition: opacity 0.18s;
 }
 
@@ -969,29 +963,14 @@ td.data-cell:hover {
 
 td.sensitivity-high {
   background: var(--sens-high);
-  color: rgba(255, 255, 255, 0.92);
-}
-
-td.sensitivity-high::after {
-  content: "+";
 }
 
 td.sensitivity-medium {
   background: var(--sens-medium);
-  color: #6b4e00;
-}
-
-td.sensitivity-medium::after {
-  content: "±";
 }
 
 td.sensitivity-low {
   background: var(--sens-low);
-  color: #9b2c25;
-}
-
-td.sensitivity-low::after {
-  content: "–";
 }
 
 td.sensitivity-unknown {
