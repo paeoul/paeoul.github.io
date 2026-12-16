@@ -605,7 +605,7 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px 6px;
+  padding: 10px 12px;
 }
 
 #search-box {
@@ -747,8 +747,7 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
   align-items: center;
   gap: 4px 24px;
   min-height: 30px;
-  padding: 2px 14px 6px;
-  border-bottom: 1px solid var(--line);
+  padding: 6px 12px 8px;
 }
 
 .legend-group {
@@ -1724,7 +1723,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 
   #header-container {
-    padding: 6px 10px 4px;
+    padding: 6px 10px;
   }
 
   #table-container td.antibiotic-name {
