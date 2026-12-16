@@ -1,6 +1,6 @@
 // ABS – diagnosis switcher: the title opens a list of all diagnoses.
 
-const OVERVIEW_LABEL = "Übersicht · alle Erreger";
+const OVERVIEW_LABEL = "Übersicht: alle Erreger";
 
 function getDiagnosisOptions() {
   return [...document.querySelectorAll("#diagnosis-menu .diagnosis-option")];
@@ -66,7 +66,7 @@ function handleDiagnosisMenuKey(event) {
   let target = null;
 
   if (event.key === "ArrowDown") target = (current + 1) % options.length;
-  else if (event.key === "ArrowUp") target = (current - 1 + options.length) % options.length;
+  else if (event.key === "ArrowUp") target = (current > 0 ? current : options.length) - 1;
   else if (event.key === "Home") target = 0;
   else if (event.key === "End") target = options.length - 1;
   else if (event.key === "Escape") closeDiagnosisMenu(true);
@@ -98,8 +98,14 @@ function bindDiagnosisMenu() {
   });
 
   menu.addEventListener("keydown", handleDiagnosisMenuKey);
+  // A click on the divider or padding keeps focus, and so the keys, in the list.
+  menu.tabIndex = -1;
 
   document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest(".title-block")) closeDiagnosisMenu();
+  });
+  // Focus moved elsewhere by keyboard, e.g. Cmd/Ctrl+K to the search.
+  document.addEventListener("focusin", (event) => {
     if (!event.target.closest(".title-block")) closeDiagnosisMenu();
   });
 }
