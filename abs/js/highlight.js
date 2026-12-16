@@ -1,13 +1,6 @@
-// ABS – matrix focus (hover preview, click-to-pin) and the readout bar below the matrix.
+// ABS – matrix focus (hover preview, click-to-pin).
 
-const SENSITIVITY_LABELS = {
-  high: "hoch",
-  medium: "mittel",
-  low: "niedrig",
-  unknown: "unbekannt",
-};
-
-// Single mapping from data value to visual class, used by matrix and readout.
+// Single mapping from data value to visual class, used by matrix and search.
 function getSensitivityKey(value) {
   if (value === 1.0) return "high";
   if (value === 0.5) return "medium";
@@ -87,7 +80,6 @@ function renderFocus() {
 
   const focus = pinnedFocus || hoverFocus;
   table.classList.toggle("is-pinned", !!pinnedFocus);
-  renderInspector();
   if (!focus) return;
 
   const { antibiotic, bacterium } = focus;
@@ -135,7 +127,7 @@ function renderFocus() {
   }
 }
 
-// Small DOM helper shared by the readout, therapy panel and search.
+// Small DOM helper shared by the therapy panel and search.
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -157,157 +149,6 @@ function getDoseBodyHtml(antibiotic) {
     title.remove();
   }
   return holder.innerHTML;
-}
-
-function createSensitivityChip(key) {
-  return createElement(
-    "span",
-    `sens-chip swatch-${key}`,
-    `Sensibilität ${SENSITIVITY_LABELS[key]}`,
-  );
-}
-
-function renderInspector() {
-  const inspector = document.getElementById("inspector");
-  const focus = pinnedFocus || hoverFocus;
-  inspector.replaceChildren();
-  inspector.classList.toggle("has-selection", !!focus);
-  inspector.classList.toggle("is-pinned", !!pinnedFocus);
-
-  if (!focus) {
-    const touch = window.matchMedia("(pointer: coarse)").matches;
-    inspector.appendChild(
-      createElement(
-        "p",
-        "inspector-hint",
-        touch
-          ? "Tippen Sie auf eine Zelle, eine Substanz oder einen Erreger."
-          : "Klick auf Zelle, Substanz oder Erreger fixiert die Auswahl",
-      ),
-    );
-    return;
-  }
-
-  const { antibiotic, bacterium } = focus;
-  const body = createElement("div", "inspector-body");
-  inspector.appendChild(body);
-
-  if (antibiotic && bacterium) {
-    const entry = findAntibioticEntryByName(antibiotic);
-    if (!entry) return;
-    const line = createElement("div", "inspector-line");
-    line.append(
-      createElement("strong", "", antibiotic),
-      createElement("span", "inspector-times", "·"),
-      createElement("strong", "", bacterium),
-      createSensitivityChip(getSensitivityKey(entry.sensitivities[bacterium])),
-    );
-    body.appendChild(line);
-  } else if (antibiotic) {
-    renderAntibioticReadout(body, antibiotic);
-  } else if (bacterium) {
-    renderBacteriumReadout(body, bacterium);
-  }
-
-  if (pinnedFocus) {
-    const close = createElement("button", "inspector-close", "×");
-    close.type = "button";
-    close.title = "Auswahl lösen";
-    close.setAttribute("aria-label", "Auswahl lösen");
-    inspector.appendChild(close);
-  }
-}
-
-function renderAntibioticReadout(body, antibiotic) {
-  const entry = findAntibioticEntryByName(antibiotic);
-  if (!entry) return;
-
-  const counts = { high: 0, medium: 0, low: 0, unknown: 0 };
-  globalBacteriaList.forEach((name) => {
-    counts[getSensitivityKey(entry.sensitivities[name])] += 1;
-  });
-
-  const line = createElement("div", "inspector-line");
-  line.append(
-    createElement("strong", "", antibiotic),
-    createElement("span", "inspector-meta", entry.group),
-  );
-  Object.keys(counts).forEach((key) => {
-    if (!counts[key]) return;
-    line.appendChild(
-      createElement(
-        "span",
-        `sens-chip swatch-${key}`,
-        `${SENSITIVITY_LABELS[key]} ${counts[key]}`,
-      ),
-    );
-  });
-  body.appendChild(line);
-
-  // Narrow screens have no popover: show the dosing here once pinned.
-  if (pinnedFocus && isCompactLayout()) {
-    const dose = getDoseBodyHtml(antibiotic);
-    if (dose) {
-      const doseLine = createElement("div", "inspector-dose");
-      doseLine.innerHTML = dose;
-      body.appendChild(doseLine);
-    }
-  }
-}
-
-function renderBacteriumReadout(body, bacterium) {
-  const line = createElement("div", "inspector-line");
-  line.appendChild(createElement("strong", "", bacterium));
-  if (selectedDisease && diseasePrevalenceData[bacterium] !== undefined) {
-    line.appendChild(
-      createElement(
-        "span",
-        "inspector-meta",
-        `Prävalenz ${formatPrevalence(diseasePrevalenceData[bacterium])}`,
-      ),
-    );
-  }
-  body.appendChild(line);
-
-  ["high", "medium"].forEach((key) => {
-    const names = globalAntibioticsList
-      .filter((e) => getSensitivityKey(e.sensitivities[bacterium]) === key)
-      .map((e) => e.antibiotic);
-    const row = createElement("div", "inspector-chips");
-    row.appendChild(
-      createElement("span", `sens-chip swatch-${key}`, SENSITIVITY_LABELS[key]),
-    );
-    if (!names.length) {
-      row.appendChild(createElement("span", "inspector-meta", "–"));
-    }
-    names.forEach((name) => {
-      const chip = createElement("button", "antibiotic-chip", name);
-      chip.type = "button";
-      chip.dataset.antibiotic = name;
-      chip.dataset.bacterium = bacterium;
-      row.appendChild(chip);
-    });
-    body.appendChild(row);
-  });
-}
-
-function bindInspector() {
-  document.getElementById("inspector").addEventListener("click", (event) => {
-    // The click may rebuild the readout; keep outside-click handlers from seeing a detached node.
-    event.stopPropagation();
-    if (event.target.closest(".inspector-close")) {
-      clearPin();
-      return;
-    }
-    const chip = event.target.closest(".antibiotic-chip");
-    if (chip) {
-      pinFocus({
-        antibiotic: chip.dataset.antibiotic,
-        bacterium: chip.dataset.bacterium,
-      });
-      revealInMatrix(pinnedFocus);
-    }
-  });
 }
 
 // Scrolls the matrix so that the selected row / column is visible.

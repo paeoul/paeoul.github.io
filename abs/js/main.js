@@ -13,7 +13,6 @@ function showToast(message) {
 // Static listeners are bound exactly once.
 bindMatrixEvents();
 bindAllergyToggles();
-bindInspector();
 bindTherapyPanel();
 bindImageModal();
 bindZoomControls();

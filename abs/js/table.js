@@ -341,12 +341,14 @@ function activateMatrixElement(element) {
   togglePin(focus);
 
   // Pinning an antibiotic name opens its dosing next to it.
-  if (pinnedFocus && focus.antibiotic && !focus.bacterium && !isCompactLayout()) {
+  if (pinnedFocus && focus.antibiotic && !focus.bacterium) {
     const dose = getDoseForAntibiotic(focus.antibiotic);
     if (dose) {
       const nameCell = element.closest("td.antibiotic-name");
+      // Small screens hide the pill icon on recommended rows.
+      const pill = nameCell.querySelector(".pill-marker");
       showAntibioticTooltip(
-        nameCell.querySelector(".pill-marker") || nameCell,
+        pill && pill.getClientRects().length ? pill : nameCell,
         dose,
       );
     }

@@ -1,4 +1,4 @@
-// ABS – antibiotic dosing popover (wide screens; narrow screens show dosing in the inspector).
+// ABS – antibiotic dosing popover.
 
 function showAntibioticTooltip(referenceElement, text) {
   const tooltip = document.getElementById("antibiotic-tooltip");

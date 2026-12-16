@@ -1,9 +1,9 @@
 /* =========================================================================
    ABS – clinical cockpit
-   1 Tokens & base      5 Legend             9  Therapy panel
-   2 Layout & topbar    6 Matrix             10 Overlays
-   3 Left rail          7 Matrix states      11 Stacked (phone) layout
-   4 Toolbar            8 Readout bar        12 Motion / input type
+   1 Tokens & base      5 Legend             9  Overlays
+   2 Layout & topbar    6 Matrix             10 Stacked (phone) layout
+   3 Left rail          7 Matrix states      11 Motion / input type
+   4 Toolbar            8 Therapy panel
    ========================================================================= */
 
 /* ----------------------------- 1 Tokens & base --------------------------- */
@@ -1194,111 +1194,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   opacity: 0.25;
 }
 
-/* -------------------------------- 8 Readout bar -------------------------- */
-#inspector {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 8px;
-  height: 88px;
-  padding: 5px 12px;
-  overflow: hidden;
-  border-top: 1px solid var(--line);
-}
-
-#inspector.is-pinned {
-  border-top: 3px solid var(--navy);
-}
-
-.inspector-hint {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.inspector-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  max-height: 100%;
-  overflow-y: auto;
-}
-
-.inspector-line,
-.inspector-chips {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 8px;
-}
-
-.inspector-line {
-  flex-wrap: wrap;
-  font-size: 17px;
-}
-
-.inspector-times,
-.inspector-meta {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.inspector-chips {
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.sens-chip {
-  flex-shrink: 0;
-  padding: 1px 9px;
-  border-radius: 99px;
-  font-size: 12.5px;
-  font-weight: 750;
-  white-space: nowrap;
-}
-
-.inspector-chips .sens-chip {
-  min-width: 56px;
-  text-align: center;
-}
-
-.antibiotic-chip {
-  flex-shrink: 0;
-  min-height: 24px;
-  padding: 0 9px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--surface-2);
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.antibiotic-chip:hover {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-}
-
-.inspector-dose {
-  font-size: 13.5px;
-  line-height: 1.4;
-}
-
-.inspector-close {
-  align-self: flex-start;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  border: 0;
-  border-radius: 8px;
-  background: var(--surface-2);
-  font-size: 20px;
-  line-height: 1;
-}
-
-/* ------------------------------- 9 Therapy panel ------------------------- */
+/* ------------------------------- 8 Therapy panel ------------------------- */
 #right-sidebar {
   grid-area: guide;
   min-height: 0;
@@ -1500,7 +1396,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   background: var(--surface-2);
 }
 
-/* --------------------------------- 10 Overlays --------------------------- */
+/* --------------------------------- 9 Overlays --------------------------- */
 #disclaimer-modal {
   display: none; /* <--- HIDDEN WHILE CODING */ /* Flex to center */
   position: fixed;
@@ -1791,30 +1687,13 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
     padding: 6px 10px 4px;
   }
 
-  #inspector {
-    height: 82px;
-    padding-block: 3px;
-  }
-
-  .inspector-line {
-    font-size: 15px;
-  }
-
-  .inspector-body {
-    gap: 2px;
-  }
-
-  .antibiotic-chip {
-    min-height: 22px;
-  }
-
   #table-container td.antibiotic-name {
     height: 24px;
     font-size: 13px;
   }
 }
 
-/* ------------------------- 11 Stacked (phone) layout --------------------- */
+/* ------------------------- 10 Stacked (phone) layout --------------------- */
 /* Keep this query identical to COMPACT_QUERY in zoom.js */
 @media (max-width: 900px), (max-height: 520px) {
   body {
@@ -1970,42 +1849,6 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   .tertiary-recommendation .pill-marker {
     display: none;
   }
-
-  #inspector {
-    height: auto;
-    min-height: 48px;
-  }
-
-  /* The readout follows the finger: docked to the bottom while selected */
-  #inspector.has-selection {
-    position: fixed;
-    z-index: 800;
-    right: 8px;
-    bottom: max(8px, env(safe-area-inset-bottom));
-    left: 8px;
-    max-height: 40dvh;
-    border: 2px solid var(--navy);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.3);
-  }
-
-  .inspector-body {
-    max-height: calc(40dvh - 20px);
-  }
-
-  .inspector-line {
-    font-size: 15px;
-  }
-
-  .antibiotic-chip {
-    min-height: 34px;
-  }
-
-  .inspector-close {
-    width: 40px;
-    height: 40px;
-  }
 }
 
 /* Phone held sideways: shorter pathogen header, taller matrix */
@@ -2028,7 +1871,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 }
 
-/* --------------------------- 12 Motion / input type ---------------------- */
+/* --------------------------- 11 Motion / input type ---------------------- */
 @keyframes rise {
   from {
     opacity: 0;
