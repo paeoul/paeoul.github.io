@@ -838,8 +838,8 @@ table {
 #table-container th,
 #table-container td {
   overflow: hidden;
-  border: 1px solid var(--surface);
-  border-radius: 4px;
+  border: solid var(--surface);
+  border-width: 0 1px 1px 0;
   padding: 0;
   text-align: center;
   text-overflow: ellipsis;
@@ -864,7 +864,6 @@ table {
 #table-container thead th.corner {
   left: 0;
   z-index: 6;
-  border-radius: 0;
   background: var(--surface);
 }
 
@@ -985,12 +984,12 @@ td.sensitivity-unknown {
 
 /* Group separators */
 #table-container tr.antibiotic-group-start td {
-  border-top: 5px solid var(--surface);
+  border-top: 3px solid var(--surface);
 }
 
 #table-container th.bacterial-group-start,
 #table-container td.bacterial-group-start {
-  border-left: 5px solid var(--surface);
+  border-left: 3px solid var(--surface);
 }
 
 /* Group heading rows (narrow layout) */
@@ -1014,7 +1013,6 @@ tr.group-row span {
   z-index: 4;
   height: 34px;
   border-width: 0;
-  border-radius: 0;
   background: var(--surface);
 }
 
@@ -1073,7 +1071,6 @@ tr.group-row span {
   margin-left: -6px;
   padding: 1px 0 1px 4px;
   border: 2px dashed var(--rx-tertiary-line);
-  border-radius: 6px;
 }
 
 .primary-recommendation .ab-inner::after,
@@ -1083,7 +1080,6 @@ tr.group-row span {
   min-width: 22px;
   margin-left: auto;
   padding: 2px 4px;
-  border-radius: 5px;
   text-align: center;
   font: 800 10.5px/1.2 var(--font);
 }
