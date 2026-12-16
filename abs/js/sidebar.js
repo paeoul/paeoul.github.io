@@ -93,13 +93,17 @@ function updateRightSidebar(severityLevel) {
   sidebarContent.html("");
 
   if (!severityLevel || !severityInfoData[severityLevel]) {
-    if (selectedDisease) {
-      const empty = sidebarContent.append("div").attr("class", "guidance-empty");
-      empty.append("strong").text("Einteilung wählen");
-      empty
-        .append("p")
-        .text("Danach erscheinen hier Leitlinientext, Empfehlung und Dosierung.");
-    }
+    const empty = sidebarContent.append("div").attr("class", "guidance-empty");
+    empty
+      .append("strong")
+      .text(selectedDisease ? "Einteilung wählen" : "Diagnose wählen");
+    empty
+      .append("p")
+      .text(
+        selectedDisease
+          ? "Danach erscheinen hier Leitlinientext, Empfehlung und Dosierung."
+          : "Nach Diagnose und Einteilung erscheinen hier Leitlinientext, Empfehlung und Dosierung.",
+      );
     return;
   }
 

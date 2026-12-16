@@ -178,18 +178,6 @@ kbd {
   height: 100dvh;
 }
 
-/* Overview: no therapy panel; the rail keeps the Antibiotika-Auswahl in place */
-body[data-mode="overview"] #dashboard {
-  grid-template-columns: var(--rail-w) minmax(0, 1fr);
-  grid-template-areas:
-    "top top"
-    "rail main";
-}
-
-body[data-mode="overview"] #right-sidebar {
-  display: none;
-}
-
 #topbar,
 #left-sidebar,
 #header_table_container,

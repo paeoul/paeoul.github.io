@@ -8,6 +8,8 @@ const COLUMN_SIZES = {
   compact: { group: 0, antibiotic: 136, minBacterium: 36 },
 };
 
+const MIN_ZOOM = 0.25;
+
 let currentZoom = 1;
 let userZoom = null; // set by +/-; null = fit automatically
 
@@ -113,7 +115,9 @@ function fitTable() {
     );
     const tableWidth = setColumnWidths(table, sizes, total);
     if (tableWidth * zoom > availableWidth) {
-      zoom = Math.max(0.75, availableWidth / tableWidth);
+      // The overview shrinks as a whole; a diagnosis view stays readable and scrolls.
+      const floor = selectedDisease ? 0.75 : MIN_ZOOM;
+      zoom = Math.max(floor, availableWidth / tableWidth);
     }
   }
 
@@ -122,7 +126,7 @@ function fitTable() {
 }
 
 function changeZoom(step) {
-  userZoom = Math.max(0.5, Math.min(2.2, currentZoom + step));
+  userZoom = Math.max(MIN_ZOOM, Math.min(2.2, currentZoom + step));
   currentZoom = userZoom;
   hideAntibioticTooltip();
   applyZoom();
