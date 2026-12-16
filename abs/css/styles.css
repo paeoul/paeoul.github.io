@@ -149,14 +149,19 @@ body[data-mode="overview"] #right-sidebar {
   grid-area: top;
   display: flex;
   align-items: center;
-  gap: 16px;
+  --topbar-gap: 16px;
+  gap: var(--topbar-gap);
   min-width: 0;
   padding: 8px 14px;
 }
 
 .img-container {
   display: flex;
+  justify-content: center;
   flex-shrink: 0;
+  /* Puts the title divider in the middle of the gap between rail and matrix:
+     rail + half the grid gap (4px) - topbar padding (14px) - topbar gap */
+  width: calc(var(--rail-w) - 10px - var(--topbar-gap));
 }
 
 #logo-img {
@@ -1617,7 +1622,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 
   #topbar {
-    gap: 12px;
+    --topbar-gap: 12px;
   }
 
   #legend-strip {
@@ -1660,6 +1665,13 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
     display: none;
   }
 
+  /* Two lines: wins back the room the wider logo column takes from the tabs */
+  .prototype-chip {
+    max-width: 130px;
+    border-radius: 6px;
+    white-space: normal;
+  }
+
   .disease-tab {
     gap: 6px;
     padding: 6px 10px;
@@ -1668,6 +1680,13 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 
   #logo-img {
     width: 96px;
+  }
+}
+
+/* Too narrow to line the divider up without cutting off the tabs */
+@media (min-width: 901px) and (max-width: 1099px) {
+  .img-container {
+    width: auto;
   }
 }
 
@@ -1683,6 +1702,11 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 
   body[data-mode="disease"] .title-block {
     display: none;
+  }
+
+  /* No divider to line up here, so the tabs get the room */
+  body[data-mode="disease"] .img-container {
+    width: auto;
   }
 }
 
@@ -1729,6 +1753,11 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
     flex-wrap: wrap;
     gap: 8px 10px;
     padding: 8px 10px;
+  }
+
+  .img-container,
+  body[data-mode="disease"] .img-container {
+    width: auto;
   }
 
   #logo-img {
