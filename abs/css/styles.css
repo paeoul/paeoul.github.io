@@ -22,7 +22,7 @@
   --alert: #c4123f;
   --alert-soft: #fff0f3;
 
-  /* Antibiotic filters (allergy, Antibiotika-Auswahl): green, never used for recommendations */
+  /* Antibiotic filters (allergy, Antibiotika-Auswahl): green */
   --filter: #059669;
   --filter-strong: #047857; /* white text on it passes WCAG AA */
   --filter-ink: #065f46;
@@ -35,10 +35,11 @@
   --sens-low: #ffb4b4;
   --sens-unknown: #cccccc;
 
-  /* Recommendation tiers: blue family, never confused with susceptibility */
-  --rx-primary: var(--navy);
-  --rx-secondary: #c3d5fb;
-  --rx-tertiary-line: #3565d8;
+  /* Recommendation tiers: traffic-light ranking. Shown as frame + left bar +
+     pale tint and a badge, to set them apart from the plain susceptibility fills. */
+  --rx-primary: #00d26a;
+  --rx-secondary: #eab308;
+  --rx-tertiary: #ea580c;
 
   --radius: 12px;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.06);
@@ -787,18 +788,27 @@ body[data-mode="overview"] #right-sidebar {
 }
 
 .primary-swatch {
-  background: var(--rx-primary);
-  color: #fff;
+  --tier: var(--rx-primary);
 }
 
 .secondary-swatch {
-  background: var(--rx-secondary);
-  color: var(--navy);
+  --tier: var(--rx-secondary);
 }
 
 .tertiary-swatch {
-  border: 2px dashed var(--rx-tertiary-line);
-  color: var(--navy);
+  --tier: var(--rx-tertiary);
+}
+
+/* Same look as a marked antibiotic name in the matrix */
+.primary-swatch,
+.secondary-swatch,
+.tertiary-swatch {
+  background: color-mix(in srgb, var(--tier) 15%, var(--surface));
+  box-shadow:
+    inset 4px 0 0 var(--tier),
+    inset 0 0 0 1.5px var(--tier);
+  padding-left: 4px;
+  color: var(--ink);
 }
 
 /* ---------------------------------- 6 Matrix ----------------------------- */
@@ -1039,25 +1049,28 @@ tr.group-row span {
    Order matters: if the data lists a drug in two tiers, the later rule wins
    (tertiary over secondary over primary). */
 #table-container td.primary-recommendation {
-  background-color: var(--rx-primary);
-  color: #fff;
+  --tier: var(--rx-primary);
 }
 
 #table-container td.secondary-recommendation {
-  background-color: var(--rx-secondary);
-  color: var(--navy);
+  --tier: var(--rx-secondary);
 }
 
 #table-container td.tertiary-recommendation {
-  background-color: var(--surface);
-  color: var(--navy);
-  box-shadow: none;
+  --tier: var(--rx-tertiary);
 }
 
-.tertiary-recommendation .ab-inner {
-  margin-left: -6px;
-  padding: 1px 0 1px 4px;
-  border: 2px dashed var(--rx-tertiary-line);
+/* Tint is mixed with white, not transparent: the column is sticky */
+#table-container
+  td:is(
+    .primary-recommendation,
+    .secondary-recommendation,
+    .tertiary-recommendation
+  ) {
+  background-color: color-mix(in srgb, var(--tier) 15%, var(--surface));
+  box-shadow:
+    inset 4px 0 0 var(--tier),
+    inset 0 0 0 1.5px var(--tier);
 }
 
 .primary-recommendation .ab-inner::after,
@@ -1069,25 +1082,20 @@ tr.group-row span {
   padding: 2px 4px;
   text-align: center;
   font: 800 10.5px/1.2 var(--font);
+  background: var(--tier);
+  color: var(--ink);
 }
 
 .primary-recommendation .ab-inner::after {
   content: "★";
-  background: #fff;
-  color: var(--navy);
 }
 
 .secondary-recommendation .ab-inner::after {
   content: "A1";
-  background: var(--navy);
-  color: #fff;
 }
 
 .tertiary-recommendation .ab-inner::after {
   content: "A2";
-  margin-right: 1px;
-  background: var(--brand-soft);
-  color: var(--navy);
 }
 
 /* Spotlight: fade antibiotics without a mark */
@@ -1116,6 +1124,18 @@ th.bacterium-name-hover {
 
 #table-container td.antibiotic-name-hover {
   box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* A marked name keeps its coloured bar inside the hover / pin frame */
+#table-container
+  td:is(
+    .primary-recommendation,
+    .secondary-recommendation,
+    .tertiary-recommendation
+  ).antibiotic-name-hover {
+  box-shadow:
+    inset 4px 0 0 var(--tier),
+    inset 0 0 0 2px var(--ink);
 }
 
 td.highlighted-row,
@@ -1161,6 +1181,17 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 #table-container .antibiotic-unknown-sensitivity {
   color: var(--ink);
   background-color: var(--sens-unknown) !important;
+}
+
+/* While names show sensitivity, drop the tier frame (the badge stays) */
+#table-container
+  td:is(
+    .antibiotic-low-sensitivity,
+    .antibiotic-intermedium-sensitivity,
+    .antibiotic-high-sensitivity,
+    .antibiotic-unknown-sensitivity
+  ) {
+  box-shadow: none;
 }
 
 /* Live search */
@@ -1270,19 +1301,21 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   font-size: 11px;
 }
 
-.tier-primary .rx-badge {
-  background: var(--rx-primary);
-  color: #fff;
+.tier-primary {
+  --tier: var(--rx-primary);
 }
 
-.tier-secondary .rx-badge {
-  background: var(--rx-secondary);
-  color: var(--navy);
+.tier-secondary {
+  --tier: var(--rx-secondary);
 }
 
-.tier-tertiary .rx-badge {
-  border: 2px dashed var(--rx-tertiary-line);
-  color: var(--navy);
+.tier-tertiary {
+  --tier: var(--rx-tertiary);
+}
+
+.rx-tier .rx-badge {
+  background: var(--tier);
+  color: var(--ink);
 }
 
 .rx-item {
@@ -1290,19 +1323,10 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   width: 100%;
   padding: 9px 11px;
   border: 1px solid var(--line);
-  border-left: 5px solid var(--rx-primary);
+  border-left: 5px solid var(--tier);
   border-radius: 9px;
   background: var(--surface);
   text-align: left;
-}
-
-.tier-secondary .rx-item {
-  border-left-color: #7fa3f0;
-}
-
-.tier-tertiary .rx-item {
-  border-left-style: dashed;
-  border-left-color: var(--rx-tertiary-line);
 }
 
 .rx-item:hover:not(:disabled) {
