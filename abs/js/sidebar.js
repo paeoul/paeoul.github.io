@@ -95,7 +95,7 @@ function updateRightSidebar(severityLevel) {
   if (!severityLevel || !severityInfoData[severityLevel]) {
     if (selectedDisease) {
       const empty = sidebarContent.append("div").attr("class", "guidance-empty");
-      empty.append("strong").text("Patientengruppe wählen");
+      empty.append("strong").text("Einteilung wählen");
       empty
         .append("p")
         .text("Danach erscheinen hier Leitlinientext, Empfehlung und Dosierung.");
