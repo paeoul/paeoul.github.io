@@ -764,10 +764,10 @@ body[data-mode="overview"] #right-sidebar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 22px;
-  height: 17px;
-  border-radius: 4px;
-  font: 800 11px/1 var(--font);
+  height: 14px;
+  font: 500 9px/1 var(--font);
 }
 
 .swatch-high {
@@ -807,7 +807,7 @@ body[data-mode="overview"] #right-sidebar {
   box-shadow:
     inset 4px 0 0 var(--tier),
     inset 0 0 0 1.5px var(--tier);
-  padding-left: 4px;
+  padding-left: 2.5px; /* centres the label between bar and frame */
   color: var(--ink);
 }
 
@@ -1076,12 +1076,14 @@ tr.group-row span {
 .primary-recommendation .ab-inner::after,
 .secondary-recommendation .ab-inner::after,
 .tertiary-recommendation .ab-inner::after {
+  display: inline-flex;
   flex-shrink: 0;
-  min-width: 22px;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 16px;
   margin-left: auto;
-  padding: 2px 4px;
-  text-align: center;
-  font: 800 10.5px/1.2 var(--font);
+  font: 500 10px/1 var(--font);
   background: var(--tier);
   color: var(--ink);
 }
@@ -1207,13 +1209,31 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 /* ------------------------------- 8 Therapy panel ------------------------- */
 #right-sidebar {
   grid-area: guide;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
-  overflow-y: auto;
   padding: 16px;
 }
 
+/* The panel scrolls; the legend below it stays in view */
 #sidebar-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   animation: rise 0.25s ease;
+}
+
+#right-sidebar .legend-item {
+  gap: 10px;
+}
+
+#right-sidebar .legend-container {
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
 .guidance-empty {
@@ -1294,11 +1314,11 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 
 .rx-badge {
   display: inline-flex;
+  align-items: center;
   justify-content: center;
-  min-width: 26px;
-  padding: 2px 5px;
-  border-radius: 6px;
-  font-size: 11px;
+  width: 24px;
+  height: 16px;
+  font: 500 10px/1 var(--font);
 }
 
 .tier-primary {
@@ -1762,8 +1782,11 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 
   #right-sidebar {
-    overflow: visible;
     padding: 12px;
+  }
+
+  #sidebar-content {
+    overflow: visible;
   }
 
   #header-container {
@@ -1846,9 +1869,9 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   .primary-recommendation .ab-inner::after,
   .secondary-recommendation .ab-inner::after,
   .tertiary-recommendation .ab-inner::after {
-    min-width: 17px;
-    padding: 1px 2px;
-    font-size: 9.5px;
+    width: 17px;
+    height: 14px;
+    font-size: 9px;
   }
 
   .primary-recommendation .pill-marker,
