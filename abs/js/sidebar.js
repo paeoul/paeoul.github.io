@@ -146,6 +146,7 @@ function updateRightSidebar(severityLevel) {
     .html(info.content);
 
   renderRecommendationTiers(sidebarContent.node(), severityLevel, allergyKey);
+  markPinnedEntry();
 
   if (info.image) {
     sidebarContent
@@ -242,12 +243,31 @@ function createRecommendationItem(antibiotic) {
   return item;
 }
 
-// Clicking a panel entry pins the antibiotic in the matrix.
+// Keeps the panel entry of a pinned antibiotic marked, also after a re-render.
+function markPinnedEntry() {
+  document.querySelectorAll("#sidebar-content .rx-item").forEach((item) => {
+    const antibiotic = item.dataset.antibiotic;
+    const pinned = isSameFocus(pinnedFocus, { antibiotic });
+    item.classList.toggle("is-pinned", pinned);
+    item.setAttribute("aria-pressed", String(pinned));
+  });
+}
+
+// Clicking a panel entry pins the antibiotic in the matrix; again releases it.
 function bindTherapyPanel() {
   document.getElementById("sidebar-content").addEventListener("click", (event) => {
-    event.stopPropagation();
     const item = event.target.closest(".rx-item");
-    if (item) showAntibioticInMatrix(item.dataset.antibiotic);
+    if (!item) return;
+    const antibiotic = item.dataset.antibiotic;
+    if (isSameFocus(pinnedFocus, { antibiotic })) clearPin();
+    else showAntibioticInMatrix(antibiotic);
+  });
+
+  // A click on empty sidebar space releases the pin; controls keep it.
+  ["left-sidebar", "right-sidebar"].forEach((id) => {
+    document.getElementById(id).addEventListener("click", (event) => {
+      if (!event.target.closest("button, a, input, label")) clearPin();
+    });
   });
 }
 

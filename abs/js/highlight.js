@@ -71,6 +71,7 @@ function clearPin() {
 
 // Applies all highlight classes for the pinned (or hovered) selection.
 function renderFocus() {
+  markPinnedEntry();
   const table = document.querySelector("#table-container table");
   if (!table) return;
 

@@ -1443,7 +1443,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   display: block;
   width: calc(100% - 1px);
   margin-left: 1px;
-  padding: var(--rx-space-item) 0 var(--rx-space-item) var(--s3);
+  padding: var(--rx-space-item) var(--s2) var(--rx-space-item) var(--s3);
   border: 0;
   border-left: 2px solid var(--tier);
   border-radius: 0; /* a button, but the rank line stays straight */
@@ -1451,8 +1451,13 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   text-align: left;
 }
 
-.rx-item:hover:not(:disabled) .rx-name {
+.rx-item:hover:not(:disabled) .rx-name,
+.rx-item.is-pinned .rx-name {
   color: var(--brand);
+}
+
+.rx-item.is-pinned {
+  background: var(--brand-soft);
 }
 
 .rx-item:disabled {
