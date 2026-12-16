@@ -3,7 +3,7 @@
     "no_penicillin_allergy": {
       "primary_recommendation": ["Amoxicillin"],
       "secondary_recommendation": [
-        "Doxycycline",
+        "Doxycyclin",
         "Azithromycin",
         "Clarithromycin"
       ],
@@ -11,7 +11,7 @@
     },
     "penicillin_allergy": {
       "primary_recommendation": [
-        "Doxycycline",
+        "Doxycyclin",
         "Azithromycin",
         "Clarithromycin"
       ],
@@ -20,7 +20,7 @@
     },
     "b_lactam_allergy": {
       "primary_recommendation": [
-        "Doxycycline",
+        "Doxycyclin",
         "Azithromycin",
         "Clarithromycin"
       ],
@@ -35,7 +35,7 @@
   "Mittelschwere Pneumonie": {
     "no_penicillin_allergy": {
       "primary_recommendation": [
-        "Ampicillin Sulbactam",
+        "Ampicillin/Sulbactam",
         "Cefuroxim",
         "Ceftriaxon",
         "Cefotaxim"
@@ -59,7 +59,7 @@
   "Schwere Pneumonie": {
     "no_penicillin_allergy": {
       "primary_recommendation": [
-        "Piperacillin Tazobactam",
+        "Piperacillin/Tazobactam",
         "Ceftriaxon",
         "Cefotaxim"
       ],

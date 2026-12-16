@@ -479,7 +479,7 @@
       "Streptococcus pneumoniae": 1.0,
       "Streptococcus pyogenes": 1.0
     },
-    "Ampicillin Sulbactam": {
+    "Ampicillin/Sulbactam": {
       "Acinetobacter spp.": 0.5,
       "Bacteroides spp.": 1.0,
       "Chlamydophila pneumoniae": 0.0,
@@ -572,7 +572,7 @@
       "Streptococcus pneumoniae": 1.0,
       "Streptococcus pyogenes": 1.0
     },
-    "Piperacillin Tazobactam": {
+    "Piperacillin/Tazobactam": {
       "Acinetobacter spp.": 0.5,
       "Bacteroides spp.": 1.0,
       "Chlamydophila pneumoniae": 0.0,
@@ -658,7 +658,7 @@
       "Serratia spp.": 1.0,
       "Staphylococcus saprophyticus": 1.0
     },
-    "Cotrimoxazole": {
+    "Cotrimoxazol": {
       "Acinetobacter spp.": 0.5,
       "Bacteroides spp.": 0.0,
       "Chlamydophila pneumoniae": 0.0,
@@ -689,7 +689,7 @@
       "Streptococcus pneumoniae": 0.5,
       "Streptococcus pyogenes": 0.5
     },
-    "Doxycycline": {
+    "Doxycyclin": {
       "Acinetobacter spp.": 0.0,
       "Bacteroides spp.": 0.5,
       "Chlamydophila pneumoniae": 1.0,
@@ -814,7 +814,7 @@
       "Streptococcus pneumoniae": 1.0,
       "Streptococcus pyogenes": 1.0
     },
-    "Metronidazole": {
+    "Metronidazol": {
       "Acinetobacter spp.": 0.0,
       "Bacteroides spp.": 1.0,
       "Chlamydophila pneumoniae": 0.0,
@@ -887,7 +887,7 @@
       "Streptococcus pneumoniae": 0.0,
       "Streptococcus pyogenes": 0.0
     },
-    "Tigecycline": {
+    "Tigecyclin": {
       "Acinetobacter spp.": 0.0,
       "Bacteroides spp.": 1.0,
       "Chlamydophila pneumoniae": 1.0,

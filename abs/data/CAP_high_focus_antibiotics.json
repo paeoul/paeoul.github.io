@@ -1,16 +1,16 @@
 {
   "high_focus_antibiotics": [
     "Amoxicillin",
-    "Doxycycline",
+    "Doxycyclin",
     "Azithromycin",
     "Clarithromycin",
     "Moxifloxacin",
     "Levofloxacin",
-    "Ampicillin Sulbactam",
+    "Ampicillin/Sulbactam",
     "Cefuroxim",
     "Ceftriaxon",
     "Cefotaxim",
-    "Piperacillin Tazobactam",
+    "Piperacillin/Tazobactam",
     "Meropenem"
   ]
 }

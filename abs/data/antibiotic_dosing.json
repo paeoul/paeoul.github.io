@@ -47,9 +47,9 @@
     "default": "<span class='antibiotic-dosing-name'>Amoxicillin</span><br/>1 g p.o. 1-1-1",
     "Ambulant erworbene Pneumonie": "<span class='antibiotic-dosing-name'>Amoxicillin</span><br/>1 g p.o. 1-1-1 (<70 kg: 750 mg) für 5-7d,<br/>bei GFR&lt;30 ml/min: Dosisreduktion"
   },
-  "Doxycycline": {
-    "default": "<span class='antibiotic-dosing-name'>Doxycycline</span><br/>200 mg p.o. 1-0-0",
-    "Ambulant erworbene Pneumonie": "<span class='antibiotic-dosing-name'>Doxycycline</span><br/>200 mg (bei <70 kg ab Tag 2 100 mg) p.o. 1-0-0 für 5–7d"
+  "Doxycyclin": {
+    "default": "<span class='antibiotic-dosing-name'>Doxycyclin</span><br/>200 mg p.o. 1-0-0",
+    "Ambulant erworbene Pneumonie": "<span class='antibiotic-dosing-name'>Doxycyclin</span><br/>200 mg (bei <70 kg ab Tag 2 100 mg) p.o. 1-0-0 für 5–7d"
   },
   "Azithromycin": {
     "default": "<span class='antibiotic-dosing-name'>Azithromycin</span><br/>500 mg p.o. 1-0-0",
@@ -63,13 +63,13 @@
     "default": "<span class='antibiotic-dosing-name'>Moxifloxacin</span><br/>400 mg p.o. 1-0-0",
     "Ambulant erworbene Pneumonie": "<span class='antibiotic-dosing-name'>Moxifloxacin</span><br/>400 mg p.o. 1-0-0 für 5-7d"
   },
-  "Ampicillin Sulbactam": {
-    "default": "<span class='antibiotic-dosing-name'>Ampicillin Sulbactam</span><br/>3 g i.v. 1-1-1",
-    "Ambulant erworbene Pneumonie": "<span class='antibiotic-dosing-name'>Ampicillin Sulbactam</span><br/>2/1 g i.v. 1-1-1 für 5–7 Tage, bei GFR&lt;30 ml/min: Dosisreduktion"
+  "Ampicillin/Sulbactam": {
+    "default": "<span class='antibiotic-dosing-name'>Ampicillin/Sulbactam</span><br/>3 g i.v. 1-1-1",
+    "Ambulant erworbene Pneumonie": "<span class='antibiotic-dosing-name'>Ampicillin/Sulbactam</span><br/>2/1 g i.v. 1-1-1 für 5–7 Tage, bei GFR&lt;30 ml/min: Dosisreduktion"
   },
-  "Piperacillin Tazobactam": {
-    "default": "<span class='antibiotic-dosing-name'>Piperacillin Tazobactam</span><br/>4.5 g i.v. 1-1-1",
-    "Ambulant erworbene Pneumonie": "<span class='antibiotic-dosing-name'>Piperacillin Tazobactam</span><br/>4/0.5 g i.v. 3-4x/d für 8–15 Tage,<br/>ab GFR&lt; 40 mL/min: max. 3×/d,<br/>ab GFR&lt; 20 mL/min: max. 2×/d"
+  "Piperacillin/Tazobactam": {
+    "default": "<span class='antibiotic-dosing-name'>Piperacillin/Tazobactam</span><br/>4.5 g i.v. 1-1-1",
+    "Ambulant erworbene Pneumonie": "<span class='antibiotic-dosing-name'>Piperacillin/Tazobactam</span><br/>4/0.5 g i.v. 3-4x/d für 8–15 Tage,<br/>ab GFR&lt; 40 mL/min: max. 3×/d,<br/>ab GFR&lt; 20 mL/min: max. 2×/d"
   },
   "Meropenem": {
     "default": "<span class='antibiotic-dosing-name'>Meropenem</span><br/>1 g i.v. 1-1-1",
