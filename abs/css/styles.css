@@ -892,7 +892,7 @@ th.bacterium {
   white-space: normal;
   overflow-wrap: anywhere;
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 400;
   line-height: 1.12;
   text-align: left;
 }
@@ -921,7 +921,7 @@ td.antibiotic-name {
   background-color: var(--group-color);
   cursor: pointer;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 400;
 }
 
 .ab-inner {
@@ -1111,7 +1111,6 @@ table.spotlight tbody tr:not(.is-recommended) td.data-cell {
 table.spotlight tbody tr:not(.is-recommended) td.antibiotic-name {
   background-color: var(--surface-2);
   color: #7b889c;
-  font-weight: 500;
 }
 
 table.spotlight
@@ -1119,7 +1118,6 @@ table.spotlight
   tr:not(.is-recommended)
   td.antibiotic-name.antibiotic-name-hover {
   color: var(--ink);
-  font-weight: 700;
 }
 
 /* Hover and pinned selection */
