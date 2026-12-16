@@ -17,6 +17,7 @@ bindTherapyPanel();
 bindImageModal();
 bindZoomControls();
 bindSearch();
+bindDiagnosisMenu();
 bindKeyboard();
 observeMatrixSize();
 

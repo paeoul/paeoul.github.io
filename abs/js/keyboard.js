@@ -16,7 +16,8 @@ function toggleFullscreen() {
 
 // Esc closes the topmost thing first.
 function handleEscape() {
-  if (isHelpOpen()) setHelpOpen(false);
+  if (isDiagnosisMenuOpen()) closeDiagnosisMenu(true);
+  else if (isHelpOpen()) setHelpOpen(false);
   else if (isSeverityImageOpen()) closeSeverityImage();
   else if (document.getElementById("search-input").value) clearSearch();
   else if (pinnedFocus || isAntibioticTooltipVisible()) clearPin();
@@ -46,6 +47,8 @@ function handleShortcut(event) {
     return;
   }
   if (event.target === searchInput) return;
+  // The open diagnosis list handles its own keys.
+  if (isDiagnosisMenuOpen()) return;
 
   if (event.key === "?") {
     setHelpOpen(!isHelpOpen());
@@ -57,9 +60,10 @@ function handleShortcut(event) {
   const key = event.key.toLowerCase();
 
   if (/^[0-9]$/.test(key)) {
-    const tabs = document.querySelectorAll(".disease-tab");
-    const tab = tabs[Number(key)];
-    if (tab) tab.click();
+    const option = getDiagnosisOptions()[Number(key)];
+    if (option) option.click();
+  } else if (key === "d") {
+    toggleDiagnosisMenu();
   } else if (SEVERITY_KEYS.includes(key.toUpperCase())) {
     const level = severityLevels[SEVERITY_KEYS.indexOf(key.toUpperCase())];
     if (selectedDisease && level) selectSeverity(level);

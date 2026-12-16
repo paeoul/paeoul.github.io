@@ -302,6 +302,8 @@ function bindImageModal() {
 }
 
 function updateHeader() {
-  const header = d3.select("#dynamic-header");
-  header.text(selectedDisease || "Antibiotikaresistenztabelle");
+  document.getElementById("dynamic-header").textContent = selectedDisease || OVERVIEW_LABEL;
+  document.getElementById("diagnosis-label").textContent = selectedDisease
+    ? "Diagnose"
+    : "Diagnose wählen";
 }

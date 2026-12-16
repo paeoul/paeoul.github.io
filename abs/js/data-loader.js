@@ -1,26 +1,10 @@
-// ABS – disease tabs and data loading.
+// ABS – diagnosis selection and data loading.
 
 let loadSequence = 0; // only the newest request may update the screen
 let requestedDisease;
 
 function initializeDiseaseSelector(config) {
-  const entries = [
-    { value: "", label: "Übersicht" },
-    ...Object.keys(config).map((name) => ({ value: name, label: name })),
-  ];
-
-  const tabs = d3
-    .select("#disease-tabs")
-    .selectAll("button.disease-tab")
-    .data(entries)
-    .enter()
-    .append("button")
-    .attr("type", "button")
-    .attr("class", "disease-tab")
-    .attr("data-disease", (d) => d.value)
-    .on("click", (event, d) => switchDisease(d.value || null));
-
-  tabs.append("span").text((d) => d.label);
+  buildDiagnosisMenu(config);
 
   initThreeWayToggle();
   document.getElementById("three-way-toggle-container").style.display =
@@ -30,28 +14,12 @@ function initializeDiseaseSelector(config) {
   switchDisease(null, false);
 }
 
-function markActiveDiseaseTab(disease) {
-  document.querySelectorAll(".disease-tab").forEach((tab) => {
-    const active = tab.dataset.disease === (disease || "");
-    tab.classList.toggle("active", active);
-    tab.setAttribute("aria-pressed", String(active));
-    if (active) {
-      // Keep the active tab visible in the scrollable row on phones.
-      const row = tab.parentElement;
-      row.scrollTo({
-        left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2,
-        behavior: "smooth",
-      });
-    }
-  });
-}
-
 // Loads a diagnosis (null = overview). Resolves true once it is on screen.
 function switchDisease(disease, animate = true) {
   if (disease === requestedDisease) return Promise.resolve(false);
   requestedDisease = disease;
   const sequence = ++loadSequence;
-  markActiveDiseaseTab(disease);
+  markActiveDiagnosis(disease);
 
   const container = d3.select("#table-container");
   if (animate) container.classed("fade-out", true);
@@ -71,7 +39,7 @@ function switchDisease(disease, animate = true) {
       console.error(error);
       showToast("Daten konnten nicht geladen werden. Bitte erneut versuchen.");
       requestedDisease = selectedDisease;
-      markActiveDiseaseTab(selectedDisease);
+      markActiveDiagnosis(selectedDisease);
       container.classed("fade-out", false);
       return false;
     });

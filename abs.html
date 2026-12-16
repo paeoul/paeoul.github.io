@@ -19,7 +19,9 @@
     <!-- Line icons (Lucide style) -->
     <svg xmlns="http://www.w3.org/2000/svg" hidden>
       <symbol id="i-star" viewBox="0 0 24 24">
-        <path d="M12 2l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
+        <path
+          d="M12 2l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"
+        />
       </symbol>
     </svg>
 
@@ -55,23 +57,61 @@
         <!-- Logo cell: as wide as the left rail -->
         <div class="brand-block">
           <a class="img-container" href="index.html">
-            <img src="./assets/finished_icon.png" alt="DokuSwift Logo" id="logo-img" />
+            <img
+              src="./assets/finished_icon.png"
+              alt="DokuSwift Logo"
+              id="logo-img"
+            />
           </a>
           <span class="prototype-chip">Prototyp · kein Medizinprodukt</span>
         </div>
 
+        <!-- The title is the diagnosis switcher -->
         <div class="title-block">
-          <h1 id="dynamic-header">Antibiotikaresistenztabelle</h1>
+          <h1>
+            <button
+              type="button"
+              id="diagnosis-button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="diagnosis-menu"
+            >
+              <span class="switcher-label" id="diagnosis-label"
+                >Diagnose wählen</span
+              >
+              <span class="switcher-row">
+                <span id="dynamic-header">Übersicht: alle Erreger</span>
+                <span class="switcher-chevron" aria-hidden="true">▾</span>
+              </span>
+            </button>
+          </h1>
+          <div
+            id="diagnosis-menu"
+            role="listbox"
+            aria-label="Diagnose"
+            hidden
+          ></div>
         </div>
 
-        <nav id="disease-selection-container" aria-label="Diagnose">
-          <span class="diagnose-cue">Diagnose wählen ▸</span>
-          <div id="disease-tabs"></div>
-        </nav>
-
         <div class="topbar-actions">
-          <button type="button" class="icon-button" id="help-btn" title="Tastenkürzel" aria-label="Tastenkürzel">?</button>
-          <button type="button" class="icon-button" id="fullscreen-btn" title="Vollbild" aria-label="Vollbild">⛶</button>
+          <button
+            type="button"
+            class="icon-button"
+            id="help-btn"
+            title="Tastenkürzel"
+            aria-label="Tastenkürzel"
+          >
+            ?
+          </button>
+          <button
+            type="button"
+            class="icon-button"
+            id="fullscreen-btn"
+            title="Vollbild"
+            aria-label="Vollbild"
+          >
+            ⛶
+          </button>
         </div>
       </header>
 
@@ -88,7 +128,9 @@
                 <input type="checkbox" id="penicillin-toggle" />
                 <span class="toggle-slider"></span>
               </span>
-              <span class="allergy-toggle-label">nur Penicilline ausblenden</span>
+              <span class="allergy-toggle-label"
+                >nur Penicilline ausblenden</span
+              >
             </label>
 
             <label class="toggle-container" id="blactam-toggle-container">
@@ -96,20 +138,42 @@
                 <input type="checkbox" id="blactam-toggle" />
                 <span class="toggle-slider"></span>
               </span>
-              <span class="allergy-toggle-label">alle ß-Lactame ausblenden</span>
+              <span class="allergy-toggle-label"
+                >alle ß-Lactame ausblenden</span
+              >
             </label>
           </div>
 
           <div id="three-way-toggle-container" style="display: none">
             <h3 class="sidebar-section-header">Antibiotika-Auswahl</h3>
-            <div class="three-way-toggle" role="radiogroup" aria-label="Antibiotika-Auswahl">
-              <input type="radio" name="filterMode" id="filterMode0" value="0" />
+            <div
+              class="three-way-toggle"
+              role="radiogroup"
+              aria-label="Antibiotika-Auswahl"
+            >
+              <input
+                type="radio"
+                name="filterMode"
+                id="filterMode0"
+                value="0"
+              />
               <label for="filterMode0">Alle</label>
 
-              <input type="radio" name="filterMode" id="filterMode1" value="1" checked />
+              <input
+                type="radio"
+                name="filterMode"
+                id="filterMode1"
+                value="1"
+                checked
+              />
               <label for="filterMode1">Fokus</label>
 
-              <input type="radio" name="filterMode" id="filterMode2" value="2" />
+              <input
+                type="radio"
+                name="filterMode"
+                id="filterMode2"
+                value="2"
+              />
               <label for="filterMode2">Empfehlung</label>
             </div>
           </div>
@@ -131,7 +195,14 @@
             <div id="search-results" role="listbox" hidden></div>
           </div>
 
-          <button type="button" class="tool-button" id="spotlight-btn" aria-pressed="true" title="Nicht markierte Substanzen abblenden" hidden>
+          <button
+            type="button"
+            class="tool-button"
+            id="spotlight-btn"
+            aria-pressed="true"
+            title="Nicht markierte Substanzen abblenden"
+            hidden
+          >
             <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>
             Hervorheben
           </button>
@@ -142,16 +213,40 @@
         <div id="legend-strip">
           <div class="legend-group">
             <span class="legend-header">Sensibilität</span>
-            <span class="legend-item"><i class="legend-swatch swatch-high"></i>hoch</span>
-            <span class="legend-item"><i class="legend-swatch swatch-medium"></i>mittel</span>
-            <span class="legend-item"><i class="legend-swatch swatch-low"></i>niedrig</span>
-            <span class="legend-item"><i class="legend-swatch swatch-unknown"></i>unbekannt</span>
+            <span class="legend-item"
+              ><i class="legend-swatch swatch-high"></i>hoch</span
+            >
+            <span class="legend-item"
+              ><i class="legend-swatch swatch-medium"></i>mittel</span
+            >
+            <span class="legend-item"
+              ><i class="legend-swatch swatch-low"></i>niedrig</span
+            >
+            <span class="legend-item"
+              ><i class="legend-swatch swatch-unknown"></i>unbekannt</span
+            >
           </div>
 
           <div class="zoom-buttons">
-            <button type="button" id="zoom-out" title="Verkleinern" aria-label="Verkleinern">–</button>
-            <button type="button" id="zoom-reset" title="An Fenster anpassen">100%</button>
-            <button type="button" id="zoom-in" title="Vergrößern" aria-label="Vergrößern">+</button>
+            <button
+              type="button"
+              id="zoom-out"
+              title="Verkleinern"
+              aria-label="Verkleinern"
+            >
+              –
+            </button>
+            <button type="button" id="zoom-reset" title="An Fenster anpassen">
+              100%
+            </button>
+            <button
+              type="button"
+              id="zoom-in"
+              title="Vergrößern"
+              aria-label="Vergrößern"
+            >
+              +
+            </button>
           </div>
         </div>
       </main>
@@ -165,7 +260,9 @@
     <div id="antibiotic-tooltip" style="display: none" role="tooltip"></div>
 
     <div id="image-modal" class="modal" role="dialog" aria-label="Einteilung">
-      <button type="button" class="close" aria-label="Schließen">&times;</button>
+      <button type="button" class="close" aria-label="Schließen">
+        &times;
+      </button>
       <img class="modal-content" id="modal-image" alt="Einteilung" />
       <div id="caption">Einteilung</div>
     </div>
@@ -174,11 +271,20 @@
       <div class="help-card">
         <div class="help-head">
           <h2>Tastenkürzel</h2>
-          <button type="button" class="icon-button" id="help-close" aria-label="Schließen">&times;</button>
+          <button
+            type="button"
+            class="icon-button"
+            id="help-close"
+            aria-label="Schließen"
+          >
+            &times;
+          </button>
         </div>
         <dl>
-          <dt><kbd>0</kbd> – <kbd>3</kbd></dt>
+          <dt><kbd>0</kbd> – <kbd>9</kbd></dt>
           <dd>Übersicht / Diagnose wechseln</dd>
+          <dt><kbd>D</kbd></dt>
+          <dd>Diagnose wählen</dd>
           <dt><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd></dt>
           <dd>Einteilung wählen</dd>
           <dt><kbd>P</kbd> <kbd>B</kbd></dt>
@@ -215,6 +321,7 @@
     <script src="./abs/js/table.js"></script>
     <script src="./abs/js/zoom.js"></script>
     <script src="./abs/js/search.js"></script>
+    <script src="./abs/js/diagnosis-menu.js"></script>
     <script src="./abs/js/keyboard.js"></script>
     <script src="./abs/js/data-loader.js"></script>
     <script src="./abs/js/main.js"></script>

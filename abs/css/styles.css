@@ -120,6 +120,7 @@ button,
 #search-input,
 .search-result,
 #search-results,
+#diagnosis-menu,
 #antibiotic-tooltip,
 .disclaimer-content,
 .disclaimer-btn,
@@ -231,16 +232,66 @@ kbd {
   transform: scale(1.04);
 }
 
-/* Gives way before the tabs do */
+/* The title is the diagnosis switcher; it shortens with an ellipsis, never hides */
 .title-block {
+  position: relative;
   display: flex;
-  flex-shrink: 100;
   align-items: center;
   min-width: 0;
+  margin-right: auto;
+}
+
+.title-block h1 {
+  display: flex;
+  min-width: 0;
+  font: inherit;
+}
+
+/* Negative margin keeps the text on the line of the search field */
+#diagnosis-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  max-width: calc(100% + var(--s2)); /* makes up for the negative margin */
+  margin-left: calc(-1 * var(--s2));
+  padding: var(--s1) var(--s2);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+#diagnosis-button:hover,
+#diagnosis-button[aria-expanded="true"] {
+  background: var(--surface-2);
+}
+
+.switcher-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+body[data-mode="overview"] .switcher-label {
+  color: var(--brand);
+}
+
+.switcher-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  min-width: 0;
+  max-width: 100%;
 }
 
 #dynamic-header {
-  max-width: 100%;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -250,83 +301,81 @@ kbd {
   line-height: 1.2;
 }
 
+.switcher-chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: var(--fs-m);
+  line-height: 1;
+}
+
+#diagnosis-button:hover .switcher-chevron {
+  color: var(--ink);
+}
+
+/* Same look as the search dropdown */
+#diagnosis-menu {
+  position: absolute;
+  top: calc(100% + var(--s1));
+  left: calc(-1 * var(--s2));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: max-content; /* as wide as the longest name, not as the title */
+  min-width: 320px;
+  max-width: 80vw;
+  max-height: min(480px, 70vh);
+  overflow-y: auto;
+  padding: var(--s1);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.diagnosis-option {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 100%;
+  min-height: var(--control-h);
+  padding: var(--s1) var(--s3);
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-m);
+  font-weight: 400;
+  text-align: left;
+}
+
+/* Hover and keyboard focus stay weaker than the selected entry */
+.diagnosis-option:hover,
+.diagnosis-option:focus-visible {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.diagnosis-option:focus-visible {
+  outline-offset: -3px;
+}
+
+.diagnosis-option[aria-selected="true"] {
+  background: var(--brand-soft);
+  color: var(--navy);
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
+.diagnosis-divider {
+  flex-shrink: 0;
+  height: 1px;
+  margin: var(--s1) 0;
+  background: var(--line);
+}
+
 .prototype-chip {
   color: var(--alert);
   font-size: 11px;
   font-weight: var(--fw-bold);
   line-height: 1.2;
   white-space: nowrap;
-}
-
-#disease-selection-container {
-  display: flex;
-  align-items: stretch;
-  gap: var(--s5);
-  min-width: 0;
-  margin-left: auto;
-}
-
-/* Full bar height; the 1px overlap puts the underline on the hairline */
-#disease-tabs {
-  position: relative;
-  display: flex;
-  gap: var(--s5);
-  margin-bottom: -1px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-
-#disease-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.disease-tab {
-  display: flex;
-  align-items: center;
-  padding: 0 2px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: var(--fs-l);
-  font-weight: 400;
-  white-space: nowrap;
-  transition: color 0.18s;
-}
-
-.disease-tab:hover {
-  color: var(--ink);
-}
-
-/* Looks bold through the shadow, so no tab changes width */
-.disease-tab.active {
-  border-bottom-color: var(--brand);
-  color: var(--navy);
-  text-shadow: 0 0 0.65px currentColor;
-}
-
-/* Inside the tab: the scrolling row would clip an outer outline */
-.disease-tab:focus-visible {
-  outline-offset: -3px;
-}
-
-/* Static cue on the start view only; waits for the tabs to exist.
-   Sits before the tabs, so they never move between views. */
-.diagnose-cue {
-  display: none;
-  flex-shrink: 0;
-  align-self: center;
-  color: var(--muted);
-  font-size: var(--fs-m);
-  white-space: nowrap;
-}
-
-body[data-mode="overview"]
-  #disease-selection-container:has(.disease-tab)
-  .diagnose-cue {
-  display: block;
 }
 
 .topbar-actions {
@@ -1758,17 +1807,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 }
 
-/* Tighter tabs leave room for the title */
 @media (min-width: 901px) and (max-width: 1400px) {
-  #disease-selection-container,
-  #disease-tabs {
-    gap: var(--s4);
-  }
-
-  .disease-tab {
-    font-size: var(--fs-m);
-  }
-
   #logo-img {
     width: 96px;
   }
@@ -1781,14 +1820,9 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 }
 
-/* The active tab names the view */
 @media (max-width: 1240px) {
   :root {
     --guide-w: 272px;
-  }
-
-  .title-block {
-    display: none;
   }
 }
 
