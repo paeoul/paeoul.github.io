@@ -1,9 +1,9 @@
 /* =========================================================================
    ABS – clinical cockpit
    1 Tokens & base      5 Legend             9  Overlays
-   2 Layout & topbar    6 Matrix             10 Stacked (phone) layout
-   3 Left rail          7 Matrix states      11 Motion / input type
-   4 Toolbar            8 Therapy panel
+   2 Layout & topbar    6 Matrix             10 Motion / input type
+   3 Left rail          7 Matrix states
+   4 Toolbar            8 Therapy panel      (desktop and projector only)
    ========================================================================= */
 
 /* ----------------------------- 1 Tokens & base --------------------------- */
@@ -41,8 +41,12 @@
   --rx-secondary: #eab308;
   --rx-tertiary: #ea580c;
 
-  --radius: 12px;
+  --radius: 6px; /* controls and popups; the data grid stays square */
+  --radius-track: 8px;
+  --petrol: #0f5c6e;
+  --track: #e8edf5;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-lift: 0 1px 2px rgba(15, 23, 42, 0.14);
   /* Spacing scale */
   --s1: 4px;
   --s2: 8px;
@@ -114,6 +118,20 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Rounded controls and popups */
+button,
+#search-input,
+.search-result,
+#search-results,
+#antibiotic-tooltip,
+.disclaimer-content,
+.disclaimer-btn,
+.help-card,
+.modal-content,
+#toast {
+  border-radius: var(--radius);
+}
+
 [hidden] {
   display: none !important;
 }
@@ -171,7 +189,7 @@ body[data-mode="overview"] #right-sidebar {
   background: var(--surface);
 }
 
-/* Flat: a tint sets the side columns apart, one line closes the top bar */
+/* Flat: tint and hairlines set the columns apart, one line closes the top bar */
 #left-sidebar,
 #right-sidebar {
   background: var(--surface-2);
@@ -193,8 +211,8 @@ body[data-mode="overview"] #right-sidebar {
   justify-content: center;
   flex-shrink: 0;
   /* Puts the title divider on the edge of the left sidebar:
-     rail - topbar padding - topbar gap */
-  width: calc(var(--rail-w) - var(--pad) - var(--topbar-gap));
+     rail - topbar padding - topbar gap - sidebar hairline */
+  width: calc(var(--rail-w) - var(--pad) - var(--topbar-gap) - 1px);
 }
 
 #logo-img {
@@ -362,6 +380,7 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
   min-height: 0;
   overflow-y: auto;
   padding: var(--col-top) var(--pad) var(--s2);
+  border-right: 1px solid var(--line);
   user-select: none;
 }
 
@@ -571,6 +590,7 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
 .toggle-slider {
   position: absolute;
   inset: 0;
+  border-radius: 999px;
   background: #b9c3d3;
   transition: background-color 0.2s;
   pointer-events: none;
@@ -583,6 +603,7 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
   left: 3px;
   width: 20px;
   height: 20px;
+  border-radius: 999px;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   transition: transform 0.2s;
@@ -740,12 +761,15 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
   margin-left: auto;
   overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
+/* Segments stay square inside the rounded frame, so the dividers stay straight */
 .zoom-buttons button {
   min-width: var(--control-h);
   height: calc(var(--control-h) - 2px);
   border: 0;
+  border-radius: 0;
   background: var(--surface);
   color: var(--ink-2);
   font-size: var(--fs-xl);
@@ -1236,6 +1260,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   min-height: 0;
   overflow-y: auto;
   padding: var(--col-top) var(--pad) var(--pad);
+  border-left: 1px solid var(--line);
 }
 
 #sidebar-content {
@@ -1376,6 +1401,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   padding: var(--rx-space-item) 0 var(--rx-space-item) var(--s3);
   border: 0;
   border-left: 2px solid var(--tier);
+  border-radius: 0; /* a button, but the rank line stays straight */
   background: none;
   text-align: left;
 }
@@ -1769,205 +1795,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 }
 
-/* ------------------------- 10 Stacked (phone) layout --------------------- */
-/* Keep this query identical to COMPACT_QUERY in zoom.js */
-@media (max-width: 900px), (max-height: 520px) {
-  :root {
-    --pad: var(--s3);
-    --col-top: var(--s3);
-  }
-
-  body {
-    height: auto;
-    min-height: 100dvh;
-    overflow: auto;
-  }
-
-  #dashboard,
-  body[data-mode="overview"] #dashboard {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    padding: 0;
-    gap: 0;
-  }
-
-  #topbar {
-    flex-wrap: wrap;
-    gap: var(--s2) var(--s3);
-    padding: var(--s2) var(--pad);
-  }
-
-  .img-container,
-  body[data-mode="disease"] .img-container {
-    width: auto;
-  }
-
-  #logo-img {
-    width: 80px;
-  }
-
-  .title-block,
-  body[data-mode="disease"] .title-block {
-    display: flex;
-    flex: 1 1 0;
-    padding-left: var(--s3);
-    border-left: 1px solid var(--line);
-  }
-
-  #dynamic-header {
-    white-space: normal;
-    font-size: var(--fs-m);
-    hyphens: auto;
-  }
-
-  .prototype-chip {
-    font-size: var(--fs-s);
-    white-space: normal;
-  }
-
-  .impressum-link {
-    font-size: var(--fs-s);
-  }
-
-  #disease-selection-container {
-    order: 3;
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--s2);
-    width: 100%;
-    margin: 0;
-    padding: var(--s1);
-  }
-
-  .disease-tab {
-    min-height: 44px;
-  }
-
-  #left-sidebar {
-    overflow: visible;
-    gap: var(--s4);
-    padding: var(--pad);
-  }
-
-  #right-sidebar {
-    overflow: visible;
-    padding: var(--pad);
-  }
-
-  #header-container {
-    padding: var(--col-top) var(--pad) var(--s2);
-  }
-
-  #search-box {
-    order: -1;
-    flex-basis: 100%;
-    max-width: none;
-  }
-
-  #search-input {
-    min-height: 44px;
-    font-size: 16px; /* prevents iOS zoom on focus */
-  }
-
-  .rail-bottom {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .three-way-toggle {
-    flex-direction: row;
-  }
-
-  .three-way-toggle label {
-    flex: 1;
-    min-height: 44px;
-  }
-
-  .three-way-toggle label + input + label {
-    border-top: 0;
-    border-left: 1px solid var(--filter-line);
-  }
-
-  .tool-button {
-    order: 2;
-  }
-
-  #legend-strip {
-    gap: var(--s1) var(--s3);
-    padding: 0 var(--pad);
-  }
-
-  #table-container {
-    flex: none;
-    max-height: 74dvh;
-    overscroll-behavior-x: contain;
-    margin: 0 var(--s1);
-  }
-
-  th.bacterium {
-    height: 140px;
-  }
-
-  .bacterium-label {
-    height: 132px;
-    font-size: var(--fs-s);
-  }
-
-  #table-container td.antibiotic-name {
-    height: 36px;
-    padding: 0 var(--s1) 0 var(--s2);
-    font-size: var(--fs-s);
-    white-space: normal;
-  }
-
-  .ab-inner {
-    gap: var(--s1);
-  }
-
-  .ab-label {
-    overflow-wrap: anywhere;
-    hyphens: auto;
-    line-height: 1.15;
-  }
-
-  .primary-recommendation .ab-inner::after,
-  .secondary-recommendation .ab-inner::after,
-  .tertiary-recommendation .ab-inner::after {
-    width: 17px;
-    height: 14px;
-    font-size: 9px;
-  }
-
-  .primary-recommendation .pill-marker,
-  .secondary-recommendation .pill-marker,
-  .tertiary-recommendation .pill-marker {
-    display: none;
-  }
-}
-
-/* Phone held sideways: shorter pathogen header, taller matrix */
-@media (max-height: 520px) {
-  th.bacterium {
-    height: 128px;
-  }
-
-  .bacterium-label {
-    height: 122px;
-    font-size: 10.5px;
-  }
-
-  #table-container {
-    max-height: 96dvh;
-  }
-
-  #table-container td.antibiotic-name {
-    height: 30px;
-  }
-}
-
-/* --------------------------- 11 Motion / input type ---------------------- */
+/* --------------------------- 10 Motion / input type ---------------------- */
 @keyframes rise {
   from {
     opacity: 0;
