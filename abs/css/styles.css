@@ -41,7 +41,6 @@
 
   --radius: 6px; /* controls and popups; the data grid stays square */
   --radius-track: 8px;
-  --petrol: #0f5c6e;
   --track: #e8edf5;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.06);
   --shadow-lift: 0 1px 2px rgba(15, 23, 42, 0.14);
@@ -304,7 +303,7 @@ body[data-mode="overview"] #right-sidebar {
 
 /* Looks bold through the shadow, so no tab changes width */
 .disease-tab.active {
-  border-bottom-color: var(--navy);
+  border-bottom-color: var(--brand);
   color: var(--navy);
   text-shadow: 0 0 0.65px currentColor;
 }
@@ -529,7 +528,7 @@ body[data-mode="overview"]
 }
 
 .three-way-toggle input[type="radio"]:checked + label {
-  background: var(--petrol);
+  background: var(--brand);
   color: #ffffff;
   font-weight: var(--fw-bold);
   box-shadow: var(--shadow-lift);
