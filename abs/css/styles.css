@@ -29,12 +29,11 @@
   --filter-soft: #e8f6ef;
   --filter-line: #a7dcc4;
 
-  /* Susceptibility: colour only, so keep the three clearly different in lightness */
-  --sens-high: #2f9e63;
-  --sens-medium: #ffd254;
-  --sens-low: #f5b5b0;
-  --sens-unknown: #e6eaf1;
-  --sens-unknown-stripe: #d3dae5;
+  /* Susceptibility: original palette (high and low are almost equally light) */
+  --sens-high: #a7dca7;
+  --sens-medium: #ffe594;
+  --sens-low: #ffb4b4;
+  --sens-unknown: #cccccc;
 
   /* Recommendation tiers: blue family, never confused with susceptibility */
   --rx-primary: var(--navy);
@@ -783,13 +782,7 @@ body[data-mode="overview"] #right-sidebar {
 }
 
 .swatch-unknown {
-  background: repeating-linear-gradient(
-    45deg,
-    var(--sens-unknown),
-    var(--sens-unknown) 4px,
-    var(--sens-unknown-stripe) 4px,
-    var(--sens-unknown-stripe) 7px
-  );
+  background: var(--sens-unknown);
   color: var(--muted);
 }
 
@@ -973,13 +966,7 @@ td.sensitivity-low {
 }
 
 td.sensitivity-unknown {
-  background: repeating-linear-gradient(
-    45deg,
-    var(--sens-unknown),
-    var(--sens-unknown) 4px,
-    var(--sens-unknown-stripe) 4px,
-    var(--sens-unknown-stripe) 7px
-  );
+  background: var(--sens-unknown);
 }
 
 /* Group separators */
@@ -1168,7 +1155,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 #table-container .bacterium-high-sensitivity,
 #table-container td.antibiotic-high-sensitivity {
   background-color: var(--sens-high) !important;
-  color: #fff;
+  color: var(--ink);
 }
 
 #table-container .antibiotic-unknown-sensitivity {
