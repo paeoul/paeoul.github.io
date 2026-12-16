@@ -1,5 +1,21 @@
 // ABS – recommendation highlighting incl. allergy-key selection. CLINICAL LOGIC: do not edit without clinical review.
 
+// Which recommendation set applies for the current allergy toggles.
+// Shared by the matrix highlighting and the therapy panel so they cannot diverge.
+function getActiveAllergyKey() {
+  let allergyKey = "no_penicillin_allergy";
+
+  if (penicillinAllergy && !bLactamAllergy) {
+    allergyKey = "penicillin_allergy";
+  } else if (!penicillinAllergy && bLactamAllergy) {
+    allergyKey = "b_lactam_allergy";
+  } else if (penicillinAllergy && bLactamAllergy) {
+    allergyKey = "b_lactam_allergy";
+  }
+
+  return allergyKey;
+}
+
 function updateRecommendationsHighlighting() {
   // 1. Define the D3 reference at the top
   const allergyContainer = d3.select("#allergy-toggle-container");
@@ -24,15 +40,7 @@ function updateRecommendationsHighlighting() {
   // --- HIGHLIGHT LOGIC (Selection Exists) ---
 
   // 2. Determine which allergy key to use
-  let allergyKey = "no_penicillin_allergy";
-
-  if (penicillinAllergy && !bLactamAllergy) {
-    allergyKey = "penicillin_allergy";
-  } else if (!penicillinAllergy && bLactamAllergy) {
-    allergyKey = "b_lactam_allergy";
-  } else if (penicillinAllergy && bLactamAllergy) {
-    allergyKey = "b_lactam_allergy";
-  }
+  const allergyKey = getActiveAllergyKey();
 
   // 3. Get the data
   const recommendations =

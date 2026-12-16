@@ -30,6 +30,20 @@ function initThreeWayToggle() {
   });
 }
 
+function setFilterMode(mode) {
+  const radio = document.getElementById("filterMode" + mode);
+  if (!radio) return;
+  radio.checked = true;
+  filterMode = mode;
+  createTable();
+}
+
+// Keyboard: Alle -> Fokus -> Empfehlung (the last one only with a diagnosis)
+function cycleFilterMode() {
+  const modeCount = selectedDisease ? 3 : 2;
+  setFilterMode((filterMode + 1) % modeCount);
+}
+
 function updateFilterModeOptions() {
   const highFocusRadio = document.getElementById("filterMode2");
   const highFocusLabel = document.querySelector(
@@ -48,6 +62,7 @@ function updateFilterModeOptions() {
     }
   } else {
     // Show the third radio
+    highFocusRadio.style.display = "";
     highFocusLabel.style.display = "flex";
     filterMode = 2;
     document.getElementById("filterMode2").checked = true;

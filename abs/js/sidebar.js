@@ -1,4 +1,12 @@
-// ABS – severity buttons, right sidebar and header.
+// ABS – severity buttons, therapy panel, spotlight, header and image modal.
+
+const SEVERITY_KEYS = ["Q", "W", "E"];
+
+const RECOMMENDATION_TIERS = [
+  { key: "primary_recommendation", tier: "primary", badge: "★", label: "Leitlinienempfehlung" },
+  { key: "secondary_recommendation", tier: "secondary", badge: "A1", label: "1. Alternative" },
+  { key: "tertiary_recommendation", tier: "tertiary", badge: "A2", label: "2. Alternative" },
+];
 
 function createSeverityButtons() {
   const container = d3.select("#severity-container");
@@ -13,142 +21,258 @@ function createSeverityButtons() {
   headerRow
     .append("h3")
     .attr("class", "sidebar-section-header")
-    .style("margin", "0") // Reset margin so it aligns with the link
-    .text("EINTEILUNG");
+    .text("Einteilung");
 
   // 3. Add the Link: "(i) Info" (Only if image exists)
   if (currentSeverityImage) {
     headerRow
-      .append("a")
-      .attr("href", "#")
-      .attr("id", "einteilung-link") // Keeping ID same preserves event logic below
+      .append("button")
+      .attr("type", "button")
+      .attr("id", "einteilung-link")
       .attr("class", "einteilung-link")
-      .html("<span class='info-icon-small'>i</span> Info");
+      .html("<span class='info-icon-small'>i</span> Info")
+      .on("click", openSeverityImage);
   }
 
-  container
+  const buttons = container
     .selectAll(".severity-button")
     .data(severityLevels)
     .enter()
     .append("button")
+    .attr("type", "button")
     .attr("class", "severity-button")
-    .html((d) => d)
-    .on("click", function (event, d) {
-      if (selectedSeverityLevel === d) {
-        selectedSeverityLevel = null;
-        d3.select(this).classed("pressed", false);
-        updateRightSidebar(null);
-      } else {
-        container.selectAll(".severity-button").classed("pressed", false);
-        selectedSeverityLevel = d;
-        d3.select(this).classed("pressed", true);
-        updateRightSidebar(d);
-      }
-      updateRecommendationsHighlighting();
-    });
+    .attr("aria-pressed", "false")
+    .on("click", (event, d) => selectSeverity(d));
 
-  const einteilungLink = document.getElementById("einteilung-link");
-  const modal = document.getElementById("image-modal");
-  const modalImg = document.getElementById("modal-image");
-  const captionText = document.getElementById("caption");
-  const closeBtn = document.getElementsByClassName("close")[0];
+  buttons.append("kbd").text((d, i) => SEVERITY_KEYS[i] || "");
+  buttons.append("span").text((d) => d);
+}
 
-  if (einteilungLink) {
-    einteilungLink.onclick = function (event) {
-      event.preventDefault();
-      if (currentSeverityImage) {
-        modal.style.display = "block";
-        modalImg.src = currentSeverityImage;
-        captionText.innerHTML = "Einteilung";
-      } else {
-        alert("Keine Schweregradeinteilung verfügbar.");
-      }
-    };
-  }
+// Selects a patient group; selecting the active one again clears it.
+function selectSeverity(level) {
+  selectedSeverityLevel = selectedSeverityLevel === level ? null : level;
+  d3.selectAll(".severity-button")
+    .classed("pressed", (d) => d === selectedSeverityLevel)
+    .attr("aria-pressed", (d) => String(d === selectedSeverityLevel));
+  refreshRecommendations();
+}
 
-  if (closeBtn) {
-    closeBtn.onclick = function () {
-      modal.style.display = "none";
-    };
-  }
+// One entry point after any change of severity, allergy or table content.
+function refreshRecommendations() {
+  updateRecommendationsHighlighting();
+  updateRightSidebar(selectedSeverityLevel);
+  applySpotlight();
+}
 
-  window.onclick = function (event) {
-    if (event.target == modal) {
-      modal.style.display = "none";
-    }
-  };
+function applySpotlight() {
+  const table = document.querySelector("#table-container table");
+  const button = document.getElementById("spotlight-btn");
+  if (!table) return;
 
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      modal.style.display = "none";
-    }
+  let marked = 0;
+  table.querySelectorAll("tbody tr").forEach((row) => {
+    const isMarked = !!row.querySelector(
+      ".primary-recommendation, .secondary-recommendation, .tertiary-recommendation",
+    );
+    row.classList.toggle("is-recommended", isMarked);
+    if (isMarked) marked += 1;
   });
+
+  // Never dim the whole matrix when nothing is marked.
+  table.classList.toggle("spotlight", spotlightEnabled && marked > 0);
+  button.hidden = !selectedSeverityLevel;
+  button.setAttribute("aria-pressed", String(spotlightEnabled));
+}
+
+function toggleSpotlight() {
+  spotlightEnabled = !spotlightEnabled;
+  applySpotlight();
 }
 
 function updateRightSidebar(severityLevel) {
   const sidebarContent = d3.select("#sidebar-content");
-  sidebarContent.selectAll("*").remove();
+  sidebarContent.html("");
 
-  if (severityLevel && severityInfoData[severityLevel]) {
-    sidebarContent
-      .append("div")
-      .attr("class", "sidebar-tag")
-      .text("Leitlinienempfehlung");
-
-    const info = severityInfoData[severityLevel];
-
-    sidebarContent
-      .append("h3")
-      .attr("class", "right-sidebar-title")
-      .text(info.title);
-
-    sidebarContent
-      .append("div")
-      .attr("class", "right-sidebar-content")
-      .html(info.content);
-
-    if (info.image) {
-      sidebarContent
-        .append("img")
-        .attr("src", info.image)
-        .attr("alt", info.title)
-        .attr("class", "right-sidebar-image");
+  if (!severityLevel || !severityInfoData[severityLevel]) {
+    if (selectedDisease) {
+      const empty = sidebarContent.append("div").attr("class", "guidance-empty");
+      empty.append("strong").text("Patientengruppe wählen");
+      empty
+        .append("p")
+        .text("Danach erscheinen hier Leitlinientext, Empfehlung und Dosierung.");
     }
-
-    if (info.table) {
-      const table = sidebarContent
-        .append("table")
-        .attr("class", "right-sidebar-table");
-      const thead = table.append("thead");
-      const headerRow = thead.append("tr");
-      headerRow
-        .selectAll("th")
-        .data(info.table.headers)
-        .enter()
-        .append("th")
-        .text((d) => d);
-
-      const tbody = table.append("tbody");
-      info.table.rows.forEach((rowData) => {
-        const row = tbody.append("tr");
-        row
-          .selectAll("td")
-          .data(rowData)
-          .enter()
-          .append("td")
-          .text((d) => d);
-      });
-    }
-  } else {
-    sidebarContent.selectAll("*").remove();
+    return;
   }
+
+  sidebarContent
+    .append("div")
+    .attr("class", "sidebar-tag")
+    .text("Leitlinienempfehlung");
+
+  const info = severityInfoData[severityLevel];
+
+  sidebarContent
+    .append("h3")
+    .attr("class", "right-sidebar-title")
+    .text(info.title);
+
+  const allergyKey = getActiveAllergyKey();
+  if (allergyKey !== "no_penicillin_allergy") {
+    sidebarContent
+      .append("div")
+      .attr("class", "allergy-banner")
+      .text(
+        allergyKey === "penicillin_allergy"
+          ? "Allergie-Filter aktiv: Penicillin"
+          : "Allergie-Filter aktiv: ß-Lactam",
+      );
+  }
+
+  sidebarContent
+    .append("div")
+    .attr("class", "right-sidebar-content")
+    .html(info.content);
+
+  renderRecommendationTiers(sidebarContent.node(), severityLevel, allergyKey);
+
+  if (info.image) {
+    sidebarContent
+      .append("img")
+      .attr("src", info.image)
+      .attr("alt", info.title)
+      .attr("class", "right-sidebar-image");
+  }
+
+  if (info.table) {
+    const table = sidebarContent
+      .append("table")
+      .attr("class", "right-sidebar-table");
+    const thead = table.append("thead");
+    const headerRow = thead.append("tr");
+    headerRow
+      .selectAll("th")
+      .data(info.table.headers)
+      .enter()
+      .append("th")
+      .text((d) => d);
+
+    const tbody = table.append("tbody");
+    info.table.rows.forEach((rowData) => {
+      const row = tbody.append("tr");
+      row
+        .selectAll("td")
+        .data(rowData)
+        .enter()
+        .append("td")
+        .text((d) => d);
+    });
+  }
+}
+
+// Lists exactly the three tiers the matrix highlights, with the stored dosing.
+function renderRecommendationTiers(parent, severityLevel, allergyKey) {
+  const levelData = recommendationsData[severityLevel];
+  if (!levelData || !levelData[allergyKey]) return;
+
+  const wrapper = createElement("section", "rx-list");
+  wrapper.appendChild(
+    createElement("h4", "sidebar-section-header", "In der Tabelle markiert"),
+  );
+  parent.appendChild(wrapper);
+
+  let total = 0;
+  RECOMMENDATION_TIERS.forEach(({ key, tier, badge, label }) => {
+    const names = (levelData[allergyKey][key] || []).filter(Boolean);
+    if (!names.length) return;
+    total += names.length;
+
+    const group = createElement("div", `rx-tier tier-${tier}`);
+    const heading = createElement("div", "rx-tier-head");
+    heading.append(
+      createElement("span", "rx-badge", badge),
+      createElement("span", "", label),
+    );
+    group.appendChild(heading);
+    names.forEach((name) => group.appendChild(createRecommendationItem(name)));
+    wrapper.appendChild(group);
+  });
+
+  if (!total) {
+    wrapper.appendChild(
+      createElement(
+        "p",
+        "rx-none",
+        "Für diese Auswahl ist keine Substanz hinterlegt.",
+      ),
+    );
+  }
+}
+
+function createRecommendationItem(antibiotic) {
+  const item = createElement("button", "rx-item");
+  item.type = "button";
+  item.dataset.antibiotic = antibiotic;
+  item.appendChild(createElement("span", "rx-name", antibiotic));
+
+  const inData = Object.values(antibioticsData).some((g) => g[antibiotic]);
+  if (!inData) {
+    item.disabled = true;
+    item.appendChild(
+      createElement("span", "rx-flag", "nicht in der Tabelle hinterlegt"),
+    );
+  }
+
+  const dose = getDoseBodyHtml(antibiotic);
+  const doseLine = createElement("span", "rx-dose");
+  if (dose) doseLine.innerHTML = dose;
+  else {
+    doseLine.textContent = "keine Dosierung hinterlegt";
+    doseLine.classList.add("is-missing");
+  }
+  item.appendChild(doseLine);
+  return item;
+}
+
+// Clicking a panel entry pins the antibiotic in the matrix.
+function bindTherapyPanel() {
+  document.getElementById("sidebar-content").addEventListener("click", (event) => {
+    event.stopPropagation();
+    const item = event.target.closest(".rx-item");
+    if (item) showAntibioticInMatrix(item.dataset.antibiotic);
+  });
+}
+
+function showAntibioticInMatrix(antibiotic) {
+  if (!antibioticNameCells[antibiotic]) setFilterMode(0);
+  if (!antibioticNameCells[antibiotic]) return;
+  pinFocus({ antibiotic });
+  revealInMatrix(pinnedFocus);
+}
+
+function openSeverityImage() {
+  if (!currentSeverityImage) return;
+  hideAntibioticTooltip();
+  document.getElementById("modal-image").src = currentSeverityImage;
+  document.getElementById("caption").textContent = "Einteilung";
+  document.getElementById("image-modal").style.display = "flex";
+}
+
+function closeSeverityImage() {
+  document.getElementById("image-modal").style.display = "none";
+}
+
+function isSeverityImageOpen() {
+  return document.getElementById("image-modal").style.display === "flex";
+}
+
+function bindImageModal() {
+  document.getElementById("image-modal").addEventListener("click", (event) => {
+    // Backdrop, caption or close button; a click on the image keeps it open.
+    if (!event.target.closest(".modal-content")) closeSeverityImage();
+  });
 }
 
 function updateHeader() {
   const header = d3.select("#dynamic-header");
-  if (selectedDisease) {
-    header.text("Filter: " + selectedDisease);
-  } else {
-    header.text("Antibiotikaresistenztabelle");
-  }
+  header.text(selectedDisease || "Antibiotikaresistenztabelle");
 }

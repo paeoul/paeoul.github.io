@@ -1,17 +1,19 @@
-// ABS – table rendering.
+// ABS – matrix rendering and matrix / allergy-toggle events.
 
-function init() {
-  d3.select("#penicillin-toggle").on("change", function (event) {
-    penicillinAllergy = d3.select(this).property("checked");
-    updateRecommendationsHighlighting();
-  });
+function formatPrevalence(rawValue) {
+  const absolutePercentage = (rawValue || 0) * 100;
+  if (absolutePercentage === 0) return "-";
+  if (absolutePercentage < 1) return "<1%";
+  return Math.round(absolutePercentage) + "%";
+}
 
-  d3.select("#blactam-toggle").on("change", function (event) {
-    bLactamAllergy = d3.select(this).property("checked");
-    updateRecommendationsHighlighting();
-  });
-
-  createTable();
+// True when the diagnosis view has real prevalence values to encode.
+function hasPrevalenceView() {
+  const total = globalBacteriaList.reduce(
+    (sum, b) => sum + (diseasePrevalenceData[b] || 0),
+    0,
+  );
+  return !!selectedDisease && total > 0;
 }
 
 function createTable() {
@@ -22,11 +24,8 @@ function createTable() {
   bacteriumHeaderCells = {};
   dataCellsByBacterium = {};
   antibioticNameCells = {};
-
-  // --- ADD THESE TWO LINES ---
-  lockedAntibiotic = null;
+  hoverFocus = null;
   hideAntibioticTooltip();
-  // ---------------------------
 
   // --- 2. DATA PREPARATION ---
   const bacteriaSet = new Set();
@@ -131,6 +130,7 @@ function createTable() {
   }
 
   globalAntibioticsList = antibiotics;
+  globalBacteriaList = bacteria;
 
   // Count rowspan
   const groupCounts = {};
@@ -138,88 +138,49 @@ function createTable() {
     groupCounts[entry.group] = (groupCounts[entry.group] || 0) + 1;
   });
 
-  // --- 3. MATH & WIDTHS ---
-  const prevalenceData = diseasePrevalenceData;
-  let totalPrevalence = 0;
+  // --- 3. LAYOUT ---
+  // Narrow screens drop the group column and use group heading rows instead.
+  const compact = isCompactLayout();
+  const labelColumns = compact ? 1 : 2;
+  const showPrevalence = hasPrevalenceView();
 
-  for (const bacterium of bacteria) {
-    totalPrevalence += prevalenceData[bacterium] || 0;
-  }
+  // --- 4. BUILD TABLE --- (column widths are set by fitTable)
+  const table = container.append("table").classed("compact", compact);
 
-  const isDefaultView = totalPrevalence === 0 || !selectedDisease;
-  if (isDefaultView) totalPrevalence = bacteria.length;
-
-  // --- NEW WIDTH CALCULATION (Safety Floor + Max Cap) ---
-
-  // 1. Calculate the available dynamic space
-  const availableSpace = window.innerWidth - 800;
-
-  // 2. Define Constraints
-  const minBacteriaWidth = 600; // SAFETY FLOOR: Prevents squishing on small screens
-  const maxBacteriaWidth = 1200; // CEILING: Prevents table getting too wide on huge screens
-
-  // 3. The Logic:
-  //    a. Take available space, but stop at 1500px.
-  //    b. If the result is less than 800px, force it up to 800px.
-  const totalBacteriaWidth = Math.max(
-    minBacteriaWidth,
-    Math.min(maxBacteriaWidth, availableSpace),
-  );
-
-  const bacteriaWidths = {};
-  for (const bacterium of bacteria) {
-    let rawVal = prevalenceData[bacterium] || 0;
-    if (isDefaultView) rawVal = 1;
-
-    const widthPx = (rawVal / totalPrevalence) * totalBacteriaWidth;
-    bacteriaWidths[bacterium] = widthPx;
-  }
-
-  // --- 4. BUILD TABLE ---
-  const table = container.append("table");
-
-  // Colgroups
   const colgroup = table.append("colgroup");
-  colgroup
-    .append("col")
-    .attr("class", "group-col")
-    .style("width", "135px");
-  colgroup
-    .append("col")
-    .attr("class", "antibiotic-col")
-    .style("width", "135px");
+  if (!compact) colgroup.append("col").attr("class", "group-col");
+  colgroup.append("col").attr("class", "antibiotic-col");
   colgroup
     .selectAll("col.bacterium-col")
     .data(bacteriaGroupsOrdered)
     .enter()
     .append("col")
-    .attr("class", "bacterium-col")
-    .style("width", (d) => bacteriaWidths[d.name] + "px");
+    .attr("class", "bacterium-col");
 
   // THEAD
   const thead = table.append("thead");
-  const groupHeaderRow = thead.append("tr");
-  groupHeaderRow.append("th").attr("colspan", 2);
+  const groupHeaderRow = thead.append("tr").attr("class", "group-header-row");
+  groupHeaderRow
+    .append("th")
+    .attr("class", "corner")
+    .attr("colspan", labelColumns);
   groupHeaderRow
     .selectAll("th.bacteria-group")
     .data(groupSpans)
     .enter()
     .append("th")
-    .attr("class", (d, i) =>
-      i === 0 || i > 0
-        ? "bacteria-group bacterial-group-start"
-        : "bacteria-group",
-    )
+    .attr("class", "bacteria-group bacterial-group-start")
     .attr("colspan", (d) => d.span)
+    .attr("title", (d) => d.group)
     .style(
       "background-color",
       (d) => bacteriaGroupColors[d.group] || "#e2e3e5",
     )
     .text((d) => d.group);
 
-  const headerRow = thead.append("tr");
-  headerRow.append("th").text("");
-  headerRow.append("th").text("");
+  const headerRow = thead.append("tr").attr("class", "bacterium-row");
+  if (!compact) headerRow.append("th").attr("class", "corner corner-group");
+  headerRow.append("th").attr("class", "corner corner-antibiotic");
   headerRow
     .selectAll("th.bacterium")
     .data(bacteriaGroupsOrdered)
@@ -228,229 +189,82 @@ function createTable() {
     .attr("class", (d) =>
       d.isGroupStart ? "bacterium bacterial-group-start" : "bacterium",
     )
+    .attr("data-bacterium", (d) => d.name)
+    .attr("tabindex", 0)
     .style(
       "background-color",
       (d) => bacteriaGroupColors[d.group] || "#f2f2f2",
     )
-    .text((d) => d.name)
     .each(function (d) {
       bacteriumHeaderCells[d.name] = d3.select(this);
     })
-    .on("mouseover", function (event, d) {
-      if (lockedAntibiotic !== null) return;
-      const bacterium = d.name;
-      d3.select(this).classed("bacterium-name-hover", true);
-      const dataCells = dataCellsByBacterium[bacterium];
-      if (dataCells)
-        dataCells.forEach((cellData) =>
-          cellData.cell.classed("highlighted-column", true),
-        );
-      antibiotics.forEach((entry) => {
-        const sens = entry.sensitivities
-          ? entry.sensitivities[bacterium]
-          : null;
-        const abCell = antibioticNameCells[entry.antibiotic];
-        if (sens === 0.0)
-          abCell.classed("antibiotic-low-sensitivity", true);
-        else if (sens === 0.5)
-          abCell.classed("antibiotic-intermedium-sensitivity", true);
-        else if (sens === 1.0)
-          abCell.classed("antibiotic-high-sensitivity", true);
-        else if (sens === null)
-          abCell.classed("antibiotic-unknown-sensitivity", true);
-      });
-    })
-    .on("mouseout", function (event, d) {
-      if (lockedAntibiotic !== null) return;
-      const bacterium = d.name;
-      d3.select(this).classed("bacterium-name-hover", false);
-      const dataCells = dataCellsByBacterium[bacterium];
-      if (dataCells)
-        dataCells.forEach((cellData) =>
-          cellData.cell.classed("highlighted-column", false),
-        );
-      antibiotics.forEach((entry) => {
-        const abCell = antibioticNameCells[entry.antibiotic];
-        abCell
-          .classed("antibiotic-low-sensitivity", false)
-          .classed("antibiotic-intermedium-sensitivity", false)
-          .classed("antibiotic-high-sensitivity", false)
-          .classed("antibiotic-unknown-sensitivity", false);
-      });
-    });
+    .append("span")
+    .attr("class", "bacterium-label")
+    .text((d) => d.name);
 
   // TBODY
   const tbody = table.append("tbody");
   let previousGroup = null;
 
   antibiotics.forEach((entry) => {
-    const row = tbody.append("tr");
-    if (entry.group !== previousGroup) {
-      row.classed("antibiotic-group-start", true);
-      row
+    const isGroupStart = entry.group !== previousGroup;
+    previousGroup = entry.group;
+
+    if (isGroupStart && compact) {
+      tbody
+        .append("tr")
+        .attr("class", "group-row")
         .append("td")
-        .attr("class", "group-name")
-        .attr("rowspan", groupCounts[entry.group])
+        .attr("colspan", 1 + bacteria.length)
         .style("background-color", groupToColor[entry.group])
+        .append("span")
         .text(entry.group);
-      previousGroup = entry.group;
+    }
+
+    const row = tbody.append("tr");
+    if (isGroupStart) {
+      row.classed("antibiotic-group-start", true);
+      if (!compact) {
+        row
+          .append("td")
+          .attr("class", "group-name")
+          .attr("rowspan", groupCounts[entry.group])
+          .style("background-color", groupToColor[entry.group])
+          .text(entry.group);
+      }
     }
 
     const abCell = row
       .append("td")
       .attr("class", "antibiotic-name")
-      .style("background-color", groupToColor[entry.group])
-      .text(entry.antibiotic)
-      .datum(entry.antibiotic)
-      .on("mouseover", function () {
-        if (lockedAntibiotic !== null) return;
-        d3.select(this).classed("antibiotic-name-hover", true);
-        // NEW FIX: Apply the class to the CELLS, not the ROW
-        d3.select(this.parentNode)
-          .selectAll("td.data-cell")
-          .classed("highlighted-row", true);
-        const sens = entry.sensitivities;
-        for (const b in sens) {
-          if (bacteriumHeaderCells[b]) {
-            if (sens[b] === 0.0)
-              bacteriumHeaderCells[b].classed(
-                "bacterium-low-sensitivity",
-                true,
-              );
-            else if (sens[b] === 0.5)
-              bacteriumHeaderCells[b].classed(
-                "bacterium-intermedium-sensitivity",
-                true,
-              );
-            else if (sens[b] === 1.0)
-              bacteriumHeaderCells[b].classed(
-                "bacterium-high-sensitivity",
-                true,
-              );
-          }
-        }
-      })
-      .on("mouseout", function () {
-        if (lockedAntibiotic !== null) return;
-        d3.select(this).classed("antibiotic-name-hover", false);
-        d3.select(this.parentNode)
-          .selectAll("td.data-cell")
-          .classed("highlighted-row", false);
-        for (const b in entry.sensitivities) {
-          if (bacteriumHeaderCells[b]) {
-            bacteriumHeaderCells[b]
-              .classed("bacterium-low-sensitivity", false)
-              .classed("bacterium-intermedium-sensitivity", false)
-              .classed("bacterium-high-sensitivity", false);
-          }
-        }
-      })
-      .on("click", function (event, antibioticName) {
-        event.stopPropagation();
-        if (lockedAntibiotic === antibioticName) {
-          clearLockedAntibiotic();
-          hideAntibioticTooltip();
-        } else {
-          lockAntibiotic(antibioticName);
-          hideAntibioticTooltip();
-          const dose = getDoseForAntibiotic(antibioticName);
-          if (dose) {
-            const ref = this.querySelector(".pill-marker") || this;
-            showAntibioticTooltip(ref, dose);
-          }
-        }
-      });
+      .attr("data-antibiotic", entry.antibiotic)
+      .attr("tabindex", 0)
+      .style("--group-color", groupToColor[entry.group])
+      .datum(entry.antibiotic);
 
-    const dose = getDoseForAntibiotic(entry.antibiotic);
-    if (dose) abCell.append("span").attr("class", "pill-marker");
+    const inner = abCell.append("div").attr("class", "ab-inner");
+    inner.append("span").attr("class", "ab-label").text(entry.antibiotic);
+    if (getDoseForAntibiotic(entry.antibiotic)) {
+      inner
+        .append("span")
+        .attr("class", "pill-marker")
+        .attr("aria-label", "Dosierung verfügbar");
+    }
     antibioticNameCells[entry.antibiotic] = abCell;
 
     bacteriaGroupsOrdered.forEach((bacteriumData) => {
       const bacterium = bacteriumData.name;
       const sensitivity = entry.sensitivities[bacterium];
+      const key = getSensitivityKey(sensitivity);
       const cell = row
         .append("td")
-        .attr("class", () => {
-          let cls = "data-cell";
-          if (bacteriumData.isGroupStart) cls += " bacterial-group-start";
-          if (sensitivity === 1.0) cls += " sensitivity-high";
-          else if (sensitivity === 0.5) cls += " sensitivity-medium";
-          else if (sensitivity === 0.0) cls += " sensitivity-low";
-          else cls += " sensitivity-unknown";
-          return cls;
-        })
-        .datum({
-          antibiotic: entry.antibiotic,
-          bacterium: bacterium,
-          sensitivity: sensitivity,
-        })
-        .text("")
-        .on("mouseover", function (e, d) {
-          if (lockedAntibiotic !== null) return;
-
-          // 1. Highlight THIS cell
-          d3.select(this).classed("data-cell-hover", true);
-
-          // 2. Highlight the Antibiotic Name (Left)
-          if (antibioticNameCells[d.antibiotic]) {
-            antibioticNameCells[d.antibiotic].classed(
-              "antibiotic-name-hover",
-              true,
-            );
-            // REMOVED: The line that added 'highlighted-row' to the parentNode (TR)
-          }
-
-          // 3. Highlight the Bacterium Header (Top)
-          if (bacteriumHeaderCells[d.bacterium])
-            bacteriumHeaderCells[d.bacterium].classed(
-              "bacterium-name-hover",
-              true,
-            );
-
-          // 4. Highlight the Row (Data Cells ONLY)
-          d3.select(this.parentNode)
-            .selectAll("td.data-cell") // Strictly target cells, not the TR
-            .classed("highlighted-row", true);
-
-          // 5. Highlight the Column
-          if (dataCellsByBacterium[d.bacterium])
-            dataCellsByBacterium[d.bacterium].forEach((c) =>
-              c.cell.classed("highlighted-column", true),
-            );
-        })
-        .on("mouseout", function (e, d) {
-          if (lockedAntibiotic !== null) return;
-
-          // 1. Un-highlight THIS cell
-          d3.select(this).classed("data-cell-hover", false);
-
-          // 2. Un-highlight Antibiotic Name
-          if (antibioticNameCells[d.antibiotic]) {
-            antibioticNameCells[d.antibiotic].classed(
-              "antibiotic-name-hover",
-              false,
-            );
-            // REMOVED: The line that removed 'highlighted-row' from parentNode (TR)
-          }
-
-          // 3. Un-highlight Bacterium Header
-          if (bacteriumHeaderCells[d.bacterium])
-            bacteriumHeaderCells[d.bacterium].classed(
-              "bacterium-name-hover",
-              false,
-            );
-
-          // 4. Un-highlight Row
-          d3.select(this.parentNode)
-            .selectAll("td.data-cell")
-            .classed("highlighted-row", false);
-
-          // 5. Un-highlight Column
-          if (dataCellsByBacterium[d.bacterium])
-            dataCellsByBacterium[d.bacterium].forEach((c) =>
-              c.cell.classed("highlighted-column", false),
-            );
-        });
+        .attr(
+          "class",
+          `data-cell sensitivity-${key}` +
+            (bacteriumData.isGroupStart ? " bacterial-group-start" : ""),
+        )
+        .attr("data-antibiotic", entry.antibiotic)
+        .attr("data-bacterium", bacterium);
 
       if (!dataCellsByBacterium[bacterium])
         dataCellsByBacterium[bacterium] = [];
@@ -463,57 +277,120 @@ function createTable() {
   });
 
   // --- 5. THE CLINICAL AXIS FOOTER ---
-  if (selectedDisease && !isDefaultView) {
-    const tfoot = table.append("tfoot");
-
-    // A. The Ghost Spacer Row
-    const spacerRow = tfoot
-      .append("tr")
-      .attr("class", "table-spacer-row");
-    spacerRow.append("td").attr("colspan", 2 + bacteria.length);
-
-    // B. The Axis Row
-    const prevalenceRow = tfoot
+  if (showPrevalence) {
+    const prevalenceRow = table
+      .append("tfoot")
       .append("tr")
       .attr("class", "prevalence-row");
 
-    // Axis Label
-    prevalenceRow
+    const label = prevalenceRow
       .append("td")
       .attr("class", "prevalence-label")
-      .attr("colspan", 2)
+      .attr("colspan", labelColumns)
       .text("Prävalenz");
+    label.append("small").text("= Spaltenbreite");
 
-    // Axis Data Points
-    bacteriaGroupsOrdered.forEach((bacteriumData, index) => {
-      const bacterium = bacteriumData.name;
-      const rawVal = prevalenceData[bacterium] || 0;
-      const absolutePercentage = rawVal * 100;
-
-      let displayString = Math.round(absolutePercentage) + "%";
-      if (absolutePercentage > 0 && absolutePercentage < 1)
-        displayString = "<1%";
-      if (absolutePercentage === 0) displayString = "-";
-
-      const cell = prevalenceRow
+    bacteriaGroupsOrdered.forEach((bacteriumData) => {
+      prevalenceRow
         .append("td")
         .attr("class", "prevalence-cell")
-        .text(displayString);
-
-      // --- THE START TICK (Bulletproof) ---
-      if (index === 0) {
-        cell.append("div").attr("class", "left-tick");
-      }
+        .text(formatPrevalence(diseasePrevalenceData[bacteriumData.name]));
     });
   }
 
-  document.addEventListener("click", function (event) {
-    if (!event.target.closest(".antibiotic-name")) {
-      clearLockedAntibiotic();
-      hideAntibioticTooltip();
+  // Keep the pinned selection across rebuilds as long as it is still visible.
+  if (
+    pinnedFocus &&
+    ((pinnedFocus.antibiotic &&
+      !antibioticNameCells[pinnedFocus.antibiotic]) ||
+      (pinnedFocus.bacterium && !bacteriumHeaderCells[pinnedFocus.bacterium]))
+  ) {
+    pinnedFocus = null;
+  }
+
+  refreshRecommendations();
+  fitTable();
+  renderFocus();
+  applySearchFilter();
+}
+
+// --- EVENTS (bound once; delegated so rebuilds never stack listeners) ---
+
+function getFocusFromElement(element) {
+  const cell = element.closest("td.data-cell");
+  if (cell) {
+    return {
+      antibiotic: cell.dataset.antibiotic,
+      bacterium: cell.dataset.bacterium,
+    };
+  }
+  const name = element.closest("td.antibiotic-name");
+  if (name) return { antibiotic: name.dataset.antibiotic };
+  const header = element.closest("th.bacterium");
+  if (header) return { bacterium: header.dataset.bacterium };
+  return null;
+}
+
+function activateMatrixElement(element) {
+  const focus = getFocusFromElement(element);
+  if (!focus) {
+    clearPin();
+    return;
+  }
+
+  togglePin(focus);
+
+  // Pinning an antibiotic name opens its dosing next to it.
+  if (pinnedFocus && focus.antibiotic && !focus.bacterium && !isCompactLayout()) {
+    const dose = getDoseForAntibiotic(focus.antibiotic);
+    if (dose) {
+      const nameCell = element.closest("td.antibiotic-name");
+      showAntibioticTooltip(
+        nameCell.querySelector(".pill-marker") || nameCell,
+        dose,
+      );
     }
+  }
+}
+
+function bindMatrixEvents() {
+  const container = document.getElementById("table-container");
+
+  container.addEventListener("pointerover", (event) => {
+    if (event.pointerType === "touch") return;
+    setHoverFocus(getFocusFromElement(event.target));
+  });
+  container.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "touch") return;
+    setHoverFocus(null);
+  });
+  container.addEventListener("click", (event) => {
+    event.stopPropagation();
+    activateMatrixElement(event.target);
+  });
+  container.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (!getFocusFromElement(event.target)) return;
+    event.preventDefault();
+    activateMatrixElement(event.target);
+  });
+  container.addEventListener("scroll", hideAntibioticTooltip, { passive: true });
+  window.addEventListener("scroll", hideAntibioticTooltip, { passive: true });
+
+  // A click anywhere else closes the dosing popover but keeps the selection.
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("#antibiotic-tooltip")) hideAntibioticTooltip();
+  });
+}
+
+function bindAllergyToggles() {
+  d3.select("#penicillin-toggle").on("change", function () {
+    penicillinAllergy = d3.select(this).property("checked");
+    refreshRecommendations();
   });
 
-  updateRecommendationsHighlighting();
-  autoAdjustZoom();
+  d3.select("#blactam-toggle").on("change", function () {
+    bLactamAllergy = d3.select(this).property("checked");
+    refreshRecommendations();
+  });
 }

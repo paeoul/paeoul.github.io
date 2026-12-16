@@ -1,14 +1,40 @@
 // ABS – bootstrap (loaded last).
 
+let toastTimer;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (toast.hidden = true), 6000);
+}
+
+// Static listeners are bound exactly once.
+bindMatrixEvents();
+bindAllergyToggles();
+bindInspector();
+bindTherapyPanel();
+bindImageModal();
+bindZoomControls();
+bindSearch();
+bindKeyboard();
+observeMatrixSize();
+
 // Load disease_config and antibiotic_dosing together
 Promise.all([
   d3.json("./abs/data/disease_config.json"),
   d3.json("./abs/data/antibiotic_dosing.json"),
-]).then(function ([config, dosingData]) {
-  diseaseConfig = config;
-  antibioticDosingData = dosingData; // global variable
-  initializeDiseaseSelector(config);
-});
+])
+  .then(function ([config, dosingData]) {
+    diseaseConfig = config;
+    antibioticDosingData = dosingData; // global variable
+    initializeDiseaseSelector(config);
+  })
+  .catch(function (error) {
+    console.error(error);
+    showToast("Daten konnten nicht geladen werden. Bitte Seite neu laden.");
+  });
 
 // /////////////////////////////////////////////////////////////////////////////
 
@@ -22,16 +48,4 @@ document.addEventListener("DOMContentLoaded", function () {
       diseaseContainer.classList.remove("animated");
     }, 4000);
   }
-
-  // --- DEBOUNCED RESIZE ---
-  let resizeTimeout;
-  window.addEventListener("resize", function () {
-    // 1. Stop execution while user is still dragging
-    clearTimeout(resizeTimeout);
-
-    // 2. Wait for 100ms of "silence" then rebuild
-    resizeTimeout = setTimeout(function () {
-      createTable(); // Rebuilds table for new width & restores lock
-    }, 0);
-  });
 });

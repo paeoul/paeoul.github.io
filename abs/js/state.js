@@ -16,16 +16,20 @@ let focusAntibioticsData = {};
 let highFocusAntibioticsData = {};
 let severityInfoData = {};
 let severityLevels = [];
-let diseaseRecommendations = {};
 let antibioticDosingData = {};
 let filterMode = 1;
 // 0 => no filter, 1 => focus, 2 => highFocus
 
-// Maps to store references
-// CHANGED to 'let' so we can reset them on resize
+// References into the rendered matrix (reset on every rebuild)
 let bacteriumHeaderCells = {};
 let dataCellsByBacterium = {};
 let antibioticNameCells = {};
-let lockedAntibiotic = null;
+let globalAntibioticsList = []; // visible rows
+let globalBacteriaList = []; // visible columns, in display order
 
-let globalAntibioticsList = [];
+// Matrix selection: { antibiotic?, bacterium? } or null
+let pinnedFocus = null;
+let hoverFocus = null;
+
+// View options
+let spotlightEnabled = true; // dim antibiotics that carry no recommendation mark

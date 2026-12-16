@@ -1,53 +1,165 @@
-// ABS – zoom controls.
+// ABS – column sizing, fit-to-screen and zoom controls.
 
-// ///////////////////// Zoom function ///////////////////////////
+// Must match the stacked-layout media query in styles.css
+const COMPACT_QUERY = "(max-width: 900px), (max-height: 520px)";
+
+const COLUMN_SIZES = {
+  wide: { group: 130, antibiotic: 236, minBacterium: 34 },
+  compact: { group: 0, antibiotic: 136, minBacterium: 36 },
+};
+
 let currentZoom = 1;
+let userZoom = null; // set by +/-; null = fit automatically
 
-function applyZoom() {
-  const tableContainer = document.getElementById("table-container");
-  tableContainer.style.zoom = currentZoom;
+function isCompactLayout() {
+  return window.matchMedia(COMPACT_QUERY).matches;
 }
 
-document.getElementById("zoom-in").addEventListener("click", () => {
-  currentZoom += 0.05;
-  applyZoom();
-});
-
-document.getElementById("zoom-out").addEventListener("click", () => {
-  currentZoom = Math.max(0.5, currentZoom - 0.05);
-  applyZoom();
-});
-
-function autoAdjustZoom() {
-  const tableEl = document.querySelector("#table-container table");
-  const containerEl = document.getElementById("table-container");
-  if (!tableEl || !containerEl) return;
-
-  // 1. Measure the CURRENT dimensions (already zoomed)
-  let tableRect = tableEl.getBoundingClientRect();
-  let containerRect = containerEl.getBoundingClientRect();
-
-  // 2. Calculate the "Natural" (100%) width mathematically
-  // Natural Width = Current Rendered Width / Current Zoom Factor
-  const naturalTableWidth = tableRect.width / currentZoom;
-
-  // 3. Calculate target based on the natural width
-  // Math.min(1.0, ...) ensures we don't stretch small tables
-  let targetZoom = Math.min(
-    1.0,
-    (containerRect.width - 32) / naturalTableWidth,
+// Splits `total` px by share, but never below `min` px per column.
+function distributeWidths(shares, total, min) {
+  const atMinimum = new Set();
+  let changed = true;
+  let freeShare = 0;
+  let freeWidth = 0;
+  while (changed) {
+    changed = false;
+    freeShare = shares.reduce((s, v, i) => (atMinimum.has(i) ? s : s + v), 0);
+    freeWidth = total - atMinimum.size * min;
+    shares.forEach((share, i) => {
+      if (atMinimum.has(i)) return;
+      if (!freeShare || (share / freeShare) * freeWidth < min) {
+        atMinimum.add(i);
+        changed = true;
+      }
+    });
+  }
+  return shares.map((share, i) =>
+    atMinimum.has(i) ? min : (share / freeShare) * freeWidth,
   );
+}
 
-  // 4. Clamp strictly between 0.25 and 2.0
-  currentZoom = Math.max(0.25, Math.min(2.0, targetZoom));
-
-  // --- TRACKING ---
-  console.log(
-    `Zoom Level: ${currentZoom.toFixed(2)} (Natural Width: ${Math.round(
-      naturalTableWidth,
-    )}px | Container: ${Math.round(containerRect.width)}px)`,
+// Column widths encode prevalence in a diagnosis view, otherwise they are equal.
+function setColumnWidths(table, sizes, bacteriaTotal) {
+  const weighted = hasPrevalenceView();
+  const shares = globalBacteriaList.map((b) =>
+    weighted ? diseasePrevalenceData[b] || 0 : 1,
   );
+  const widths = distributeWidths(shares, bacteriaTotal, sizes.minBacterium);
 
-  // 5. Apply the new zoom only once
+  const groupCol = table.querySelector("col.group-col");
+  if (groupCol) groupCol.style.width = `${sizes.group}px`;
+  table.querySelector("col.antibiotic-col").style.width =
+    `${sizes.antibiotic}px`;
+  table.querySelectorAll("col.bacterium-col").forEach((col, i) => {
+    col.style.width = `${widths[i]}px`;
+  });
+
+  const tableWidth =
+    sizes.group + sizes.antibiotic + widths.reduce((a, b) => a + b, 0);
+  table.style.width = `${tableWidth}px`;
+  table.style.setProperty("--group-w", `${sizes.group}px`);
+  table.style.setProperty("--antibiotic-w", `${sizes.antibiotic}px`);
+  return tableWidth;
+}
+
+function applyZoom() {
+  const table = document.querySelector("#table-container table");
+  if (table) table.style.zoom = currentZoom;
+  document.getElementById("zoom-reset").textContent =
+    `${Math.round(currentZoom * 100)}%`;
+}
+
+function fitTable() {
+  const container = document.getElementById("table-container");
+  const table = container.querySelector("table");
+  if (!table) return;
+
+  const compact = isCompactLayout();
+  const sizes = compact ? COLUMN_SIZES.compact : COLUMN_SIZES.wide;
+  const style = getComputedStyle(container);
+  const availableWidth =
+    container.clientWidth -
+    parseFloat(style.paddingLeft) -
+    parseFloat(style.paddingRight);
+  const availableHeight = container.clientHeight;
+  const fixedWidth = sizes.group + sizes.antibiotic;
+  const minimumTotal = globalBacteriaList.length * sizes.minBacterium;
+
+  let zoom = 1;
+  if (compact) {
+    // Readable size first; the matrix scrolls sideways.
+    setColumnWidths(
+      table,
+      sizes,
+      Math.max(availableWidth - fixedWidth, minimumTotal + 40),
+    );
+  } else {
+    // Few rows: scale up. A bit too tall: shrink to fit. Much too tall: scroll.
+    table.style.zoom = 1;
+    setColumnWidths(table, sizes, Math.max(minimumTotal, 600));
+    const heightFit = (availableHeight - 4) / table.offsetHeight;
+    zoom = heightFit >= 0.8 ? Math.min(1.4, heightFit) : 0.9;
+
+    const total = Math.max(
+      minimumTotal,
+      Math.min(1500, Math.floor(availableWidth / zoom - fixedWidth)),
+    );
+    const tableWidth = setColumnWidths(table, sizes, total);
+    if (tableWidth * zoom > availableWidth) {
+      zoom = Math.max(0.75, availableWidth / tableWidth);
+    }
+  }
+
+  currentZoom = userZoom === null ? zoom : userZoom;
   applyZoom();
+}
+
+function changeZoom(step) {
+  userZoom = Math.max(0.5, Math.min(2.2, currentZoom + step));
+  currentZoom = userZoom;
+  hideAntibioticTooltip();
+  applyZoom();
+}
+
+function resetZoom() {
+  userZoom = null;
+  fitTable();
+}
+
+function bindZoomControls() {
+  document.getElementById("zoom-in").addEventListener("click", () => changeZoom(0.1));
+  document.getElementById("zoom-out").addEventListener("click", () => changeZoom(-0.1));
+  document.getElementById("zoom-reset").addEventListener("click", resetZoom);
+}
+
+// Re-fit whenever the matrix area changes size; rebuild only if the layout mode flips.
+function observeMatrixSize() {
+  const container = document.getElementById("table-container");
+  let lastWidth = 0;
+  let lastHeight = 0;
+  let timer;
+
+  new ResizeObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const table = container.querySelector("table");
+      if (!table) return;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      const compact = isCompactLayout();
+      const modeChanged = table.classList.contains("compact") !== compact;
+      // On phones the height follows the content and the browser bar; ignore it.
+      const sizeChanged =
+        Math.abs(width - lastWidth) > 4 ||
+        (!compact && Math.abs(height - lastHeight) > 4);
+      lastWidth = width;
+      lastHeight = height;
+
+      if (modeChanged) createTable();
+      else if (sizeChanged) {
+        hideAntibioticTooltip();
+        fitTable();
+      }
+    }, 120);
+  }).observe(container);
 }
