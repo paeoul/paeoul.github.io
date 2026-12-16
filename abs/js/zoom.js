@@ -4,7 +4,7 @@
 const COMPACT_QUERY = "(max-width: 900px), (max-height: 520px)";
 
 const COLUMN_SIZES = {
-  wide: { group: 130, antibiotic: 236, minBacterium: 34 },
+  wide: { group: 120, antibiotic: 216, minBacterium: 34 },
   compact: { group: 0, antibiotic: 136, minBacterium: 36 },
 };
 
@@ -103,7 +103,7 @@ function fitTable() {
     // Keep spare width, otherwise every column sits at the minimum and
     // the widths no longer show prevalence. Only ever lowers the zoom.
     if (hasPrevalenceView()) {
-      const widthFit = availableWidth / (fixedWidth + minimumTotal * 2.3);
+      const widthFit = availableWidth / (fixedWidth + minimumTotal * 2.4);
       zoom = Math.min(zoom, Math.max(0.9, widthFit));
     }
 
