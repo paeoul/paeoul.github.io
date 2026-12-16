@@ -1,7 +1,7 @@
 // ABS – instant search for pathogens and antibiotics.
 
 let searchResults = [];
-let searchActiveIndex = 0;
+let searchActiveIndex = 0; // -1 = no result selected (mouse left the list)
 
 function normalizeSearchText(text) {
   return text
@@ -156,8 +156,11 @@ function bindSearch() {
     } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       if (!searchResults.length) return;
-      const step = event.key === "ArrowDown" ? 1 : -1;
-      searchActiveIndex = (searchActiveIndex + step + searchResults.length) % searchResults.length;
+      const down = event.key === "ArrowDown";
+      const count = searchResults.length;
+      // -1 = nothing selected: Down starts at the top, Up at the bottom.
+      if (searchActiveIndex < 0) searchActiveIndex = down ? 0 : count - 1;
+      else searchActiveIndex = (searchActiveIndex + (down ? 1 : -1) + count) % count;
       renderSearchResults();
       applySearchFilter();
     } else if (event.key === "Enter") {
@@ -184,6 +187,16 @@ function bindSearch() {
     searchActiveIndex = index;
     list.querySelectorAll(".search-result").forEach((el) => {
       el.setAttribute("aria-selected", String(el === option));
+    });
+    applySearchFilter();
+  });
+
+  // Leaving the dropdown drops the selection: no row marked, nothing faded.
+  list.addEventListener("mouseleave", () => {
+    if (searchActiveIndex < 0) return;
+    searchActiveIndex = -1;
+    list.querySelectorAll(".search-result").forEach((el) => {
+      el.setAttribute("aria-selected", "false");
     });
     applySearchFilter();
   });
