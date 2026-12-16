@@ -22,7 +22,7 @@
   --alert: #c4123f;
   --alert-soft: #fff0f3;
 
-  /* Allergy banner in the therapy panel: green */
+  /* Allergy filter (toggles and therapy panel banner): green */
   --filter: #059669;
   --filter-ink: #065f46;
   --filter-soft: #e8f6ef;
@@ -618,7 +618,7 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
 }
 
 .toggle-switch input:checked + .toggle-slider {
-  background: var(--brand);
+  background: var(--filter);
 }
 
 .toggle-switch input:checked + .toggle-slider::before {
@@ -639,8 +639,8 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
 }
 
 .toggle-container:has(input:checked) {
-  background: var(--brand-soft);
-  color: var(--navy);
+  background: var(--filter-soft);
+  color: var(--filter-ink);
 }
 
 .toggle-container:has(input:checked) .allergy-toggle-label {
