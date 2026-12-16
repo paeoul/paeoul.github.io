@@ -22,12 +22,10 @@
   --alert: #c4123f;
   --alert-soft: #fff0f3;
 
-  /* Antibiotic filters (allergy, Antibiotika-Auswahl): green */
+  /* Allergy banner in the therapy panel: green */
   --filter: #059669;
-  --filter-strong: #047857; /* white text on it passes WCAG AA */
   --filter-ink: #065f46;
   --filter-soft: #e8f6ef;
-  --filter-line: #a7dcc4;
 
   /* Susceptibility: original palette (high and low are almost equally light) */
   --sens-high: #a7dca7;
@@ -440,9 +438,12 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
   gap: var(--s2);
   width: 100%;
   min-height: var(--control-h);
-  padding: var(--s2);
+  margin: 0;
+  padding: var(--s2) var(--s3);
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface);
+  color: var(--ink-2);
   font-size: var(--fs-m);
   font-weight: 400;
   line-height: 1.35;
@@ -454,20 +455,22 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
     transform 0.1s;
 }
 
+/* Hover stays white, so it never looks selected */
 .severity-button:hover {
-  border-color: var(--brand);
-  background: var(--brand-soft);
+  border-color: #b9c3d3;
+  color: var(--ink);
 }
 
 .severity-button:active {
   transform: scale(0.98);
 }
 
+/* Same weight as unpressed: labels never re-wrap on click */
 .severity-button.pressed {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: #fff;
-  font-weight: var(--fw-bold);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--navy);
+  box-shadow: inset 3px 0 0 var(--brand);
 }
 
 /* Bottom group: everything that changes which antibiotics are shown */
@@ -484,13 +487,16 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
   margin-bottom: var(--s2);
 }
 
-/* Antibiotika-Auswahl: vertical segmented control */
+/* Antibiotika-Auswahl: vertical segmented pill track */
 .three-way-toggle {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--filter-line);
-  background: var(--surface);
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-track);
+  background: var(--track);
 }
 
 .three-way-toggle input[type="radio"] {
@@ -502,10 +508,13 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
 .three-way-toggle label {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: var(--control-h);
+  justify-content: flex-start;
+  min-height: 30px;
   padding: 0 var(--s3);
-  color: var(--filter-ink);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-2);
   font-size: var(--fs-m);
   font-weight: 400;
   cursor: pointer;
@@ -515,18 +524,16 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
     color 0.15s;
 }
 
-.three-way-toggle label + input + label {
-  border-top: 1px solid var(--filter-line);
-}
-
 .three-way-toggle label:hover {
-  background: var(--filter-soft);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
 }
 
 .three-way-toggle input[type="radio"]:checked + label {
-  background: var(--filter-strong);
-  color: #fff;
+  background: var(--petrol);
+  color: #ffffff;
   font-weight: var(--fw-bold);
+  box-shadow: var(--shadow-lift);
 }
 
 .three-way-toggle input[type="radio"]:focus-visible + label {
@@ -564,12 +571,13 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
   gap: var(--s2);
   min-height: var(--control-h);
   padding: var(--s1) var(--s2);
+  border-radius: var(--radius);
   cursor: pointer;
   transition: background-color 0.15s;
 }
 
 .toggle-container:hover {
-  background: var(--filter-soft);
+  background: var(--surface);
 }
 
 .toggle-switch {
@@ -610,7 +618,7 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
 }
 
 .toggle-switch input:checked + .toggle-slider {
-  background: var(--filter);
+  background: var(--brand);
 }
 
 .toggle-switch input:checked + .toggle-slider::before {
@@ -631,11 +639,11 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
 }
 
 .toggle-container:has(input:checked) {
-  background: var(--filter-soft);
+  background: var(--brand-soft);
+  color: var(--navy);
 }
 
 .toggle-container:has(input:checked) .allergy-toggle-label {
-  color: var(--filter-ink);
   font-weight: var(--fw-bold);
 }
 
