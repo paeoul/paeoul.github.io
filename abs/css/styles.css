@@ -242,12 +242,6 @@ body[data-mode="overview"] #right-sidebar {
   box-shadow: 0 3px 8px rgba(20, 40, 92, 0.3);
 }
 
-.disease-tab.active kbd {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: transparent;
-  color: #cbd8f7;
-}
-
 #disease-selection-container.animated #disease-tabs {
   animation: pulsate 2s ease-out infinite;
 }
@@ -392,12 +386,6 @@ body[data-mode="overview"] #right-sidebar {
   background: var(--navy);
   color: #fff;
   box-shadow: 0 4px 12px rgba(20, 40, 92, 0.28);
-}
-
-.severity-button.pressed kbd {
-  border-color: transparent;
-  background: #fff;
-  color: var(--navy);
 }
 
 /* Allergy toggles: shown once a patient group is selected */
@@ -592,7 +580,7 @@ body[data-mode="overview"] #right-sidebar {
 #search-input {
   width: 100%;
   min-height: 38px;
-  padding: 6px 34px 6px 12px;
+  padding: 6px 12px;
   border: 1.5px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -603,17 +591,6 @@ body[data-mode="overview"] #right-sidebar {
   outline: none;
   border-color: var(--brand);
   box-shadow: 0 0 0 3px rgba(28, 95, 212, 0.18);
-}
-
-#search-box > kbd {
-  position: absolute;
-  right: 8px;
-  pointer-events: none;
-}
-
-#search-input:focus ~ kbd,
-#search-input:not(:placeholder-shown) ~ kbd {
-  display: none;
 }
 
 #search-results {
@@ -2059,9 +2036,8 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 }
 
-/* No keyboard: hide the shortcut hints */
+/* No keyboard: hide the shortcut help */
 @media (pointer: coarse) {
-  kbd,
   #help-btn {
     display: none;
   }

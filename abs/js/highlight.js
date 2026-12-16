@@ -182,7 +182,7 @@ function renderInspector() {
         "inspector-hint",
         touch
           ? "Tippen Sie auf eine Zelle, eine Substanz oder einen Erreger."
-          : "Klick auf Zelle, Substanz oder Erreger fixiert die Auswahl · / Suche · ? Tastenkürzel",
+          : "Klick auf Zelle, Substanz oder Erreger fixiert die Auswahl",
       ),
     );
     return;
@@ -212,7 +212,7 @@ function renderInspector() {
   if (pinnedFocus) {
     const close = createElement("button", "inspector-close", "×");
     close.type = "button";
-    close.title = "Auswahl lösen (Esc)";
+    close.title = "Auswahl lösen";
     close.setAttribute("aria-label", "Auswahl lösen");
     inspector.appendChild(close);
   }

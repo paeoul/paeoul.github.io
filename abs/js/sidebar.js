@@ -44,7 +44,6 @@ function createSeverityButtons() {
     .attr("aria-pressed", "false")
     .on("click", (event, d) => selectSeverity(d));
 
-  buttons.append("kbd").text((d, i) => SEVERITY_KEYS[i] || "");
   buttons.append("span").text((d) => d);
 }
 

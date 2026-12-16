@@ -20,7 +20,6 @@ function initializeDiseaseSelector(config) {
     .attr("data-disease", (d) => d.value)
     .on("click", (event, d) => switchDisease(d.value || null));
 
-  tabs.append("kbd").text((d, i) => i);
   tabs.append("span").text((d) => d.label);
 
   initThreeWayToggle();
