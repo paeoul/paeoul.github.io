@@ -1,18 +1,13 @@
 {
   "Leichte Pneumonie": {
     "no_penicillin_allergy": {
-      "primary_recommendation": [
-        "Amoxicillin"
-      ],
+      "primary_recommendation": ["Amoxicillin"],
       "secondary_recommendation": [
         "Doxycycline",
         "Azithromycin",
         "Clarithromycin"
       ],
-      "tertiary_recommendation": [
-        "Moxifloxacin",
-        "Levofloxacin"
-      ]
+      "tertiary_recommendation": ["Moxifloxacin", "Levofloxacin"]
     },
     "penicillin_allergy": {
       "primary_recommendation": [
@@ -21,11 +16,7 @@
         "Clarithromycin"
       ],
       "secondary_recommendation": [],
-      "tertiary_recommendation": [
-        "Clarithromycin",
-        "Moxifloxacin",
-        "Levofloxacin"
-      ]
+      "tertiary_recommendation": ["Moxifloxacin", "Levofloxacin"]
     },
     "b_lactam_allergy": {
       "primary_recommendation": [
@@ -40,7 +31,6 @@
         "Levofloxacin"
       ]
     }
-
   },
   "Mittelschwere Pneumonie": {
     "no_penicillin_allergy": {
@@ -50,35 +40,18 @@
         "Ceftriaxon",
         "Cefotaxim"
       ],
-      "primary_recommendation_addon": [
-        "Azithromycin"
-      ],
-      "secondary_recommendation": [
-        "Moxifloxacin",
-        "Levofloxacin"
-      ],
+      "primary_recommendation_addon": ["Azithromycin"],
+      "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
     "penicillin_allergy": {
-      "primary_recommendation": [
-        "Cefuroxim",
-        "Ceftriaxon",
-        "Cefotaxim"
-      ],
-      "primary_recommendation_addon": [
-        "Azithromycin"
-      ],
-      "secondary_recommendation": [
-        "Moxifloxacin",
-        "Levofloxacin"
-      ],
+      "primary_recommendation": ["Cefuroxim", "Ceftriaxon", "Cefotaxim"],
+      "primary_recommendation_addon": ["Azithromycin"],
+      "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
     "b_lactam_allergy": {
-      "primary_recommendation": [
-        "Moxifloxacin",
-        "Levofloxacin"
-      ],
+      "primary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "secondary_recommendation": [],
       "tertiary_recommendation": []
     }
@@ -90,34 +63,18 @@
         "Ceftriaxon",
         "Cefotaxim"
       ],
-      "primary_recommendation_addon": [
-        "Azithromycin"
-      ],
-      "secondary_recommendation": [
-        "Moxifloxacin",
-        "Levofloxacin"
-      ],
+      "primary_recommendation_addon": ["Azithromycin"],
+      "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
     "penicillin_allergy": {
-      "primary_recommendation": [
-        "Ceftriaxon",
-        "Cefotaxim"
-      ],
-      "primary_recommendation_addon": [
-        "Azithromycin"
-      ],
-      "secondary_recommendation": [
-        "Moxifloxacin",
-        "Levofloxacin"
-      ],
+      "primary_recommendation": ["Ceftriaxon", "Cefotaxim"],
+      "primary_recommendation_addon": ["Azithromycin"],
+      "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
     "b_lactam_allergy": {
-      "primary_recommendation": [
-        "Moxifloxacin",
-        "Levofloxacin"
-      ],
+      "primary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "secondary_recommendation": [],
       "tertiary_recommendation": []
     }
