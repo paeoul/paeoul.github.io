@@ -1578,7 +1578,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 
 /* --------------------------------- 9 Overlays --------------------------- */
 #disclaimer-modal {
-  display: none; /* <--- HIDDEN WHILE CODING */ /* Flex to center */
+  display: flex; /* <--- HIDDEN WHILE CODING */ /* Flex to center */
   position: fixed;
   z-index: 10000;
   inset: 0;
