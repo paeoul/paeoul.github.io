@@ -103,7 +103,7 @@ function fitTable() {
     // Keep spare width, otherwise every column sits at the minimum and
     // the widths no longer show prevalence. Only ever lowers the zoom.
     if (hasPrevalenceView()) {
-      const widthFit = availableWidth / (fixedWidth + minimumTotal * 1.6);
+      const widthFit = availableWidth / (fixedWidth + minimumTotal * 2.3);
       zoom = Math.min(zoom, Math.max(0.9, widthFit));
     }
 
@@ -134,8 +134,12 @@ function resetZoom() {
 }
 
 function bindZoomControls() {
-  document.getElementById("zoom-in").addEventListener("click", () => changeZoom(0.1));
-  document.getElementById("zoom-out").addEventListener("click", () => changeZoom(-0.1));
+  document
+    .getElementById("zoom-in")
+    .addEventListener("click", () => changeZoom(0.1));
+  document
+    .getElementById("zoom-out")
+    .addEventListener("click", () => changeZoom(-0.1));
   document.getElementById("zoom-reset").addEventListener("click", resetZoom);
 }
 
