@@ -14,14 +14,5 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
       disclaimerModal.style.display = "none";
     }, 500);
-
-    // Trigger animations after accept
-    const diseaseContainer = document.getElementById(
-      "disease-selection-container",
-    );
-    if (diseaseContainer) diseaseContainer.classList.add("animated");
-    setTimeout(() => {
-      if (diseaseContainer) diseaseContainer.classList.remove("animated");
-    }, 4000);
   });
 });

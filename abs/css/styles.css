@@ -203,6 +203,9 @@ body[data-mode="overview"] #right-sidebar {
 }
 
 #disease-selection-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-width: 0;
   margin-left: auto;
 }
@@ -250,17 +253,32 @@ body[data-mode="overview"] #right-sidebar {
   box-shadow: 0 3px 8px rgba(20, 40, 92, 0.3);
 }
 
-#disease-selection-container.animated #disease-tabs {
-  animation: pulsate 2s ease-out infinite;
+/* Static cue on the start view only; waits for the tabs to exist */
+.diagnose-cue {
+  display: none;
+  flex-shrink: 0;
+  color: var(--brand);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-@keyframes pulsate {
-  0% {
-    box-shadow: 0 0 0 0 rgba(28, 95, 212, 0.55);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 10px rgba(28, 95, 212, 0);
+body[data-mode="overview"]
+  #disease-selection-container:has(.disease-tab)
+  .diagnose-cue {
+  display: block;
+}
+
+body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
+  outline: 2px solid var(--brand);
+}
+
+/* No room for the label on narrow desktop windows: the outline remains */
+@media (min-width: 901px) and (max-width: 1220px) {
+  body[data-mode="overview"]
+    #disease-selection-container:has(.disease-tab)
+    .diagnose-cue {
+    display: none;
   }
 }
 
@@ -1767,8 +1785,12 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 
   #disease-selection-container {
     order: 3;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
     width: 100%;
     margin: 0;
+    padding: 2px; /* room for the start-view outline */
   }
 
   .disease-tab {

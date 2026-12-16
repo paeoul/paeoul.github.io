@@ -34,17 +34,3 @@ Promise.all([
     console.error(error);
     showToast("Daten konnten nicht geladen werden. Bitte Seite neu laden.");
   });
-
-// /////////////////////////////////////////////////////////////////////////////
-
-document.addEventListener("DOMContentLoaded", function () {
-  const diseaseContainer = document.getElementById(
-    "disease-selection-container",
-  );
-  if (diseaseContainer) {
-    diseaseContainer.classList.add("animated");
-    setTimeout(() => {
-      diseaseContainer.classList.remove("animated");
-    }, 4000);
-  }
-});
