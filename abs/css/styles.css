@@ -193,28 +193,38 @@ body[data-mode="overview"] #right-sidebar {
   background: var(--surface-2);
 }
 
+/* Flat bar on three lines of the columns below: logo cell = left rail,
+   title = search field, active tab underline = bottom hairline */
 #topbar {
   grid-area: top;
   display: flex;
-  align-items: center;
-  --topbar-gap: var(--s4);
-  gap: var(--topbar-gap);
+  align-items: stretch;
+  gap: var(--s4);
+  height: 56px;
   min-width: 0;
-  padding: var(--s2) var(--pad);
+  padding: 0 var(--pad);
   border-bottom: 1px solid var(--line);
+}
+
+/* Continues the sidebar hairline to the top of the page */
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--rail-w);
+  margin-left: calc(-1 * var(--pad));
+  padding: 0 var(--s2);
+  border-right: 1px solid var(--line);
 }
 
 .img-container {
   display: flex;
-  justify-content: center;
-  flex-shrink: 0;
-  /* Puts the title divider on the edge of the left sidebar:
-     rail - topbar padding - topbar gap - sidebar hairline */
-  width: calc(var(--rail-w) - var(--pad) - var(--topbar-gap) - 1px);
 }
 
 #logo-img {
-  width: 112px;
+  width: 104px;
   height: auto;
   transition: transform 0.2s;
 }
@@ -223,14 +233,12 @@ body[data-mode="overview"] #right-sidebar {
   transform: scale(1.04);
 }
 
+/* Gives way before the tabs do */
 .title-block {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s1);
+  flex-shrink: 100;
+  align-items: center;
   min-width: 0;
-  padding-left: var(--pad);
-  border-left: 1px solid var(--line);
 }
 
 #dynamic-header {
@@ -245,31 +253,29 @@ body[data-mode="overview"] #right-sidebar {
 }
 
 .prototype-chip {
-  padding: 0 var(--s2);
-  background: var(--alert-soft);
   color: var(--alert);
-  font-size: var(--fs-s);
+  font-size: 11px;
   font-weight: var(--fw-bold);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
 #disease-selection-container {
   display: flex;
-  align-items: center;
-  gap: var(--s3);
+  align-items: stretch;
+  gap: var(--s5);
   min-width: 0;
   margin-left: auto;
 }
 
+/* Full bar height; the 1px overlap puts the underline on the hairline */
 #disease-tabs {
   position: relative;
   display: flex;
-  gap: 4px;
+  gap: var(--s5);
+  margin-bottom: -1px;
   overflow-x: auto;
-  padding: var(--s1);
-  background: var(--surface-2);
+  overflow-y: hidden;
   scrollbar-width: none;
 }
 
@@ -280,37 +286,42 @@ body[data-mode="overview"] #right-sidebar {
 .disease-tab {
   display: flex;
   align-items: center;
-  gap: var(--s2);
-  min-height: var(--control-h);
-  padding: var(--s1) var(--s3);
+  padding: 0 2px;
   border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   background: transparent;
-  color: var(--ink-2);
+  color: var(--muted);
   font-size: var(--fs-l);
   font-weight: 400;
   white-space: nowrap;
-  transition:
-    background-color 0.18s,
-    color 0.18s;
+  transition: color 0.18s;
 }
 
 .disease-tab:hover {
-  background: var(--brand-soft);
+  color: var(--ink);
 }
 
+/* Looks bold through the shadow, so no tab changes width */
 .disease-tab.active {
-  background: var(--navy);
-  color: #fff;
-  font-weight: var(--fw-bold);
+  border-bottom-color: var(--navy);
+  color: var(--navy);
+  text-shadow: 0 0 0.65px currentColor;
 }
 
-/* Static cue on the start view only; waits for the tabs to exist */
+/* Inside the tab: the scrolling row would clip an outer outline */
+.disease-tab:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Static cue on the start view only; waits for the tabs to exist.
+   Sits before the tabs, so they never move between views. */
 .diagnose-cue {
   display: none;
   flex-shrink: 0;
-  color: var(--brand);
+  align-self: center;
+  color: var(--muted);
   font-size: var(--fs-m);
-  font-weight: var(--fw-bold);
   white-space: nowrap;
 }
 
@@ -320,23 +331,10 @@ body[data-mode="overview"]
   display: block;
 }
 
-body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
-  outline: 2px solid var(--brand);
-}
-
-/* No room for the label on narrow desktop windows: the outline remains */
-@media (min-width: 901px) and (max-width: 1220px) {
-  body[data-mode="overview"]
-    #disease-selection-container:has(.disease-tab)
-    .diagnose-cue {
-    display: none;
-  }
-}
-
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--s1);
   flex-shrink: 0;
 }
 
@@ -358,15 +356,16 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
 .icon-button {
   width: var(--control-h);
   height: var(--control-h);
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 0;
+  background: transparent;
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
-  color: var(--ink-2);
+  color: var(--muted);
 }
 
 .icon-button:hover {
-  background: var(--brand-soft);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 /* -------------------------------- 3 Left rail ---------------------------- */
@@ -1723,21 +1722,14 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 }
 
-/* The disease tabs need the room; the active tab names the view */
+/* Tighter tabs leave room for the title */
 @media (min-width: 901px) and (max-width: 1400px) {
-  #dynamic-header {
-    display: none;
-  }
-
-  /* Two lines: wins back the room the wider logo column takes from the tabs */
-  .prototype-chip {
-    max-width: 130px;
-    white-space: normal;
+  #disease-selection-container,
+  #disease-tabs {
+    gap: var(--s4);
   }
 
   .disease-tab {
-    gap: var(--s1);
-    padding: var(--s1) var(--s2);
     font-size: var(--fs-m);
   }
 
@@ -1746,30 +1738,21 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   }
 }
 
-/* Too narrow to line the divider up without cutting off the tabs */
+/* Too narrow for a logo cell as wide as the rail */
 @media (min-width: 901px) and (max-width: 1099px) {
-  .img-container {
+  .brand-block {
     width: auto;
   }
 }
 
+/* The active tab names the view */
 @media (max-width: 1240px) {
   :root {
     --guide-w: 272px;
   }
 
-  body[data-mode="disease"] .title-block,
-  .impressum-link {
-    font-size: var(--fs-s);
-  }
-
-  body[data-mode="disease"] .title-block {
+  .title-block {
     display: none;
-  }
-
-  /* No divider to line up here, so the tabs get the room */
-  body[data-mode="disease"] .img-container {
-    width: auto;
   }
 }
 
