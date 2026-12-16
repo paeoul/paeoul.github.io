@@ -709,12 +709,18 @@ body[data-mode="overview"]
   border: 1px solid var(--line);
   background: var(--surface);
   box-shadow: var(--shadow-pop);
+  /* Type column sized by its longest label, shared by all rows via subgrid */
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: var(--s3);
 }
 
 .search-result {
-  display: flex;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: var(--s2);
   width: 100%;
   min-height: var(--control-h);
   padding: var(--s1) var(--s3);
@@ -723,14 +729,12 @@ body[data-mode="overview"]
   text-align: left;
 }
 
-.search-result:hover,
+/* Hover sets aria-selected in search.js, so one style covers mouse and keys */
 .search-result[aria-selected="true"] {
   background: var(--brand-soft);
 }
 
 .search-type {
-  width: 80px;
-  flex-shrink: 0;
   color: var(--muted);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
@@ -739,7 +743,7 @@ body[data-mode="overview"]
 }
 
 .search-name {
-  flex: 1;
+  grid-column: 2;
   font-size: var(--fs-m);
   font-weight: 400;
 }
@@ -751,6 +755,7 @@ body[data-mode="overview"]
 }
 
 .search-empty {
+  grid-column: 1 / -1;
   margin: 0;
   padding: var(--s3);
   color: var(--muted);

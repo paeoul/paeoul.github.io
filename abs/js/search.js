@@ -44,7 +44,9 @@ function findSearchMatches(query) {
   ].sort((a, b) => Number(b.visible) - Number(a.visible));
 }
 
-// Fades everything that does not match while the user is typing.
+// While the user is typing, the matrix previews the result selected in the
+// dropdown: its row or column stays lit, everything else fades. A result the
+// current view does not show ("→ Alle", "→ Übersicht") fades nothing.
 function applySearchFilter() {
   const table = document.querySelector("#table-container table");
   if (!table) return;
@@ -52,21 +54,21 @@ function applySearchFilter() {
     .querySelectorAll(".search-dim")
     .forEach((el) => el.classList.remove("search-dim"));
 
-  const query = getSearchQuery();
-  if (!query) return;
+  const active = getSearchQuery() ? searchResults[searchActiveIndex] : null;
+  if (!active) return;
+  // Checked live: the table may have re-rendered since the list was built.
+  const shown = active.type === "antibiotic" ? antibioticNameCells : bacteriumHeaderCells;
+  if (!shown[active.name]) return;
 
-  const rows = new Set(globalAntibioticsList.map((e) => e.antibiotic).filter((n) => matchesSearch(n, query)));
-  const columns = new Set(globalBacteriaList.filter((n) => matchesSearch(n, query)));
+  const dim = (selector, key) =>
+    table.querySelectorAll(selector).forEach((cell) => {
+      if (cell.dataset[key] !== active.name) cell.classList.add("search-dim");
+    });
 
-  if (rows.size) {
-    table.querySelectorAll("td[data-antibiotic]").forEach((cell) => {
-      if (!rows.has(cell.dataset.antibiotic)) cell.classList.add("search-dim");
-    });
-  }
-  if (columns.size) {
-    table.querySelectorAll("[data-bacterium]").forEach((cell) => {
-      if (!columns.has(cell.dataset.bacterium)) cell.classList.add("search-dim");
-    });
+  if (active.type === "antibiotic") {
+    dim("td.data-cell, td.antibiotic-name", "antibiotic");
+  } else {
+    dim("td.data-cell, th[data-bacterium]", "bacterium");
   }
 }
 
@@ -157,6 +159,7 @@ function bindSearch() {
       const step = event.key === "ArrowDown" ? 1 : -1;
       searchActiveIndex = (searchActiveIndex + step + searchResults.length) % searchResults.length;
       renderSearchResults();
+      applySearchFilter();
     } else if (event.key === "Enter") {
       event.preventDefault();
       if (getSearchQuery() && searchResults[searchActiveIndex]) {
@@ -169,6 +172,20 @@ function bindSearch() {
     event.stopPropagation();
     const option = event.target.closest(".search-result");
     if (option) selectSearchResult(searchResults[Number(option.dataset.index)]);
+  });
+
+  // Hover selects like the arrow keys, so the matrix previews the result.
+  // Only aria-selected is toggled: re-rendering would replace the hovered row.
+  list.addEventListener("mouseover", (event) => {
+    const option = event.target.closest(".search-result");
+    if (!option) return;
+    const index = Number(option.dataset.index);
+    if (index === searchActiveIndex) return;
+    searchActiveIndex = index;
+    list.querySelectorAll(".search-result").forEach((el) => {
+      el.setAttribute("aria-selected", String(el === option));
+    });
+    applySearchFilter();
   });
 
   // pointerdown: matrix and panel clicks stop propagation before reaching document
