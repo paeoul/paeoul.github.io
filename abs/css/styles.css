@@ -748,22 +748,29 @@ body[data-mode="overview"] #disease-tabs:has(.disease-tab) {
   font-size: var(--fs-m);
 }
 
+/* Quiet toggle, pushed to the right of the search */
 .tool-button {
   min-height: var(--control-h);
+  margin-left: auto;
   padding: 0 var(--s3);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-2);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
   font-size: var(--fs-m);
   font-weight: 400;
 }
 
-.tool-button[aria-pressed="true"] {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: #fff;
+.tool-button[aria-pressed="false"]:hover {
+  color: var(--ink);
 }
 
+.tool-button[aria-pressed="true"] {
+  background: var(--brand-soft);
+  color: var(--navy);
+  font-weight: var(--fw-bold);
+}
+
+/* Zoom: right end of the legend bar */
 .zoom-buttons {
   display: flex;
   margin-left: auto;
