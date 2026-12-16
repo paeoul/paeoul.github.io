@@ -54,6 +54,15 @@ function selectSeverity(level) {
     .classed("pressed", (d) => d === selectedSeverityLevel)
     .attr("aria-pressed", (d) => String(d === selectedSeverityLevel));
   refreshRecommendations();
+  if (selectedSeverityLevel) unfoldSidebar();
+}
+
+// Replays the reveal; the forced reflow lets the same animation start again.
+function unfoldSidebar() {
+  const content = document.getElementById("sidebar-content");
+  content.classList.remove("unfold");
+  void content.offsetWidth;
+  content.classList.add("unfold");
 }
 
 // One entry point after any change of severity, allergy or table content.

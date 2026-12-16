@@ -1291,6 +1291,22 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   animation: rise 0.25s ease;
 }
 
+/* Einteilung chosen: unfolds from the top, timed like the allergy filter */
+#sidebar-content.unfold {
+  animation: unfold 0.3s ease;
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 /* Sits at the bottom; follows the text when the panel scrolls */
 #right-sidebar .impressum-link {
   margin-top: auto;
