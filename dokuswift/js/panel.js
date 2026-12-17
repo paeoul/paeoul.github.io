@@ -15,6 +15,8 @@
   const LABEL_UNDO = "Rückgängig";
   const COPIED_MS = 1600;
   const TOAST_MS = 6000;
+  // Local previews reload on every save (Go Live), so no close warning there
+  const LOCAL_PREVIEW = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 
   let sections = null;
   let store = null;
@@ -262,7 +264,7 @@
     el.copy.addEventListener("click", copy);
     el.reset.addEventListener("click", reset);
     el.toastAction.addEventListener("click", onToastAction);
-    window.addEventListener("beforeunload", onBeforeUnload);
+    if (!LOCAL_PREVIEW) window.addEventListener("beforeunload", onBeforeUnload);
 
     show(generated());
     uncopied = false;
