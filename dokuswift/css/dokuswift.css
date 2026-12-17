@@ -58,6 +58,7 @@
   --panel-w: clamp(360px, 30vw, 520px);
   --label-w: 184px;
   --group-pad: var(--s3);
+  --tile-min: 190px;
   --form-max: 920px;
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -369,10 +370,12 @@ button:disabled {
   padding: var(--group-pad) var(--s4);
 }
 
+/* One invisible grid for every question: the same column positions everywhere,
+   so the checkboxes form straight vertical lines. Tiles in a row share one height. */
 .opts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--tile-min), 100%), 1fr));
+  gap: var(--s2);
 }
 
 /* Narrow form column: label strip above the options */
@@ -397,10 +400,10 @@ button:disabled {
 /* Chip: the whole surface toggles the hidden native checkbox */
 .opt {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--s2);
-  max-width: 100%;
+  min-width: 0;
   min-height: var(--chip-h);
   padding: 5px var(--s3) 5px 10px;
   border: 1px solid var(--line-strong);
@@ -450,8 +453,15 @@ button:disabled {
   transition: background-color 0.15s, border-color 0.15s;
 }
 
+/* Wraps between words; a word is only broken if it cannot fit at all */
+.opt-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* At the tile's right edge, so these cues line up too */
 .opt-more {
-  margin-left: -2px;
+  margin-left: auto;
   color: var(--muted);
 }
 
@@ -474,6 +484,7 @@ button:disabled {
 
 /* Free-text slot: dashed while empty, selected while filled */
 .opt--free {
+  align-items: stretch;
   padding: 0;
   border-style: dashed;
   cursor: text;
@@ -494,9 +505,8 @@ button:disabled {
 }
 
 .free-input {
-  width: 11em;
-  min-width: 9em;
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
   min-height: calc(var(--chip-h) - 2px);
   padding: 0 var(--s3);
   border: 0;
@@ -504,7 +514,6 @@ button:disabled {
   outline: none;
   background: transparent;
   font-size: var(--fs-m);
-  field-sizing: content;
 }
 
 .free-input::placeholder,
@@ -515,7 +524,7 @@ button:disabled {
 
 /* Narrative (Schilderung): full width, grows with its text */
 .narrative-wrap {
-  flex: 1 1 100%;
+  grid-column: 1 / -1;
   display: flex;
 }
 
