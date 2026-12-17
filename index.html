@@ -196,7 +196,10 @@
 
       .logo {
         display: block;
-        width: clamp(280px, 58vw, 720px);
+        /* Width follows the screen width, but also the screen height, so the
+           tool panels stay in view on short screens (about 485px wide at
+           768px height, the full 720px from about 900px height up). */
+        width: min(clamp(280px, 58vw, 720px), max(300px, calc(178vh - 881px)));
         height: auto;
         mix-blend-mode: multiply; /* white background of the PNG drops out */
         user-select: none;
