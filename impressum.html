@@ -4,122 +4,227 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, interactive-widget=overlays-content">
+  <meta name="theme-color" content="#e9edf4">
   <title>Impressum</title>
   <link rel="icon" href="./assets/DS_resize.png" type="image/png">
   <style>
+    /* =====================================================================
+       Impressum & Datenschutz – same product family as the start page
+       (values copied from ./index.html; keep them in sync by hand)
+       ===================================================================== */
     :root {
-      --body-font-family: 'Helvetica', sans-serif;
-
-      --primary-color: #008DCA;
-      --secondary-color: #0f4067;
-      --accent-color: #CDE4F6;
-      --extra-accent-color: #3CB371;
-      --background-color: #FFFFFF;
-      --text-color: #333333;
-
-      --heading-font-size: 2em;
-      --subheading-font-size: 1.5em;
-      --body-font-size: 16px;
-      --small-font-size: 12px;
-      --border-radius: 4px;
-      --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      --transition-duration: 0.3s;
+      --canvas: #e9edf4;
+      --surface: #ffffff;
+      --surface-2: #f4f6fa;
+      --line: #dbe2ec;
+      --line-strong: #b9c3d3;
+      --ink: #0b1526;
+      --ink-2: #334155;
+      --muted: #5b6b82;
+      --brand: #1c5fd4;
+      --navy: #14285c;
+      --brand-soft: #e6eefc;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.06);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    body {
-      font-family: var(--body-font-family);
-      background-color: var(--background-color);
-      color: var(--text-color);
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-
-    .impressum-container {
-      background-color: #f0f4f8;
-      padding: 20px;
-      border-radius: var(--border-radius);
-      box-shadow: var(--box-shadow);
-      max-width: 800px;
-      width: 90%;
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: clamp(24px, 6vh, 64px) 16px 48px;
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      background: var(--canvas);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Faint blueprint grid, fading out towards the edges */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(20, 40, 92, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 40, 92, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-position: center top;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, #000 15%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, #000 15%, transparent 78%);
+    }
+
+    ::selection {
+      background: var(--brand-soft);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .impressum-container {
+      position: relative;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow-wrap: break-word;
+    }
+
+    /* Logo: the PNG has an opaque white background, which disappears on the white card anyway */
     .header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header a {
+      display: inline-block;
+      border-radius: 6px;
     }
 
     .logo-img {
-      width: 350px;
+      display: block;
+      width: min(360px, 70vw);
       height: auto;
-      margin-bottom: 10px;
+      mix-blend-mode: multiply;
     }
 
     h1 {
-      font-size: 2.5em;
-      color: var(--primary-color);
-      margin-bottom: 10px;
+      margin: 24px 0 0;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    /* Second main heading (Datenschutzerklärung) starts a new part of the page */
+    .impressum-container > h1 {
+      margin: 56px 0 8px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
     }
 
     h2 {
-      font-size: 1.8em;
-      color: var(--secondary-color);
-      margin-top: 20px;
-      margin-bottom: 10px;
-      border-bottom: 2px solid var(--primary-color);
-      padding-bottom: 5px;
+      margin: 40px 0 12px;
+      padding-left: 12px;
+      border-left: 3px solid var(--brand);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+
+    h3 {
+      margin: 28px 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    h4 {
+      margin: 20px 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
     }
 
     p {
-      font-size: var(--body-font-size);
-      line-height: 1.6;
-      margin: 10px 0;
+      margin: 0 0 12px;
     }
 
+    ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li::marker {
+      color: var(--line-strong);
+    }
+
+    address {
+      margin: 0 0 12px;
+      padding: 12px 16px;
+      font-style: normal;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    /* Small eyebrow labels in the Impressum block */
     .section {
-      font-weight: bold;
-      font-size: 1.2em;
-      margin-top: 15px;
-      color: var(--secondary-color);
+      margin: 28px 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section a {
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .section + p {
+      font-size: 16px;
+      color: var(--ink);
     }
 
     a {
-      color: var(--primary-color);
+      color: var(--brand);
       text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
     }
 
     a:hover {
-      text-decoration: underline;
+      border-bottom-color: var(--brand);
     }
 
-    /* Responsive Design */
+    .header a:hover {
+      border-bottom-color: transparent;
+    }
+
     @media (max-width: 768px) {
-      .impressum-container {
-        padding: 15px;
-      }
-
-      .logo-img {
-        width: 120px;
-      }
-
-      h1 {
-        font-size: 2em;
-      }
-
-      h2 {
-        font-size: 1.5em;
-      }
-
-      p {
+      body {
         font-size: 14px;
       }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 17px;
+        margin-top: 32px;
+      }
+    }
 
-      .section {
-        font-size: 1em;
+    @media (prefers-reduced-motion: reduce) {
+      a {
+        transition: none;
       }
     }
   </style>
@@ -279,8 +384,6 @@
           von Rechtsanspr&uuml;chen oder zum Schutz der Rechte einer anderen nat&uuml;rlichen oder juristischen Person oder aus Gr&uuml;nden eines wichtigen &ouml;ffentlichen Interesses der Europ&auml;ischen Union oder eines Mitgliedstaats
           verarbeitet werden.</p>
         <p>Quelle: <a href="https://www.e-recht24.de">https://www.e-recht24.de</a></p>
-      </div>
-    </div>
   </div>
 </body>
 
