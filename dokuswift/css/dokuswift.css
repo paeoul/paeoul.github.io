@@ -229,6 +229,22 @@ button:disabled {
   color: var(--ink);
 }
 
+/* "Bogen als PDF": same blue as the Kopieren button, an important action */
+.top-link-primary,
+.top-link-primary:hover {
+  color: #fff;
+  font-weight: var(--fw-bold);
+}
+
+.top-link-primary {
+  background: var(--brand);
+  box-shadow: var(--shadow-lift);
+}
+
+.top-link-primary:hover {
+  background: var(--navy);
+}
+
 /* ---------------------------------- 3 Rail ------------------------------- */
 #rail {
   grid-area: rail;
