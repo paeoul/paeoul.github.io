@@ -1,29 +1,35 @@
-// ABS – antibiotic dosing popover.
+// ABS – popovers: the antibiotic dosing tooltip and the shared placement helper.
 
-function showAntibioticTooltip(referenceElement, text) {
-  const tooltip = document.getElementById("antibiotic-tooltip");
-  tooltip.innerHTML = text;
-  tooltip.style.display = "block";
-  tooltip.style.left = "0px";
-  tooltip.style.top = "0px";
+// Places a visible popover under its reference element, inside the viewport.
+function placePopover(popover, referenceElement) {
+  popover.style.left = "0px";
+  popover.style.top = "0px";
 
-  const tooltipRect = tooltip.getBoundingClientRect();
+  const popoverRect = popover.getBoundingClientRect();
   const refRect = referenceElement.getBoundingClientRect();
   const refCenter = refRect.left + refRect.width / 2;
 
-  // Keep the popover inside the viewport; flip above the cell near the bottom.
+  // Keep the popover inside the viewport; flip above the reference near the bottom.
   const left = Math.max(
     8,
-    Math.min(refCenter - tooltipRect.width / 2, window.innerWidth - tooltipRect.width - 8),
+    Math.min(refCenter - popoverRect.width / 2, window.innerWidth - popoverRect.width - 8),
   );
   let top = refRect.bottom + 12;
-  const flip = top + tooltipRect.height > window.innerHeight - 8;
-  if (flip) top = Math.max(8, refRect.top - tooltipRect.height - 12);
+  const flip = top + popoverRect.height > window.innerHeight - 8;
+  if (flip) top = Math.max(8, refRect.top - popoverRect.height - 12);
 
-  tooltip.classList.toggle("above", flip);
-  tooltip.style.left = `${left}px`;
-  tooltip.style.top = `${top}px`;
-  tooltip.style.setProperty("--arrow-left", `${refCenter - left}px`);
+  popover.classList.toggle("above", flip);
+  popover.style.left = `${left}px`;
+  popover.style.top = `${top}px`;
+  popover.style.setProperty("--arrow-left", `${refCenter - left}px`);
+}
+
+function showAntibioticTooltip(referenceElement, text) {
+  hideSourcePopover(); // one popover at a time
+  const tooltip = document.getElementById("antibiotic-tooltip");
+  tooltip.innerHTML = text;
+  tooltip.style.display = "block";
+  placePopover(tooltip, referenceElement);
 }
 
 function hideAntibioticTooltip() {

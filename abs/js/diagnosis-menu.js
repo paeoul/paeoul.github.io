@@ -41,6 +41,7 @@ function openDiagnosisMenu() {
   document.getElementById("diagnosis-menu").hidden = false;
   document.getElementById("diagnosis-button").setAttribute("aria-expanded", "true");
   hideAntibioticTooltip();
+  hideSourcePopover();
   const options = getDiagnosisOptions();
   const selected = options.find((o) => o.getAttribute("aria-selected") === "true");
   (selected || options[0])?.focus();

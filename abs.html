@@ -24,6 +24,11 @@
           d="M12 2l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"
         />
       </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14L21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
     </svg>
 
     <div id="disclaimer-modal">
@@ -263,6 +268,14 @@
 
     <div id="antibiotic-tooltip" style="display: none" role="tooltip"></div>
 
+    <div
+      id="source-popover"
+      role="dialog"
+      aria-label="Quelle"
+      tabindex="-1"
+      hidden
+    ></div>
+
     <div id="image-modal" class="modal" role="dialog" aria-label="Einteilung">
       <button type="button" class="close" aria-label="Schließen">
         &times;
@@ -319,6 +332,7 @@
     <script src="./abs/js/disclaimer.js"></script>
     <script src="./abs/js/filters.js"></script>
     <script src="./abs/js/tooltip.js"></script>
+    <script src="./abs/js/sources.js"></script>
     <script src="./abs/js/highlight.js"></script>
     <script src="./abs/js/sidebar.js"></script>
     <script src="./abs/js/recommendations.js"></script>

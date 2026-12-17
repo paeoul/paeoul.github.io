@@ -99,6 +99,8 @@ function toggleSpotlight() {
 
 function updateRightSidebar(severityLevel) {
   const sidebarContent = d3.select("#sidebar-content");
+  hideSourcePopover(); // its circle is about to be replaced
+  resetSourceNumbering();
   sidebarContent.html("");
 
   if (!severityLevel || !severityInfoData[severityLevel]) {
@@ -140,12 +142,18 @@ function updateRightSidebar(severityLevel) {
       );
   }
 
-  sidebarContent
+  // Trailing line breaks would push the source circle onto an empty line.
+  const guidelineText = sidebarContent
     .append("div")
     .attr("class", "right-sidebar-content")
-    .html(info.content);
+    .html(info.content.replace(/(?:\s*<br\s*\/?>)+\s*$/i, ""));
+  renderSourceMarkers(guidelineText.node(), "guideline");
 
   renderRecommendationTiers(sidebarContent.node(), severityLevel, allergyKey);
+  const shownAntibiotics = [
+    ...sidebarContent.node().querySelectorAll(".rx-item"),
+  ].map((item) => item.dataset.antibiotic);
+  renderSourceRow(sidebarContent.node(), "dosing", shownAntibiotics);
   markPinnedEntry();
 
   if (info.image) {
@@ -281,6 +289,7 @@ function showAntibioticInMatrix(antibiotic) {
 function openSeverityImage() {
   if (!currentSeverityImage) return;
   hideAntibioticTooltip();
+  hideSourcePopover();
   document.getElementById("modal-image").src = currentSeverityImage;
   document.getElementById("caption").textContent = "Einteilung";
   document.getElementById("image-modal").style.display = "flex";

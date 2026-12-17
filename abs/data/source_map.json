@@ -1,0 +1,14 @@
+{
+  "Ambulant erworbene Pneumonie": {
+    "guideline": ["awmf-020-020"],
+    "dosing": []
+  },
+  "Zystitis": {
+    "guideline": ["awmf-043-044"],
+    "dosing": []
+  },
+  "Pyelonephritis": {
+    "guideline": ["awmf-043-044"],
+    "dosing": []
+  }
+}

@@ -17,6 +17,8 @@ let highFocusAntibioticsData = {};
 let severityInfoData = {};
 let severityLevels = [];
 let antibioticDosingData = {};
+let sourcesData = {}; // source registry (sources.json), by id
+let sourceMapData = {}; // which sources cover which part of a diagnosis
 let filterMode = 1;
 // 0 => no filter, 1 => focus, 2 => highFocus
 

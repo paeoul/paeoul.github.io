@@ -6,7 +6,10 @@ function isHelpOpen() {
 
 function setHelpOpen(open) {
   document.getElementById("help-overlay").hidden = !open;
-  if (open) hideAntibioticTooltip();
+  if (open) {
+    hideAntibioticTooltip();
+    hideSourcePopover();
+  }
 }
 
 function toggleFullscreen() {
@@ -16,7 +19,8 @@ function toggleFullscreen() {
 
 // Esc closes the topmost thing first.
 function handleEscape() {
-  if (isDiagnosisMenuOpen()) closeDiagnosisMenu(true);
+  if (isSourcePopoverOpen()) hideSourcePopover(true);
+  else if (isDiagnosisMenuOpen()) closeDiagnosisMenu(true);
   else if (isHelpOpen()) setHelpOpen(false);
   else if (isSeverityImageOpen()) closeSeverityImage();
   else if (document.getElementById("search-input").value) clearSearch();
