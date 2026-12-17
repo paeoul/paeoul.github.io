@@ -192,6 +192,11 @@ button:disabled {
   border-right: 1px solid var(--line);
 }
 
+.brand-link {
+  display: flex;
+  border-radius: var(--radius);
+}
+
 #logo-img {
   display: block;
   width: 112px;
