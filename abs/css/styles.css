@@ -1597,15 +1597,32 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   max-height: 92vh;
   overflow-y: auto;
   padding: var(--s6);
-  border-top: 6px solid #ef4444;
-  background: #fff;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  /* amber bar on top: the same caution colour as the notice on the start page */
+  box-shadow:
+    inset 0 3px 0 var(--rx-secondary),
+    var(--shadow-pop);
 }
 
 .disclaimer-title {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
   margin-bottom: var(--s4);
-  color: #ef4444;
+  color: var(--ink);
   font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+}
+
+.disclaimer-title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rx-secondary);
 }
 
 .disclaimer-text {
@@ -1615,18 +1632,24 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   line-height: 1.6;
 }
 
+.disclaimer-text strong {
+  color: var(--ink);
+}
+
 .disclaimer-btn {
   width: 100%;
+  min-height: 44px;
   padding: var(--s3);
   border: 0;
-  background: #334155;
+  background: var(--brand);
+  box-shadow: var(--shadow-lift);
   color: #fff;
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
 }
 
 .disclaimer-btn:hover {
-  background: #1e293b;
+  background: var(--navy);
 }
 
 /* Dosing popover */
