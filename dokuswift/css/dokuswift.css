@@ -22,6 +22,7 @@
   --navy: #14285c;
   --brand-soft: #e6eefc;
   --brand-ring: rgba(28, 95, 212, 0.18);
+  --band: #d9e5fa; /* a step darker than --brand-soft, so it differs from answered labels */
 
   --filter: #059669;
   --filter-ink: #065f46;
@@ -304,7 +305,7 @@ button:disabled {
   margin-top: var(--s5);
 }
 
-/* Navy band, sticky while its section scrolls by. ::before paints the band on
+/* Soft blue band with a brand bar, sticky while its section scrolls by. ::before paints the band on
    a canvas-coloured box, so the rounded corners stay clean while stuck. */
 .section-title {
   position: sticky;
@@ -316,7 +317,7 @@ button:disabled {
   margin: -1px -1px 0; /* lies over the card border, so none shows in the corners */
   padding: var(--s2) var(--s4);
   background: var(--canvas);
-  color: #fff;
+  color: var(--navy);
   font-size: var(--fs-2xl);
   letter-spacing: -0.01em;
 }
@@ -326,8 +327,10 @@ button:disabled {
   position: absolute;
   z-index: -1;
   inset: 0;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
-  background: var(--navy);
+  background: var(--band);
+  box-shadow: inset 6px 0 0 var(--brand);
 }
 
 .group {
