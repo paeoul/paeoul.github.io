@@ -818,6 +818,29 @@ noscript .data-error {
   gap: var(--s2);
 }
 
+/* Same spot and look as the link line in the ABS right sidebar */
+.panel-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--s4);
+  margin-top: auto;
+  /* ABS pads its sidebar by --s2 at the bottom, the panel here by --s4 */
+  margin-bottom: calc(var(--s2) - var(--s4));
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-h);
+  color: var(--muted);
+  font-size: var(--fs-s);
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--brand);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

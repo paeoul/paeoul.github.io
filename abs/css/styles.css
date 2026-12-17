@@ -1357,8 +1357,11 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 }
 
 /* Sits at the bottom; follows the text when the panel scrolls */
-#right-sidebar .impressum-link {
+.sidebar-links {
   margin-top: auto;
+  display: flex;
+  justify-content: center;
+  gap: var(--s4);
 }
 
 .guidance-empty {
