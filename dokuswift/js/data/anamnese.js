@@ -1,9 +1,8 @@
 /* =========================================================================
    DokuSwift – clinical content (sections → groups → options)
    Every title and label below is copied verbatim into the generated text.
-   Order, spelling, punctuation and spacing are output-relevant, including the
-   trailing spaces some labels carry (e.g. "nicht bekannt "). Change them only
-   with clinical sign-off; layout and styling live elsewhere.
+   Order, spelling, punctuation and spacing are output-relevant. Change them
+   only with clinical sign-off; layout and styling live elsewhere.
 
    Option fields
      id     stable key, identical to the checkbox id of the original page
@@ -210,7 +209,7 @@
           title: "Aktuelles Gewicht",
           options: [
             { id: "AktuellesGewicht_A", label: "", text: true },
-            { id: "AktuellesGewicht_B", label: "nicht bekannt " },
+            { id: "AktuellesGewicht_B", label: "nicht bekannt" },
             { id: "AktuellesGewicht_C", label: "", text: true }
           ]
         },
@@ -238,7 +237,7 @@
           title: "Trinkmenge",
           options: [
             { id: "Trinkmenge_A", label: "täglich circa", text: true },
-            { id: "Trinkmenge_B", label: "nicht bekannt " },
+            { id: "Trinkmenge_B", label: "nicht bekannt" },
             { id: "Trinkmenge_C", label: "", text: true }
           ]
         },
@@ -315,13 +314,13 @@
           title: "Wohnsituation",
           options: [
             { id: "Wohnsituation_A", label: "alleine lebend" },
-            { id: "Wohnsituation_B", label: "lebt mit Ehefrau/Partnerin " },
-            { id: "Wohnsituation_C", label: "lebt mit Ehemann/Partner " },
-            { id: "Wohnsituation_D", label: "lebt mit Familie " },
-            { id: "Wohnsituation_E", label: "lebt in betreutem Wohnen " },
-            { id: "Wohnsituation_F", label: "lebt in Pflegeheim " },
-            { id: "Wohnsituation_G", label: "lebt in Männerwohnheim " },
-            { id: "Wohnsituation_H", label: "ohne festen Wohnsitz " },
+            { id: "Wohnsituation_B", label: "lebt mit Ehefrau/Partnerin" },
+            { id: "Wohnsituation_C", label: "lebt mit Ehemann/Partner" },
+            { id: "Wohnsituation_D", label: "lebt mit Familie" },
+            { id: "Wohnsituation_E", label: "lebt in betreutem Wohnen" },
+            { id: "Wohnsituation_F", label: "lebt in Pflegeheim" },
+            { id: "Wohnsituation_G", label: "lebt in Männerwohnheim" },
+            { id: "Wohnsituation_H", label: "ohne festen Wohnsitz" },
             { id: "Wohnsituation_I", label: "", text: true }
           ]
         },
@@ -329,9 +328,9 @@
           title: "Versorgungssituation",
           options: [
             { id: "Versorgungssituation_A", label: "selbstversorgend" },
-            { id: "Versorgungssituation_B", label: "Pflege durch Partner/Familie " },
-            { id: "Versorgungssituation_C", label: "Pflegedienst " },
-            { id: "Versorgungssituation_D", label: "Pflegesituation als unzureichend geschildert " },
+            { id: "Versorgungssituation_B", label: "Pflege durch Partner/Familie" },
+            { id: "Versorgungssituation_C", label: "Pflegedienst" },
+            { id: "Versorgungssituation_D", label: "Pflegesituation als unzureichend geschildert" },
             { id: "Versorgungssituation_E", label: "", text: true }
           ]
         },
@@ -339,9 +338,9 @@
           title: "Beruf",
           options: [
             { id: "Beruf_A", label: "tätig als", text: true },
-            { id: "Beruf_B", label: "momentan nicht berufstätig " },
-            { id: "Beruf_C", label: "Student/-in " },
-            { id: "Beruf_D", label: "im Ruhestand " },
+            { id: "Beruf_B", label: "momentan nicht berufstätig" },
+            { id: "Beruf_C", label: "Student/-in" },
+            { id: "Beruf_D", label: "im Ruhestand" },
             { id: "Beruf_E", label: "", text: true }
           ]
         },
@@ -349,10 +348,10 @@
           title: "Familie",
           options: [
             { id: "Familie_A", label: "alleinstehend", text: true },
-            { id: "Familie_B", label: "verheiratet " },
-            { id: "Familie_C", label: "hat Partner/in " },
+            { id: "Familie_B", label: "verheiratet" },
+            { id: "Familie_C", label: "hat Partner/in" },
             { id: "Familie_D", label: "verwitwet" },
-            { id: "Familie_E", label: "Kinder: keine " },
+            { id: "Familie_E", label: "Kinder: keine" },
             { id: "Familie_F", label: "Kinder:", text: true },
             { id: "Familie_G", label: "", text: true }
           ]
@@ -363,7 +362,7 @@
             { id: "BetreuungVorsorge_A", label: "gesetzliche Betreuung besteht nicht" },
             { id: "BetreuungVorsorge_B", label: "PV/VVM nicht vorhanden" },
             { id: "BetreuungVorsorge_C", label: "gesetzliche Betreuung durch", text: true },
-            { id: "BetreuungVorsorge_D", label: "PV/VVM vorhanden " },
+            { id: "BetreuungVorsorge_D", label: "PV/VVM vorhanden" },
             { id: "BetreuungVorsorge_E", label: "Dokumente in Kopie anbei" },
             { id: "BetreuungVorsorge_F", label: "Dokumente nicht vorliegend" },
             { id: "BetreuungVorsorge_G", label: "", text: true },

@@ -1,12 +1,12 @@
 /* =========================================================================
    DokuSwift – text generator (pure, no DOM)
-   A direct port of updateResult() from the original single-file page.
-   The generated plain text must stay byte-identical to the original:
+   Ported from updateResult() of the original single-file page, with one
+   approved difference: the output has no trailing or double spaces.
      section title, "\n", one line per group with a selection
      group line  = group title + ": " + selected options joined by ", "
-     option      = label, or label + " " + value for options with a text field
+     option      = label, or label + " " + value for options with a text field;
+                   runs of spaces become one space, both ends are trimmed
      sections    = joined by a blank line ("\n\n")
-   Values are never trimmed; labels keep their trailing spaces.
    ========================================================================= */
 (function (DS) {
   "use strict";
@@ -17,12 +17,9 @@
     const checkedOptions = group.options
       .map(function (option) {
         const entry = state[option.id];
-        if (entry && entry.on) {
-          return option.text
-            ? `${option.label} ${entry.text}`
-            : `${option.label}`;
-        }
-        return "";
+        if (!entry || !entry.on) return "";
+        const part = option.text ? `${option.label} ${entry.text}` : option.label;
+        return part.replace(/ {2,}/g, " ").trim();
       })
       .filter(Boolean)
       .join(", ");
