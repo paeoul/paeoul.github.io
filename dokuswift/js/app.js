@@ -93,7 +93,125 @@
     };
   }
 
+  /* ------------------------------ data check ------------------------------ */
+  /* Runs before anything starts. A form that is only partly right (two options
+     sharing one state, a dropped text field) would write a wrong record, so any
+     problem stops the start and is shown instead. */
+  const ALLOWED_KEYS = {
+    section: ["title", "groups"],
+    group: ["title", "options"],
+    option: ["id", "label", "text"],
+  };
+
+  function validate(sections) {
+    if (!Array.isArray(sections) || sections.length === 0) {
+      return ["Keine Daten: dokuswift/js/data/anamnese.js fehlt, ist leer oder enthält einen Syntaxfehler."];
+    }
+
+    const problems = [];
+    const seen = {};
+
+    function checkKeys(obj, kind, where) {
+      Object.keys(obj).forEach(function (key) {
+        if (ALLOWED_KEYS[kind].indexOf(key) === -1) {
+          problems.push(where + ": unbekannter Schlüssel «" + key + "»");
+        }
+      });
+    }
+
+    function checkList(value, name, where) {
+      if (!Array.isArray(value) || value.length === 0) {
+        problems.push(where + ": «" + name + "» fehlt oder ist leer");
+        return false;
+      }
+      return true;
+    }
+
+    sections.forEach(function (section, si) {
+      let where = "Abschnitt " + (si + 1);
+      if (!section || typeof section !== "object") {
+        problems.push(where + ": kein Objekt");
+        return;
+      }
+      if (typeof section.title !== "string" || section.title === "") {
+        problems.push(where + ": «title» fehlt oder ist leer");
+      } else {
+        where += " «" + section.title + "»";
+      }
+      checkKeys(section, "section", where);
+      if (!checkList(section.groups, "groups", where)) return;
+
+      section.groups.forEach(function (group, gi) {
+        let gWhere = where + ", Gruppe " + (gi + 1);
+        if (!group || typeof group !== "object") {
+          problems.push(gWhere + ": kein Objekt");
+          return;
+        }
+        if (typeof group.title !== "string" || group.title === "") {
+          problems.push(gWhere + ": «title» fehlt oder ist leer");
+        } else {
+          gWhere += " «" + group.title + "»";
+        }
+        checkKeys(group, "group", gWhere);
+        if (!checkList(group.options, "options", gWhere)) return;
+
+        group.options.forEach(function (option, oi) {
+          const oWhere = gWhere + ", Option " + (oi + 1);
+          if (!option || typeof option !== "object") {
+            problems.push(oWhere + ": kein Objekt");
+            return;
+          }
+          checkKeys(option, "option", oWhere);
+          if (typeof option.id !== "string" || option.id === "") {
+            problems.push(oWhere + ": «id» fehlt oder ist leer");
+          } else if (seen[option.id]) {
+            problems.push(oWhere + ": doppelte id «" + option.id + "»");
+          } else {
+            seen[option.id] = true;
+          }
+          if (typeof option.label !== "string") {
+            problems.push(oWhere + ": «label» fehlt oder ist kein Text");
+          }
+          if ("text" in option && option.text !== true) {
+            problems.push(oWhere + ": «text» darf nur true sein");
+          }
+          if (option.label === "" && option.text !== true) {
+            problems.push(oWhere + ": leeres «label» ohne «text: true» (unsichtbare Option)");
+          }
+        });
+      });
+    });
+
+    return problems;
+  }
+
+  function showDataError(problems) {
+    console.error("DokuSwift: Formulardaten fehlerhaft\n" + problems.join("\n"));
+
+    const box = document.createElement("div");
+    box.className = "data-error";
+    box.setAttribute("role", "alert");
+    const heading = document.createElement("h2");
+    heading.textContent = "Formulardaten fehlerhaft – bitte nicht verwenden";
+    const list = document.createElement("ul");
+    problems.forEach(function (problem) {
+      const item = document.createElement("li");
+      item.textContent = problem;
+      list.appendChild(item);
+    });
+    box.append(heading, list);
+
+    document.getElementById("form").appendChild(box);
+    document.getElementById("result-textarea").readOnly = true;
+  }
+
   function boot() {
+    const problems = validate(DS.SECTIONS);
+    if (problems.length) {
+      showDataError(problems);
+      return;
+    }
+
     const sections = deepFreeze(DS.SECTIONS);
     const store = createStore(sections);
     DS.store = store;

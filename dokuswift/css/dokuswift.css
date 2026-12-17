@@ -24,6 +24,9 @@
   --brand-ring: rgba(28, 95, 212, 0.18);
   --band: #d9e5fa; /* a step darker than --brand-soft, so it differs from answered labels */
 
+  --alert: #c4123f;
+  --alert-soft: #fff0f3;
+
   --filter: #059669;
   --filter-ink: #065f46;
   --filter-soft: #e8f6ef;
@@ -376,6 +379,36 @@ button:disabled {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(var(--tile-min), 100%), 1fr));
   gap: var(--s2);
+}
+
+/* Shown instead of the form when the data file is wrong (or without JavaScript) */
+.data-error {
+  margin: var(--s2) 0;
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--alert);
+  border-left-width: 4px;
+  border-radius: var(--radius);
+  background: var(--alert-soft);
+  font-size: var(--fs-m);
+}
+
+.data-error h2 {
+  margin-bottom: var(--s3);
+  color: var(--alert);
+  font-size: var(--fs-xl);
+}
+
+.data-error ul {
+  margin: 0;
+  padding-left: var(--s5);
+}
+
+.data-error li + li {
+  margin-top: var(--s1);
+}
+
+noscript .data-error {
+  margin: var(--s4);
 }
 
 /* Narrow form column: label strip above the options */

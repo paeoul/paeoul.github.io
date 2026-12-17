@@ -4,11 +4,26 @@
    Order, spelling, punctuation and spacing are output-relevant. Change them
    only with clinical sign-off; layout and styling live elsewhere.
 
+   Structure
+     section  { title, groups }    group  { title, options }
+     option   { id, label, text? }
+
    Option fields
-     id     stable key, identical to the checkbox id of the original page
+     id     stable key, unique in this whole file (it is also the state key);
+            identical to the checkbox id of the original page
      label  text written to the output
      text   true: the option takes a free-text value, written as label + " " + value
             (an empty label marks a pure free-text slot)
+
+   Rules the page applies (nothing else is configurable here)
+     - Order in this file is the order on screen AND in the generated text.
+     - A section title is used three times: heading, left rail, output.
+       A group title is both the question label and the output prefix.
+     - Option kinds are derived: no text = toggle; text + label = toggle with a
+       detail field; text + empty label = free-text slot; a group whose only
+       option is a free-text slot becomes the wide text area (Schilderung).
+     - Mistakes in this file are caught at start-up (see validate() in app.js):
+       the form is then not shown, and the problems are listed instead.
    ========================================================================= */
 (function (DS) {
   "use strict";
