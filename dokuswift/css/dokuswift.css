@@ -459,9 +459,9 @@ button:disabled {
   overflow-wrap: break-word;
 }
 
-/* At the tile's right edge, so these cues line up too */
+/* Follows the label directly */
 .opt-more {
-  margin-left: auto;
+  margin-left: 0.3em; /* no space character, so it never wraps away from the last word */
   color: var(--muted);
 }
 

@@ -69,10 +69,11 @@
       const mark = make("span", "opt-mark", { "aria-hidden": "true" });
       const label = make("span", "opt-label");
       label.textContent = option.label;
-      chip.append(checkbox, mark, label);
       if (kind === "qualifier") {
-        chip.appendChild(make("span", "opt-more", { "aria-hidden": "true" })).textContent = "…";
+        // Inside the label, so it follows the last word even when the label wraps
+        label.appendChild(make("span", "opt-more", { "aria-hidden": "true" })).textContent = "…";
       }
+      chip.append(checkbox, mark, label);
       opts.appendChild(chip);
       ref.chip = chip;
       ref.checkbox = checkbox;
