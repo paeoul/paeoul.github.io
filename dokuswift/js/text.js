@@ -27,17 +27,22 @@
     return checkedOptions ? `${group.title}: ${checkedOptions}` : "";
   }
 
+  /* One section's block exactly as it appears inside build(), or "" */
+  function sectionText(section, state) {
+    const aspectText = section.groups
+      .map(function (group) {
+        return groupLine(group, state);
+      })
+      .filter(Boolean)
+      .join("\n");
+
+    return aspectText ? `${section.title}\n${aspectText}` : "";
+  }
+
   function build(sections, state) {
     return sections
       .map(function (section) {
-        const aspectText = section.groups
-          .map(function (group) {
-            return groupLine(group, state);
-          })
-          .filter(Boolean)
-          .join("\n");
-
-        return aspectText ? `${section.title}\n${aspectText}` : "";
+        return sectionText(section, state);
       })
       .filter(Boolean)
       .join("\n\n");
@@ -79,5 +84,5 @@
     return null;
   }
 
-  DS.text = { build: build, groupLine: groupLine, locate: locate };
+  DS.text = { build: build, sectionText: sectionText, groupLine: groupLine, locate: locate };
 })((window.DS = window.DS || {}));

@@ -8,6 +8,12 @@
      qualifier  label + text field           → chip; detail row below while selected
      free       empty label + text field     → inline field; selected while not empty
      narrative  the only option of its group, free → wide field (Schilderung)
+
+   Quick picks: an option with `suggest` gets a row of chips under its field.
+   A chip adds its term to the field (", "-separated) or removes it again, always
+   through the store, so the text is exactly what typing the same would give.
+     qualifier  the row sits in the detail row and shows while the option is on
+     free       the row shows while the field or one of its chips has focus
    ========================================================================= */
 (function (DS) {
   "use strict";
@@ -16,8 +22,11 @@
   const supportsFieldSizing =
     window.CSS && CSS.supports && CSS.supports("field-sizing", "content");
 
+  const COPY_SECTION_LABEL = "Abschnitt kopieren";
+
   let store = null;
-  const refs = {}; // option id → { kind, chip, checkbox, input, detail }
+  let openSuggest = ""; // id of the free option whose chip row is open
+  const refs = {}; // option id → { kind, chip, checkbox, input, detail, suggest: { row, chips } }
 
   function kindOf(option, group) {
     if (!option.text) return "toggle";
@@ -53,6 +62,26 @@
     );
   }
 
+  function suggestRow(option, name) {
+    const row = make("div", "suggest", {
+      role: "group",
+      "aria-label": "Vorschläge: " + name,
+      "data-suggest": option.id,
+    });
+    const chips = option.suggest.map(function (term) {
+      const button = make("button", "suggest-chip", {
+        type: "button",
+        "aria-pressed": "false",
+        "data-suggest-opt": option.id,
+        "data-term": term,
+      });
+      button.textContent = term;
+      row.appendChild(button);
+      return button;
+    });
+    return { row: row, chips: chips };
+  }
+
   function renderOption(option, group, opts, details) {
     const kind = kindOf(option, group);
     const ref = { kind: kind };
@@ -85,6 +114,10 @@
         detailLabel.textContent = option.label;
         const input = textField(option, "detail", "detail-input");
         detail.append(detailLabel, input);
+        if (option.suggest) {
+          ref.suggest = suggestRow(option, option.label);
+          detail.appendChild(ref.suggest.row);
+        }
         details.appendChild(detail);
         ref.detail = detail;
         ref.input = input;
@@ -102,6 +135,11 @@
       opts.appendChild(chip);
       ref.chip = chip;
       ref.input = input;
+      if (option.suggest) {
+        ref.suggest = suggestRow(option, group.title);
+        ref.suggest.row.hidden = true;
+        details.appendChild(ref.suggest.row);
+      }
       return;
     }
 
@@ -130,9 +168,19 @@
         id: "s-" + si,
         "aria-labelledby": "s-" + si + "-title",
       });
+      // The head holds the heading and the copy button; the button stays out of the heading's name
+      const head = make("div", "section-head");
       const heading = make("h2", "section-title", { id: "s-" + si + "-title" });
       heading.textContent = section.title;
-      sectionEl.appendChild(heading);
+      const copyButton = make("button", "section-copy", {
+        type: "button",
+        "data-copy-section": String(si),
+        "aria-label": COPY_SECTION_LABEL + ": " + section.title,
+        disabled: "",
+      });
+      copyButton.textContent = COPY_SECTION_LABEL;
+      head.append(heading, copyButton);
+      sectionEl.appendChild(head);
 
       section.groups.forEach(function (group, gi) {
         const key = si + "-" + gi;
@@ -179,6 +227,80 @@
     }
     ref.chip.classList.toggle("is-on", entry.on);
     if (ref.detail) ref.detail.hidden = !entry.on;
+    if (ref.suggest) syncSuggest(ref.suggest, entry.text);
+  }
+
+  /* ------------------------------- quick picks ---------------------------- */
+  function segments(text) {
+    return text.split(",");
+  }
+
+  function hasTerm(text, term) {
+    return segments(text).some(function (part) {
+      return part.trim() === term;
+    });
+  }
+
+  function syncSuggest(suggest, text) {
+    suggest.chips.forEach(function (button) {
+      const on = hasTerm(text, button.dataset.term);
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* Adds the term after the existing text, or removes its comma-separated part;
+     everything the user typed around it stays as it is. */
+  function toggleTerm(text, term) {
+    if (hasTerm(text, term)) {
+      return segments(text)
+        .filter(function (part) {
+          return part.trim() !== term;
+        })
+        .join(",")
+        .trim();
+    }
+    const base = text.replace(/[,\s]+$/, "");
+    return base === "" ? term : base + ", " + term;
+  }
+
+  function onSuggestClick(event) {
+    const button = event.target.closest(".suggest-chip");
+    if (!button) return;
+    const id = button.dataset.suggestOpt;
+    const ref = refs[id];
+    const next = toggleTerm(store.get(id).text, button.dataset.term);
+    if (ref.kind === "free") store.set(id, { on: next !== "", text: next });
+    else store.set(id, { text: next });
+  }
+
+  function onSuggestMouseDown(event) {
+    // Keeps the focus in the field, so a free option's chip row stays open
+    if (event.target.closest(".suggest-chip")) event.preventDefault();
+  }
+
+  // The option whose field or chip row holds the focus (free options only)
+  function suggestOwner(node) {
+    if (!node || !node.closest) return "";
+    const row = node.closest(".suggest");
+    const id = row ? row.dataset.suggest : node.dataset && node.dataset.role === "free" ? node.dataset.opt : "";
+    return id && refs[id] && refs[id].kind === "free" && refs[id].suggest ? id : "";
+  }
+
+  function showSuggest(id) {
+    if (id === openSuggest) return;
+    if (openSuggest) refs[openSuggest].suggest.row.hidden = true;
+    openSuggest = id;
+    if (openSuggest) refs[openSuggest].suggest.row.hidden = false;
+  }
+
+  function onFocusIn(event) {
+    showSuggest(suggestOwner(event.target));
+  }
+
+  function onFocusOut(event) {
+    // Focus moving to nothing or outside the form closes the row; moving within it is handled by focusin
+    if (!event.relatedTarget || !event.currentTarget.contains(event.relatedTarget)) showSuggest("");
   }
 
   function onStoreChange(event) {
@@ -268,6 +390,10 @@
     root.addEventListener("input", onInput);
     root.addEventListener("beforeinput", onBeforeInput);
     root.addEventListener("keydown", onKeyDown);
+    root.addEventListener("click", onSuggestClick);
+    root.addEventListener("mousedown", onSuggestMouseDown);
+    root.addEventListener("focusin", onFocusIn);
+    root.addEventListener("focusout", onFocusOut);
     store.subscribe(onStoreChange);
   }
 

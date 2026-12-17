@@ -6,7 +6,7 @@
 
    Structure
      section  { title, groups }    group  { title, options }
-     option   { id, label, text? }
+     option   { id, label, text?, suggest? }
 
    Option fields
      id     stable key, unique in this whole file (it is also the state key);
@@ -14,6 +14,10 @@
      label  text written to the output
      text   true: the option takes a free-text value, written as label + " " + value
             (an empty label marks a pure free-text slot)
+     suggest  optional, only with text: true. Quick-pick chips under the field;
+            a click adds the term to the field (or removes it again), joined
+            with ", ". Typing aids only: they never appear in the output unless
+            clicked. Entries must be unique and must not contain a comma.
 
    Rules the page applies (nothing else is configurable here)
      - Order in this file is the order on screen AND in the generated text.
@@ -119,7 +123,8 @@
           options: [
             { id: "Eigenanamnese_A", label: "problemlos möglich" },
             { id: "Eigenanamnese_B", label: "erschwert bei Sprachbarriere" },
-            { id: "Eigenanamnese_C", label: "Muttersprache:", text: true },
+            { id: "Eigenanamnese_C", label: "Muttersprache:", text: true,
+              suggest: ["Türkisch", "Arabisch", "Russisch", "Ukrainisch", "Polnisch", "Rumänisch", "Englisch"] },
             { id: "Eigenanamnese_D", label: "Übersetzung durch", text: true },
             { id: "Eigenanamnese_E", label: "erschwert durch", text: true },
             { id: "Eigenanamnese_F", label: "unmöglich aufgrund von", text: true },
@@ -152,7 +157,8 @@
             { id: "Vorerkrankungen_F", label: "COPD", text: true },
             { id: "Vorerkrankungen_G", label: "COPD mit LTOT", text: true },
             { id: "Vorerkrankungen_H", label: "siehe Vorbrief(e)", text: true },
-            { id: "Vorerkrankungen_I", label: "", text: true }
+            { id: "Vorerkrankungen_I", label: "", text: true,
+              suggest: ["Herzinsuffizienz", "Vorhofflimmern", "chronische Niereninsuffizienz", "Z.n. Schlaganfall", "Hyperlipidämie", "Hypothyreose"] }
           ]
         },
         {
@@ -180,8 +186,10 @@
           options: [
             { id: "Dauermedikation_A", label: "keine Dauermedikation" },
             { id: "Dauermedikation_B", label: "siehe Medikamentenplan anbei" },
-            { id: "Dauermedikation_C", label: "Antikoagulation mit", text: true },
-            { id: "Dauermedikation_D", label: "Grund der AK:", text: true },
+            { id: "Dauermedikation_C", label: "Antikoagulation mit", text: true,
+              suggest: ["Apixaban", "Rivaroxaban", "Edoxaban", "Dabigatran", "Phenprocoumon"] },
+            { id: "Dauermedikation_D", label: "Grund der AK:", text: true,
+              suggest: ["Vorhofflimmern", "Lungenembolie", "tiefe Beinvenenthrombose", "Herzklappenersatz"] },
             { id: "Dauermedikation_E", label: "Medikamentenplan nicht dabei" },
             { id: "Dauermedikation_F", label: "", text: true }
           ]
@@ -193,7 +201,8 @@
             { id: "Allergien_B", label: "Penicillin", text: true },
             { id: "Allergien_C", label: "Kontrastmittel", text: true },
             { id: "Allergien_D", label: "", text: true },
-            { id: "Allergien_E", label: "Reaktion:", text: true }
+            { id: "Allergien_E", label: "Reaktion:", text: true,
+              suggest: ["Exanthem", "Urtikaria", "Angioödem", "Dyspnoe", "Anaphylaxie"] }
           ]
         }
       ]

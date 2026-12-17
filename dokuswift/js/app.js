@@ -100,7 +100,7 @@
   const ALLOWED_KEYS = {
     section: ["title", "groups"],
     group: ["title", "options"],
-    option: ["id", "label", "text"],
+    option: ["id", "label", "text", "suggest"],
   };
 
   function validate(sections) {
@@ -177,6 +177,27 @@
           }
           if (option.label === "" && option.text !== true) {
             problems.push(oWhere + ": leeres «label» ohne «text: true» (unsichtbare Option)");
+          }
+          if ("suggest" in option) {
+            if (option.text !== true) {
+              problems.push(oWhere + ": «suggest» ist nur mit «text: true» erlaubt");
+            }
+            if (!Array.isArray(option.suggest) || option.suggest.length === 0) {
+              problems.push(oWhere + ": «suggest» muss eine nicht leere Liste sein");
+            } else {
+              const terms = {};
+              option.suggest.forEach(function (term) {
+                if (typeof term !== "string" || term.trim() === "") {
+                  problems.push(oWhere + ": «suggest» enthält einen leeren Eintrag oder keinen Text");
+                } else if (term !== term.trim() || term.indexOf(",") !== -1) {
+                  problems.push(oWhere + ": «suggest»-Eintrag «" + term + "» enthält Komma oder Leerraum am Rand");
+                } else if (terms[term]) {
+                  problems.push(oWhere + ": «suggest»-Eintrag «" + term + "» doppelt");
+                } else {
+                  terms[term] = true;
+                }
+              });
+            }
           }
         });
       });

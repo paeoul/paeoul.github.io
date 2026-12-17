@@ -11,6 +11,10 @@
   const LABEL_COPIED = "Kopiert ✓";
   const MSG_COPIED = "In Zwischenablage kopiert";
   const MSG_COPY_FAILED = "Kopieren nicht möglich – Text ist markiert, bitte Strg+C drücken.";
+  const LABEL_SECTION_COPIED = "Kopiert ✓";
+  const MSG_SECTION_COPIED = "Abschnitt kopiert: ";
+  const MSG_SECTION_FAILED = "Kopieren nicht möglich – bitte Gesamttext kopieren.";
+  const TITLE_SECTION_MANUAL = "Vorschau manuell bearbeitet – mit „Neu erzeugen“ wieder möglich";
   const MSG_RESET = "Zurückgesetzt";
   const LABEL_UNDO = "Rückgängig";
   const COPIED_MS = 1600;
@@ -26,6 +30,7 @@
   let manual = false; // the user has typed in the textarea; live updates pause
   let uncopied = false; // text changed since the last successful copy
   let copyTimer = 0;
+  const sectionTimers = {}; // section index → timer of its "Kopiert ✓" feedback
   let toastTimer = 0;
   let toastAction = null;
 
@@ -43,6 +48,18 @@
     el.copy.disabled = empty;
     el.reset.disabled = empty && store.isPristine();
     el.note.hidden = !manual;
+    refreshSectionButtons();
+  }
+
+  /* A section copy takes its text from the state, so it is only offered while the
+     preview is not hand-edited (the preview is what the main button copies). */
+  function refreshSectionButtons() {
+    el.sectionButtons.forEach(function (button, index) {
+      const hasText = DS.text.sectionText(sections[index], store.state) !== "";
+      button.disabled = manual || !hasText;
+      if (manual) button.title = TITLE_SECTION_MANUAL;
+      else button.removeAttribute("title");
+    });
   }
 
   function show(text) {
@@ -119,21 +136,45 @@
   }
 
   /* ---------------------------------- copy -------------------------------- */
-  function legacyCopy() {
-    const output = el.output;
+  // Selects and copies the field's whole text, then puts selection and focus back
+  function legacyCopy(field) {
     const previous = document.activeElement;
-    const start = output.selectionStart;
-    const end = output.selectionEnd;
-    output.focus();
-    output.select();
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    field.focus();
+    field.select();
     let ok = false;
     try {
       ok = document.execCommand("copy");
     } catch (err) {
       ok = false;
     }
-    output.setSelectionRange(start, end);
-    if (previous && previous !== output && typeof previous.focus === "function") previous.focus();
+    field.setSelectionRange(start, end);
+    if (previous && previous !== field && typeof previous.focus === "function") previous.focus();
+    return ok;
+  }
+
+  // Clipboard API first, then the old way through a field. `field` is the visible
+  // preview for the main copy; without it a hidden temporary field carries the text.
+  async function writeClipboard(text, field) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        // falls through to the old way
+      }
+    }
+    if (field) return legacyCopy(field);
+
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    temp.setAttribute("readonly", "");
+    temp.setAttribute("aria-hidden", "true");
+    temp.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+    document.body.appendChild(temp);
+    const ok = legacyCopy(temp);
+    temp.remove();
     return ok;
   }
 
@@ -148,16 +189,7 @@
     const text = el.output.value;
     if (text.trim() === "") return;
 
-    let ok = false;
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      } catch (err) {
-        ok = false;
-      }
-    }
-    if (!ok) ok = legacyCopy();
+    const ok = await writeClipboard(text, el.output);
 
     if (!ok) {
       el.output.focus();
@@ -174,6 +206,30 @@
     copyTimer = setTimeout(function () {
       el.copy.classList.remove("is-done");
       el.copy.textContent = LABEL_COPY;
+    }, COPIED_MS);
+  }
+
+  /* A section copy does not touch `uncopied`: the full text still has not been copied. */
+  async function copySection(event) {
+    const button = event.target.closest("[data-copy-section]");
+    if (!button || button.disabled || manual) return;
+    const index = Number(button.dataset.copySection);
+    const text = DS.text.sectionText(sections[index], store.state);
+    if (text === "") return;
+
+    const ok = await writeClipboard(text, null);
+    if (!ok) {
+      showToast(MSG_SECTION_FAILED, null, null);
+      return;
+    }
+
+    announce(MSG_SECTION_COPIED + sections[index].title);
+    button.classList.add("is-done");
+    button.textContent = LABEL_SECTION_COPIED;
+    clearTimeout(sectionTimers[index]);
+    sectionTimers[index] = setTimeout(function () {
+      button.classList.remove("is-done");
+      button.textContent = button.dataset.label;
     }, COPIED_MS);
   }
 
@@ -252,8 +308,13 @@
       toastText: document.getElementById("toast-text"),
       toastAction: document.getElementById("toast-action"),
       live: document.getElementById("live"),
+      form: document.getElementById("form"),
+      sectionButtons: Array.from(document.querySelectorAll("[data-copy-section]")),
       mirror: document.createElement("div"),
     };
+    el.sectionButtons.forEach(function (button) {
+      button.dataset.label = button.textContent;
+    });
     el.mirror.className = "output-mirror";
     el.mirror.setAttribute("aria-hidden", "true");
     document.body.appendChild(el.mirror);
@@ -263,6 +324,7 @@
     el.regenerate.addEventListener("click", regenerate);
     el.copy.addEventListener("click", copy);
     el.reset.addEventListener("click", reset);
+    el.form.addEventListener("click", copySection);
     el.toastAction.addEventListener("click", onToastAction);
     if (!LOCAL_PREVIEW) window.addEventListener("beforeunload", onBeforeUnload);
 

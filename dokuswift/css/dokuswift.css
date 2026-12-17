@@ -310,23 +310,22 @@ button:disabled {
 }
 
 /* Soft blue band with a brand bar, sticky while its section scrolls by. ::before paints the band on
-   a canvas-coloured box, so the rounded corners stay clean while stuck. */
-.section-title {
+   a canvas-coloured box, so the rounded corners stay clean while stuck. The head holds the heading
+   and the section's copy button. */
+.section-head {
   position: sticky;
   top: 0;
   z-index: 2;
   display: flex;
   align-items: center;
+  gap: var(--s3);
   min-height: 52px;
   margin: -1px -1px 0; /* lies over the card border, so none shows in the corners */
   padding: var(--s2) var(--s4);
   background: var(--canvas);
-  color: var(--navy);
-  font-size: var(--fs-2xl);
-  letter-spacing: -0.01em;
 }
 
-.section-title::before {
+.section-head::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -335,6 +334,49 @@ button:disabled {
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: var(--band);
   box-shadow: inset 6px 0 0 var(--brand);
+}
+
+.section-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--navy);
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.01em;
+}
+
+/* Hairline button; faint while the section has nothing to copy */
+.section-copy {
+  flex-shrink: 0;
+  min-width: 128px;
+  min-height: 30px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--navy);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.section-copy:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.section-copy:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.section-copy.is-done,
+.section-copy.is-done:hover:not(:disabled) {
+  border-color: var(--filter);
+  background: var(--filter-soft);
+  color: var(--filter-ink);
 }
 
 .group {
@@ -593,7 +635,8 @@ noscript .data-error {
   gap: 6px var(--s3);
 }
 
-.details:has(.detail:not([hidden])) {
+.details:has(.detail:not([hidden])),
+.details:has(> .suggest:not([hidden])) {
   margin-top: var(--s2);
 }
 
@@ -632,6 +675,48 @@ noscript .data-error {
   outline: none;
   border-color: var(--brand);
   box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+/* Quick picks: small quiet chips under a field. Inside a detail row they line up under the input;
+   for free options they form a row of their own, shown while the field has focus. */
+.suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.detail > .suggest {
+  grid-column: 2;
+  margin-top: 6px; /* the subgrid does not pass the parent's row gap down */
+}
+
+.details > .suggest {
+  grid-column: 1 / -1;
+  padding-left: var(--s3);
+  box-shadow: inset 2px 0 0 var(--brand);
+  animation: rise 0.18s ease;
+}
+
+.suggest-chip {
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--fs-s);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.suggest-chip:hover {
+  border-color: var(--line-hover);
+  color: var(--ink);
+}
+
+.suggest-chip.is-on {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--navy);
 }
 
 /* --------------------------------- 6 Panel ------------------------------- */
@@ -834,7 +919,7 @@ noscript .data-error {
     --group-pad: 10px;
   }
 
-  .section-title {
+  .section-head {
     min-height: 44px;
   }
 
