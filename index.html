@@ -36,6 +36,10 @@
         --sens-low: #ffb4b4;
         --sens-unknown: #cccccc;
 
+        --amber: #eab308;
+        --amber-soft: #fdf6dc;
+        --amber-ink: #6b4f00;
+
         --radius: 6px;
         --radius-panel: 12px;
         --shadow: 0 1px 2px rgba(15, 23, 42, 0.06),
@@ -426,6 +430,15 @@
         width: 60%;
       }
 
+      .panel-body .label {
+        margin: 0 0 var(--s2);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
       .panel-body h2 {
         font-size: 24px;
         font-weight: 600;
@@ -434,14 +447,44 @@
         letter-spacing: -0.01em;
       }
 
-      .panel-body p {
+      .panel-body h2 + p {
         margin-top: var(--s2);
         font-size: 15px;
         color: var(--ink-2);
       }
 
-      .panel-body p span {
+      .panel-body h2 + p span {
         display: block;
+      }
+
+      /* Prototype notice */
+      .notice {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--s3);
+        width: 100%;
+        max-width: 1040px;
+        margin-top: var(--s5);
+        padding: var(--s3) var(--s4);
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--amber-ink);
+        background: var(--amber-soft);
+        border: 1px solid #ecd98a;
+        border-radius: var(--radius);
+      }
+
+      .notice strong {
+        font-weight: 600;
+      }
+
+      .notice-dot {
+        flex-shrink: 0;
+        width: 8px;
+        height: 8px;
+        margin-top: 6px;
+        border-radius: 50%;
+        background: var(--amber);
       }
 
       /* ----------------------------- 5 Footer ---------------------------- */
@@ -570,6 +613,7 @@
           </div>
 
           <div class="panel-body">
+            <p class="label">Antibiotic Stewardship</p>
             <h2>Dynamische Resistenztabelle</h2>
             <p>
               <span>Leitlinienempfehlungen visualisiert.</span>
@@ -606,6 +650,7 @@
           </div>
 
           <div class="panel-body">
+            <p class="label">Dokumentation</p>
             <h2>DokuSwift</h2>
             <p>
               <span>Intelligente Textbausteine.</span>
@@ -614,6 +659,15 @@
           </div>
         </a>
       </nav>
+
+      <p class="notice" role="note">
+        <span class="notice-dot" aria-hidden="true"></span>
+        <span>
+          <strong>Unfertiger Prototyp.</strong>
+          Kein Medizinprodukt – in dieser Form nicht für den klinischen
+          Einsatz bestimmt.
+        </span>
+      </p>
 
       <footer class="footer">
         <a class="footer-link" href="./impressum.html">Impressum &amp; Datenschutz</a>
