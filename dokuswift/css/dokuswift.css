@@ -10,8 +10,10 @@
 :root {
   --surface: #ffffff;
   --surface-2: #f4f6fa;
+  --canvas: #e9edf4; /* ABS --bg-app */
   --line: #dbe2ec;
   --line-strong: #b9c3d3;
+  --line-hover: #8a9ab5;
   --ink: #0b1526;
   --ink-2: #334155;
   --muted: #5b6b82;
@@ -44,14 +46,17 @@
   --fs-m: 13px;
   --fs-l: 15px;
   --fs-xl: 18px;
+  --fs-2xl: 20px;
   --fw-bold: 600;
+  --radius-card: 8px;
 
   --control-h: 36px;
   --chip-h: 32px;
   --topbar-h: 56px;
   --rail-w: 200px;
   --panel-w: clamp(360px, 30vw, 520px);
-  --label-w: 160px;
+  --label-w: 184px;
+  --group-pad: var(--s3);
   --form-max: 920px;
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -277,20 +282,30 @@ button:disabled {
   min-height: 0;
   overflow-y: auto;
   scrollbar-gutter: stable;
+  background: var(--canvas);
   container: form / inline-size;
 }
 
 .form {
   max-width: var(--form-max);
   margin: 0 auto;
-  padding: 0 var(--s5) 35vh;
+  padding: var(--s4) var(--s4) 35vh;
+}
+
+/* One card per section. No overflow: hidden, it would stop the sticky heading;
+   the heading and the last label cell round their own corners instead. */
+.section {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface);
 }
 
 .section + .section {
   margin-top: var(--s5);
 }
 
-/* Sticky while its section scrolls by */
+/* Navy band, sticky while its section scrolls by. ::before paints the band on
+   a canvas-coloured box, so the rounded corners stay clean while stuck. */
 .section-title {
   position: sticky;
   top: 0;
@@ -298,37 +313,57 @@ button:disabled {
   display: flex;
   align-items: center;
   min-height: 52px;
-  padding-top: var(--s2);
-  border-bottom: 1px solid var(--ink-2);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: var(--fs-l);
-  letter-spacing: -0.005em;
+  margin: -1px -1px 0; /* lies over the card border, so none shows in the corners */
+  padding: var(--s2) var(--s4);
+  background: var(--canvas);
+  color: #fff;
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.01em;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--navy);
 }
 
 .group {
   display: grid;
   grid-template-columns: var(--label-w) minmax(0, 1fr);
-  column-gap: var(--s4);
-  padding: var(--s3) 0;
 }
 
 .group + .group {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-strong);
 }
 
-/* Padding puts the label on the text line of the first chip row */
+/* Label cell; the top padding puts the text on the line of the first chip row */
 .group-title {
-  padding-top: calc((var(--chip-h) - 18px) / 2);
-  color: var(--ink-2);
-  font-size: var(--fs-m);
-  line-height: 18px;
+  padding: calc(var(--group-pad) + (var(--chip-h) - 20px) / 2) var(--s3) var(--group-pad) var(--s4);
+  border-right: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--navy);
+  font-size: var(--fs-l);
+  line-height: 20px;
   hyphens: auto;
   overflow-wrap: break-word;
 }
 
+.group:last-child .group-title {
+  border-bottom-left-radius: calc(var(--radius-card) - 1px);
+}
+
+/* Answered: a chip, free-text slot or the narrative of this group is on */
+.group:has(.is-on) .group-title {
+  background: var(--brand-soft);
+  box-shadow: inset 4px 0 0 var(--brand);
+}
+
 .group-body {
   min-width: 0;
+  padding: var(--group-pad) var(--s4);
 }
 
 .opts {
@@ -337,15 +372,21 @@ button:disabled {
   gap: 6px;
 }
 
-/* Narrow form column: label above the options */
+/* Narrow form column: label strip above the options */
 @container form (max-width: 560px) {
   .group {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--s2);
   }
 
   .group-title {
-    padding-top: 0;
+    padding-top: var(--s2);
+    padding-bottom: var(--s2);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .group:last-child .group-title {
+    border-bottom-left-radius: 0;
   }
 }
 
@@ -359,7 +400,7 @@ button:disabled {
   max-width: 100%;
   min-height: var(--chip-h);
   padding: 5px var(--s3) 5px 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink-2);
@@ -373,7 +414,7 @@ button:disabled {
 
 /* Hover stays white, so it never looks selected */
 .opt:hover {
-  border-color: var(--line-strong);
+  border-color: var(--line-hover);
   color: var(--ink);
 }
 
@@ -480,7 +521,7 @@ button:disabled {
   min-height: 64px;
   max-height: 240px;
   padding: 6px var(--s3);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
   font-size: var(--fs-m);
@@ -491,7 +532,7 @@ button:disabled {
 }
 
 .narrative:hover {
-  border-color: var(--line-strong);
+  border-color: var(--line-hover);
 }
 
 .narrative:focus {
@@ -531,7 +572,7 @@ button:disabled {
   width: 100%;
   height: var(--chip-h);
   padding: 0 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
   font-size: var(--fs-m);
@@ -539,7 +580,7 @@ button:disabled {
 }
 
 .detail-input:hover {
-  border-color: var(--line-strong);
+  border-color: var(--line-hover);
 }
 
 .detail-input:focus {
@@ -744,12 +785,12 @@ button:disabled {
 
 /* Laptop / 720p: a little tighter vertically */
 @media (min-width: 901px) and (max-height: 820px) {
-  .section-title {
-    min-height: 44px;
+  :root {
+    --group-pad: 10px;
   }
 
-  .group {
-    padding: 10px 0;
+  .section-title {
+    min-height: 44px;
   }
 
   #panel {
@@ -761,7 +802,7 @@ button:disabled {
 @media (max-width: 900px) {
   :root {
     --rail-w: auto;
-    --label-w: 120px;
+    --label-w: 152px;
   }
 
   #app {
@@ -793,7 +834,7 @@ button:disabled {
   }
 
   .form {
-    padding: 0 var(--s4) 35vh;
+    padding: var(--s3) var(--s3) 35vh;
   }
 
   .toast {
