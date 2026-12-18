@@ -283,11 +283,12 @@ function createTable() {
       .append("tr")
       .attr("class", "prevalence-row");
 
-    prevalenceRow
+    const prevalenceLabel = prevalenceRow
       .append("td")
       .attr("class", "prevalence-label")
       .attr("colspan", labelColumns)
-      .text("Prävalenz");
+      .text("Häufigkeit ");
+    prevalenceLabel.append("span").attr("class", "prevalence-approx").text("(ca.)");
 
     bacteriaGroupsOrdered.forEach((bacteriumData) => {
       prevalenceRow

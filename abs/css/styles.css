@@ -1137,6 +1137,10 @@ tr.group-row span {
   color: var(--ink-2);
 }
 
+#table-container td.prevalence-label .prevalence-approx {
+  text-transform: none;
+}
+
 #table-container td.prevalence-cell {
   overflow: visible;
   font-size: var(--fs-m);
