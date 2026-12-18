@@ -25,11 +25,7 @@
         "Clarithromycin"
       ],
       "secondary_recommendation": [],
-      "tertiary_recommendation": [
-        "Clarithromycin",
-        "Moxifloxacin",
-        "Levofloxacin"
-      ]
+      "tertiary_recommendation": ["Moxifloxacin", "Levofloxacin"]
     }
   },
   "Mittelschwere Pneumonie": {
