@@ -160,22 +160,6 @@ function createElement(tag, className, text) {
   return element;
 }
 
-// Dosing text without its heading (the heading repeats the antibiotic name).
-function getDoseBodyHtml(antibiotic) {
-  const dose = getDoseForAntibiotic(antibiotic);
-  if (!dose) return null;
-  const holder = document.createElement("div");
-  holder.innerHTML = dose;
-  const title = holder.querySelector(".antibiotic-dosing-name");
-  if (title) {
-    if (title.nextSibling && title.nextSibling.nodeName === "BR") {
-      title.nextSibling.remove();
-    }
-    title.remove();
-  }
-  return holder.innerHTML;
-}
-
 // Scrolls the matrix so that the selected row / column is visible.
 function revealInMatrix(focus) {
   const nameCell = focus.antibiotic && antibioticNameCells[focus.antibiotic];

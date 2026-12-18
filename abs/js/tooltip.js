@@ -24,8 +24,12 @@ function placePopover(popover, referenceElement) {
   popover.style.setProperty("--arrow-left", `${refCenter - left}px`);
 }
 
+// The side panel's Dosis chip whose popup is open (null: none, or opened from the matrix).
+let openDoseChip = null;
+
 function showAntibioticTooltip(referenceElement, text) {
   hideSourcePopover(); // one popover at a time
+  releaseDoseChip();
   const tooltip = document.getElementById("antibiotic-tooltip");
   tooltip.innerHTML = text;
   tooltip.style.display = "block";
@@ -35,6 +39,30 @@ function showAntibioticTooltip(referenceElement, text) {
 function hideAntibioticTooltip() {
   const tooltip = document.getElementById("antibiotic-tooltip");
   tooltip.style.display = "none";
+  releaseDoseChip();
+}
+
+function releaseDoseChip() {
+  if (openDoseChip) openDoseChip.setAttribute("aria-expanded", "false");
+  openDoseChip = null;
+}
+
+// Same chip again closes the dose; another chip switches to its dose.
+function toggleDoseChip(chip) {
+  if (chip === openDoseChip) {
+    hideAntibioticTooltip();
+    return;
+  }
+  const dose = getDoseForAntibiotic(chip.dataset.antibiotic);
+  if (!dose) return;
+  showAntibioticTooltip(chip, dose);
+  openDoseChip = chip;
+  chip.setAttribute("aria-expanded", "true");
+}
+
+// Only a popup that belongs to a chip: a matrix tooltip is not ours to close.
+function closeDoseChipPopup() {
+  if (openDoseChip) hideAntibioticTooltip();
 }
 
 function isAntibioticTooltipVisible() {

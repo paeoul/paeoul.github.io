@@ -1540,20 +1540,56 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   font: 500 9px/1 var(--font);
 }
 
-/* A thin line in the rank colour runs along the group, under the marker's bar */
+/* A thin line in the rank colour runs along the group, under the marker's bar.
+   A row is a div with two sibling buttons: the name (pins the drug in the
+   matrix, its ::after covers the whole row) and the Dosis chip (above it). */
 .rx-item {
+  position: relative;
   display: block;
   width: calc(100% - 1px);
   margin-left: 1px;
   padding: var(--rx-space-item) var(--s2) var(--rx-space-item) var(--s3);
-  border: 0;
   border-left: 2px solid var(--tier);
-  border-radius: 0; /* a button, but the rank line stays straight */
+}
+
+.rx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s2);
+}
+
+/* Name and its flag stay together; only the chip wraps when the row is narrow */
+.rx-title {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.rx-pin {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   background: none;
   text-align: left;
 }
 
-.rx-item:hover:not(:disabled) .rx-name,
+.rx-pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rx-pin:focus-visible {
+  outline: none;
+}
+
+.rx-pin:focus-visible::after {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+
+.rx-item:hover:not(.is-disabled) .rx-name,
 .rx-item.is-pinned .rx-name {
   color: var(--brand);
 }
@@ -1562,8 +1598,12 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   background: var(--brand-soft);
 }
 
-.rx-item:disabled {
+.rx-pin:disabled {
   cursor: default;
+}
+
+.rx-pin:disabled::after {
+  pointer-events: none;
 }
 
 .rx-name {
@@ -1574,20 +1614,69 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 
 /* Sits beside the drug name */
 .rx-flag {
-  display: inline-block;
-  margin-left: var(--s2);
   padding: 0 var(--s2);
   background: var(--surface);
   color: var(--muted);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
   white-space: nowrap;
-  vertical-align: 1px;
 }
 
+/* Dosis chip (AMBOSS-style): opens the dose; the row's pin is not touched.
+   Pale blue, solid blue while its popup is open, like the source circles. */
+.rx-dose-chip {
+  position: relative; /* above the name button's row overlay */
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 22px;
+  padding: 0 var(--s2) 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  /* AMBOSS-like: 10px caps, weight 600 (user's choice), 22px high */
+  font: var(--fw-bold) 10px / 1 var(--font);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.rx-dose-chip::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-top: -2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.rx-dose-chip:hover {
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+}
+
+.rx-dose-chip[aria-expanded="true"] {
+  background: var(--brand);
+  color: #fff;
+}
+
+.rx-dose-chip[aria-expanded="true"]::after {
+  margin-top: 2px;
+  transform: rotate(225deg);
+}
+
+/* On the pinned row the fill is the same pale blue: use white with a ring */
+.rx-item.is-pinned .rx-dose-chip:not([aria-expanded="true"]) {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+/* Only the notice for a drug without a stored dose is left */
 .rx-dose {
   display: block;
-  color: var(--ink-2);
+  margin-top: var(--s1);
   font-size: var(--fs-m);
   line-height: 1.4;
 }
