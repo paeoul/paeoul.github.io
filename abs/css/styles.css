@@ -248,31 +248,42 @@ kbd {
   font: inherit;
 }
 
-/* Negative margin keeps the text on the line of the search field */
+/* A bordered select: text on the left, chevron in its own segment. Its edge
+   lines up with the search field below. */
 #diagnosis-button {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 1px;
+  align-items: stretch;
   min-width: 0;
-  max-width: calc(100% + var(--s2)); /* makes up for the negative margin */
-  margin-left: calc(-1 * var(--s2));
-  padding: var(--s1) var(--s2);
-  border: 0;
-  background: transparent;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* the chevron segment follows the rounded corners */
+  border: 1px solid #b6c2d4;
+  background: var(--surface);
   text-align: left;
-  transition: background-color 0.15s;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
 }
 
 #diagnosis-button:hover,
 #diagnosis-button[aria-expanded="true"] {
+  border-color: var(--brand);
   background: var(--surface-2);
+}
+
+.switcher-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: var(--s1) var(--s3);
 }
 
 .switcher-label {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-s);
   font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -283,15 +294,16 @@ body[data-mode="overview"] .switcher-label {
   color: var(--brand);
 }
 
-.switcher-row {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s2);
+/* All diagnosis names sit in one grid cell, the invisible ones set the width:
+   the select is as wide as the longest name and never changes size. */
+.switcher-value {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  max-width: 100%;
 }
 
-#dynamic-header {
+.switcher-value > * {
+  grid-area: 1 / 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -302,27 +314,38 @@ body[data-mode="overview"] .switcher-label {
   line-height: 1.2;
 }
 
-.switcher-chevron {
-  flex-shrink: 0;
-  color: var(--muted);
-  font-size: var(--fs-m);
-  line-height: 1;
+.switcher-ghost {
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-#diagnosis-button:hover .switcher-chevron {
-  color: var(--ink);
+.switcher-chevron {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h);
+  border-left: 1px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.switcher-chevron .icon {
+  width: 20px;
+  height: 20px;
 }
 
 /* Same look as the search dropdown */
 #diagnosis-menu {
   position: absolute;
   top: calc(100% + var(--s1));
-  left: calc(-1 * var(--s2));
+  left: 0;
   z-index: 60;
   display: flex;
   flex-direction: column;
   width: max-content; /* as wide as the longest name, not as the title */
-  min-width: 320px;
+  min-width: 100%; /* never narrower than the select */
   max-width: 80vw;
   max-height: min(480px, 70vh);
   overflow-y: auto;

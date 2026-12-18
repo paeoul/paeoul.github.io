@@ -25,6 +25,15 @@ function buildDiagnosisMenu(config) {
     menu.appendChild(option);
     if (index === 0) menu.appendChild(createElement("div", "diagnosis-divider"));
   });
+
+  // Invisible copies of every name keep the select as wide as the longest one.
+  const value = document.querySelector(".switcher-value");
+  value.querySelectorAll(".switcher-ghost").forEach((ghost) => ghost.remove());
+  entries.forEach((entry) => {
+    const ghost = createElement("span", "switcher-ghost", entry.label);
+    ghost.setAttribute("aria-hidden", "true");
+    value.appendChild(ghost);
+  });
 }
 
 function markActiveDiagnosis(disease) {

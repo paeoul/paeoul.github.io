@@ -24,6 +24,9 @@
           d="M12 2l3.09 6.26 6.91 1.01-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"
         />
       </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
       <symbol id="i-external" viewBox="0 0 24 24">
         <path d="M15 3h6v6" />
         <path d="M10 14L21 3" />
@@ -82,12 +85,16 @@
               aria-expanded="false"
               aria-controls="diagnosis-menu"
             >
-              <span class="switcher-label" id="diagnosis-label"
-                >Diagnose wählen</span
-              >
-              <span class="switcher-row">
-                <span id="dynamic-header">Übersicht: alle Erreger</span>
-                <span class="switcher-chevron" aria-hidden="true">▾</span>
+              <span class="switcher-text">
+                <span class="switcher-label" id="diagnosis-label"
+                  >Diagnose wählen</span
+                >
+                <span class="switcher-value">
+                  <span id="dynamic-header">Übersicht: alle Erreger</span>
+                </span>
+              </span>
+              <span class="switcher-chevron" aria-hidden="true">
+                <svg class="icon"><use href="#i-chevron-down" /></svg>
               </span>
             </button>
           </h1>
