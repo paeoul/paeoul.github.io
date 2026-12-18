@@ -282,16 +282,12 @@ kbd {
 }
 
 .switcher-label {
-  color: var(--muted);
+  color: var(--brand);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
   line-height: 1.2;
   text-transform: uppercase;
-}
-
-body[data-mode="overview"] .switcher-label {
-  color: var(--brand);
 }
 
 /* All diagnosis names sit in one grid cell, the invisible ones set the width:
