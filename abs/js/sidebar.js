@@ -70,6 +70,7 @@ function refreshRecommendations() {
   updateRecommendationsHighlighting();
   updateRightSidebar(selectedSeverityLevel);
   applySpotlight();
+  renderFocus(); // a pinned β-lactam gains or loses its partner row
 }
 
 function applySpotlight() {
@@ -80,7 +81,7 @@ function applySpotlight() {
   let marked = 0;
   table.querySelectorAll("tbody tr").forEach((row) => {
     const isMarked = !!row.querySelector(
-      ".primary-recommendation, .secondary-recommendation, .tertiary-recommendation",
+      ".primary-recommendation, .secondary-recommendation, .tertiary-recommendation, .addon-recommendation",
     );
     row.classList.toggle("is-recommended", isMarked);
     if (isMarked) marked += 1;
@@ -212,6 +213,7 @@ function renderRecommendationTiers(parent, severityLevel, allergyKey) {
     );
     group.appendChild(heading);
     names.forEach((name) => group.appendChild(createRecommendationItem(name)));
+    if (tier === "primary") total += appendAddon(group, levelData[allergyKey]);
     wrapper.appendChild(group);
   });
 
@@ -224,6 +226,24 @@ function renderRecommendationTiers(parent, severityLevel, allergyKey) {
       ),
     );
   }
+}
+
+// Combination partner inside the primary group; its badge matches the matrix.
+function appendAddon(group, recommendations) {
+  const names = (recommendations.primary_recommendation_addon || []).filter(Boolean);
+  if (!names.length) return 0;
+
+  const required = isAddonRequired(recommendations);
+  const heading = createElement("div", "rx-addon-head");
+  heading.append(
+    createElement("span", "rx-badge", required ? "+" : "±"),
+    createElement("span", "", required ? "mit Makrolid" : "ggf. mit Makrolid"),
+  );
+  const box = createElement("div", "rx-addon");
+  box.appendChild(heading);
+  names.forEach((name) => box.appendChild(createRecommendationItem(name)));
+  group.appendChild(box);
+  return names.length;
 }
 
 function createRecommendationItem(antibiotic) {
@@ -252,11 +272,13 @@ function createRecommendationItem(antibiotic) {
 }
 
 // Keeps the panel entry of a pinned antibiotic marked, also after a re-render.
+// A required partner (CAP schwer) is marked alongside, but is not "pressed".
 function markPinnedEntry() {
+  const partners = getPinnedPartners();
   document.querySelectorAll("#sidebar-content .rx-item").forEach((item) => {
     const antibiotic = item.dataset.antibiotic;
     const pinned = isSameFocus(pinnedFocus, { antibiotic });
-    item.classList.toggle("is-pinned", pinned);
+    item.classList.toggle("is-pinned", pinned || partners.includes(antibiotic));
     item.setAttribute("aria-pressed", String(pinned));
   });
 }

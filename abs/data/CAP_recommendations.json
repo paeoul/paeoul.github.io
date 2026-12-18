@@ -41,12 +41,14 @@
         "Cefotaxim"
       ],
       "primary_recommendation_addon": ["Azithromycin"],
+      "primary_recommendation_addon_mode": "optional",
       "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
     "penicillin_allergy": {
       "primary_recommendation": ["Cefuroxim", "Ceftriaxon", "Cefotaxim"],
       "primary_recommendation_addon": ["Azithromycin"],
+      "primary_recommendation_addon_mode": "optional",
       "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
@@ -64,12 +66,14 @@
         "Cefotaxim"
       ],
       "primary_recommendation_addon": ["Azithromycin"],
+      "primary_recommendation_addon_mode": "required",
       "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
     "penicillin_allergy": {
       "primary_recommendation": ["Ceftriaxon", "Cefotaxim"],
       "primary_recommendation_addon": ["Azithromycin"],
+      "primary_recommendation_addon_mode": "required",
       "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
