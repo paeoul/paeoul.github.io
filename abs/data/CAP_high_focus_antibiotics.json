@@ -5,12 +5,14 @@
     "Doxycyclin",
     "Azithromycin",
     "Clarithromycin",
+    "Ciprofloxacin",
     "Moxifloxacin",
     "Levofloxacin",
     "Ampicillin/Sulbactam",
     "Cefuroxim",
     "Ceftriaxon",
     "Cefotaxim",
+    "Ceftazidim",
     "Piperacillin/Tazobactam",
     "Meropenem"
   ]
