@@ -1622,7 +1622,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   white-space: nowrap;
 }
 
-/* Dosis chip (AMBOSS-style): opens the dose; the row's pin is not touched.
+/* Dosis chip: opens the dose; the row's pin is not touched.
    Pale blue, solid blue while its popup is open, like the source circles. */
 .rx-dose-chip {
   position: relative; /* above the name button's row overlay */
@@ -1637,7 +1637,7 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   border-radius: 999px;
   background: var(--brand-soft);
   color: var(--brand);
-  /* AMBOSS-like: 10px caps, weight 600 (user's choice), 22px high */
+  /* Deliberately outside the type scale: 10px caps, weight 600, 22px high */
   font: var(--fw-bold) 10px / 1 var(--font);
   letter-spacing: 0.5px;
   text-transform: uppercase;
