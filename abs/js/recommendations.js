@@ -25,7 +25,10 @@ function updateRecommendationsHighlighting() {
     d3.selectAll(".antibiotic-name")
       .classed("primary-recommendation", false)
       .classed("secondary-recommendation", false)
-      .classed("tertiary-recommendation", false);
+      .classed("tertiary-recommendation", false)
+      .classed("addon-recommendation", false)
+      .classed("addon-required", false)
+      .classed("addon-optional", false);
 
     // ANIMATE OUT (Slide Up)
     allergyContainer.classed("visible", false);
@@ -48,6 +51,9 @@ function updateRecommendationsHighlighting() {
   const primary = recommendations.primary_recommendation || [];
   const secondary = recommendations.secondary_recommendation || [];
   const tertiary = recommendations.tertiary_recommendation || [];
+  // Combination partner of the primary tier (CAP: macrolide), "+" or "±"
+  const addon = recommendations.primary_recommendation_addon || [];
+  const addonRequired = isAddonRequired(recommendations);
 
   // 4. Apply the highlight classes
   d3.selectAll(".antibiotic-name")
@@ -62,5 +68,34 @@ function updateRecommendationsHighlighting() {
     .classed("tertiary-recommendation", function () {
       const antibiotic = d3.select(this).datum();
       return tertiary.includes(antibiotic);
+    })
+    .classed("addon-recommendation", function () {
+      return addon.includes(d3.select(this).datum());
+    })
+    .classed("addon-required", function () {
+      return addonRequired && addon.includes(d3.select(this).datum());
+    })
+    .classed("addon-optional", function () {
+      return !addonRequired && addon.includes(d3.select(this).datum());
     });
+}
+
+// Only "required" means a mandatory combination; anything else is optional.
+function isAddonRequired(recommendations) {
+  return recommendations.primary_recommendation_addon_mode === "required";
+}
+
+// Required combination partners of a primary antibiotic (CAP schwer: the
+// macrolide with each β-lactam). Optional add-ons have no partners here.
+function getCombinationPartners(antibiotic) {
+  if (!selectedSeverityLevel || !recommendationsData) return [];
+  const levelData = recommendationsData[selectedSeverityLevel];
+  const recommendations = levelData && levelData[getActiveAllergyKey()];
+  if (!recommendations || !isAddonRequired(recommendations)) return [];
+  if (!(recommendations.primary_recommendation || []).includes(antibiotic)) {
+    return [];
+  }
+  return (recommendations.primary_recommendation_addon || []).filter(
+    (name) => name && name !== antibiotic,
+  );
 }

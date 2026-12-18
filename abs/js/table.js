@@ -381,7 +381,10 @@ function bindMatrixEvents() {
 
   // A click anywhere else closes the dosing popover but keeps the selection.
   document.addEventListener("click", (event) => {
-    if (!event.target.closest("#antibiotic-tooltip")) hideAntibioticTooltip();
+    // The Dosis chip toggles its own popup (see toggleDoseChip).
+    if (!event.target.closest("#antibiotic-tooltip, .rx-dose-chip")) {
+      hideAntibioticTooltip();
+    }
   });
 }
 

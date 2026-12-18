@@ -37,16 +37,17 @@
       "primary_recommendation": [
         "Ampicillin/Sulbactam",
         "Cefuroxim",
-        "Ceftriaxon",
-        "Cefotaxim"
+        "Ceftriaxon"
       ],
       "primary_recommendation_addon": ["Azithromycin"],
+      "primary_recommendation_addon_mode": "optional",
       "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
     "penicillin_allergy": {
-      "primary_recommendation": ["Cefuroxim", "Ceftriaxon", "Cefotaxim"],
+      "primary_recommendation": ["Cefuroxim", "Ceftriaxon"],
       "primary_recommendation_addon": ["Azithromycin"],
+      "primary_recommendation_addon_mode": "optional",
       "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
@@ -58,18 +59,16 @@
   },
   "Schwere Pneumonie": {
     "no_penicillin_allergy": {
-      "primary_recommendation": [
-        "Piperacillin/Tazobactam",
-        "Ceftriaxon",
-        "Cefotaxim"
-      ],
+      "primary_recommendation": ["Piperacillin/Tazobactam", "Ceftriaxon"],
       "primary_recommendation_addon": ["Azithromycin"],
+      "primary_recommendation_addon_mode": "required",
       "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },
     "penicillin_allergy": {
-      "primary_recommendation": ["Ceftriaxon", "Cefotaxim"],
+      "primary_recommendation": ["Ceftriaxon"],
       "primary_recommendation_addon": ["Azithromycin"],
+      "primary_recommendation_addon_mode": "required",
       "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
       "tertiary_recommendation": []
     },

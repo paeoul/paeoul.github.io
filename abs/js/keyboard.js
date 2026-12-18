@@ -24,7 +24,8 @@ function handleEscape() {
   else if (isHelpOpen()) setHelpOpen(false);
   else if (isSeverityImageOpen()) closeSeverityImage();
   else if (document.getElementById("search-input").value) clearSearch();
-  else if (pinnedFocus || isAntibioticTooltipVisible()) clearPin();
+  else if (isAntibioticTooltipVisible()) hideAntibioticTooltip();
+  else if (pinnedFocus) clearPin();
   else if (selectedSeverityLevel) selectSeverity(selectedSeverityLevel);
 }
 

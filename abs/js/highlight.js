@@ -87,12 +87,17 @@ function renderFocus() {
   const nameCell = antibiotic && antibioticNameCells[antibiotic];
   const headerCell = bacterium && bacteriumHeaderCells[bacterium];
 
-  if (nameCell) {
-    nameCell.classed("antibiotic-name-hover", true);
-    d3.select(nameCell.node().parentNode)
+  // A pinned primary antibiotic brings its required partner along (CAP schwer).
+  const partners = getPinnedPartners().filter((name) => antibioticNameCells[name]);
+
+  [antibiotic, ...partners].forEach((name) => {
+    const cell = name && antibioticNameCells[name];
+    if (!cell) return;
+    cell.classed("antibiotic-name-hover", true);
+    d3.select(cell.node().parentNode)
       .selectAll("td.data-cell")
       .classed("highlighted-row", true);
-  }
+  });
 
   if (headerCell) {
     headerCell.classed("bacterium-name-hover", true);
@@ -102,11 +107,14 @@ function renderFocus() {
     });
   }
 
-  // Only an antibiotic selected: colour the pathogen headers by its spectrum.
+  // Only an antibiotic selected: colour the pathogen headers by its spectrum,
+  // or by the combined spectrum (best value per pathogen) with its partners.
   if (nameCell && !bacterium) {
-    const entry = findAntibioticEntryByName(antibiotic);
+    const entries = [antibiotic, ...partners]
+      .map(findAntibioticEntryByName)
+      .filter(Boolean);
     globalBacteriaList.forEach((name) => {
-      const key = getSensitivityKey(entry.sensitivities[name]);
+      const key = getSensitivityKey(bestSensitivity(entries, name));
       if (key !== "unknown") {
         bacteriumHeaderCells[name].classed(
           `bacterium-${SENSITIVITY_CLASS_PART[key]}-sensitivity`,
@@ -128,28 +136,28 @@ function renderFocus() {
   }
 }
 
+// Partners only follow a pinned antibiotic name, never hover or a pinned cell.
+function getPinnedPartners() {
+  if (!pinnedFocus || !pinnedFocus.antibiotic || pinnedFocus.bacterium) {
+    return [];
+  }
+  return getCombinationPartners(pinnedFocus.antibiotic);
+}
+
+// Highest known sensitivity among the entries; undefined if none is known.
+function bestSensitivity(entries, bacterium) {
+  const known = entries
+    .map((entry) => entry.sensitivities[bacterium])
+    .filter((value) => typeof value === "number");
+  return known.length ? Math.max(...known) : undefined;
+}
+
 // Small DOM helper shared by the therapy panel and search.
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
   if (text !== undefined) element.textContent = text;
   return element;
-}
-
-// Dosing text without its heading (the heading repeats the antibiotic name).
-function getDoseBodyHtml(antibiotic) {
-  const dose = getDoseForAntibiotic(antibiotic);
-  if (!dose) return null;
-  const holder = document.createElement("div");
-  holder.innerHTML = dose;
-  const title = holder.querySelector(".antibiotic-dosing-name");
-  if (title) {
-    if (title.nextSibling && title.nextSibling.nodeName === "BR") {
-      title.nextSibling.remove();
-    }
-    title.remove();
-  }
-  return holder.innerHTML;
 }
 
 // Scrolls the matrix so that the selected row / column is visible.

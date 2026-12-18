@@ -70,6 +70,7 @@ function refreshRecommendations() {
   updateRecommendationsHighlighting();
   updateRightSidebar(selectedSeverityLevel);
   applySpotlight();
+  renderFocus(); // a pinned β-lactam gains or loses its partner row
 }
 
 function applySpotlight() {
@@ -80,7 +81,7 @@ function applySpotlight() {
   let marked = 0;
   table.querySelectorAll("tbody tr").forEach((row) => {
     const isMarked = !!row.querySelector(
-      ".primary-recommendation, .secondary-recommendation, .tertiary-recommendation",
+      ".primary-recommendation, .secondary-recommendation, .tertiary-recommendation, .addon-recommendation",
     );
     row.classList.toggle("is-recommended", isMarked);
     if (isMarked) marked += 1;
@@ -100,6 +101,7 @@ function toggleSpotlight() {
 function updateRightSidebar(severityLevel) {
   const sidebarContent = d3.select("#sidebar-content");
   hideSourcePopover(); // its circle is about to be replaced
+  closeDoseChipPopup(); // so is its chip
   resetSourceNumbering();
   sidebarContent.html("");
 
@@ -212,6 +214,7 @@ function renderRecommendationTiers(parent, severityLevel, allergyKey) {
     );
     group.appendChild(heading);
     names.forEach((name) => group.appendChild(createRecommendationItem(name)));
+    if (tier === "primary") total += appendAddon(group, levelData[allergyKey]);
     wrapper.appendChild(group);
   });
 
@@ -226,50 +229,99 @@ function renderRecommendationTiers(parent, severityLevel, allergyKey) {
   }
 }
 
+// Combination partner inside the primary group; its badge matches the matrix.
+function appendAddon(group, recommendations) {
+  const names = (recommendations.primary_recommendation_addon || []).filter(Boolean);
+  if (!names.length) return 0;
+
+  const required = isAddonRequired(recommendations);
+  const heading = createElement("div", "rx-addon-head");
+  heading.append(
+    createElement("span", "rx-badge", required ? "+" : "±"),
+    createElement("span", "", required ? "mit Makrolid" : "ggf. mit Makrolid"),
+  );
+  const box = createElement("div", "rx-addon");
+  box.appendChild(heading);
+  names.forEach((name) => box.appendChild(createRecommendationItem(name)));
+  group.appendChild(box);
+  return names.length;
+}
+
+// One drug row: the name pins it in the matrix, the Dosis chip opens its dose.
+// Two sibling buttons (never nested); the name button's ::after covers the row.
 function createRecommendationItem(antibiotic) {
-  const item = createElement("button", "rx-item");
-  item.type = "button";
+  const item = createElement("div", "rx-item");
   item.dataset.antibiotic = antibiotic;
-  item.appendChild(createElement("span", "rx-name", antibiotic));
+
+  const pin = createElement("button", "rx-pin");
+  pin.type = "button";
+  pin.setAttribute("aria-pressed", "false");
+  pin.appendChild(createElement("span", "rx-name", antibiotic));
+
+  const title = createElement("div", "rx-title");
+  title.appendChild(pin);
 
   const inData = Object.values(antibioticsData).some((g) => g[antibiotic]);
   if (!inData) {
-    item.disabled = true;
-    item.appendChild(
-      createElement("span", "rx-flag", "nicht in Tabelle"),
-    );
+    item.classList.add("is-disabled");
+    pin.disabled = true;
+    title.appendChild(createElement("span", "rx-flag", "nicht in Tabelle"));
   }
 
-  const dose = getDoseBodyHtml(antibiotic);
-  const doseLine = createElement("span", "rx-dose");
-  if (dose) doseLine.innerHTML = dose;
-  else {
-    doseLine.textContent = "keine Dosierung hinterlegt";
-    doseLine.classList.add("is-missing");
+  const head = createElement("div", "rx-head");
+  head.appendChild(title);
+  item.appendChild(head);
+
+  if (getDoseForAntibiotic(antibiotic)) {
+    const chip = createElement("button", "rx-dose-chip", "Dosis");
+    chip.type = "button";
+    chip.dataset.antibiotic = antibiotic;
+    chip.setAttribute("aria-haspopup", "dialog");
+    chip.setAttribute("aria-expanded", "false");
+    chip.setAttribute("aria-controls", "antibiotic-tooltip");
+    chip.setAttribute("aria-label", `Dosierung ${antibiotic}`);
+    head.appendChild(chip);
+  } else {
+    item.appendChild(
+      createElement("span", "rx-dose is-missing", "keine Dosierung hinterlegt"),
+    );
   }
-  item.appendChild(doseLine);
   return item;
 }
 
 // Keeps the panel entry of a pinned antibiotic marked, also after a re-render.
+// A required partner (CAP schwer) is marked alongside, but is not "pressed".
 function markPinnedEntry() {
+  const partners = getPinnedPartners();
   document.querySelectorAll("#sidebar-content .rx-item").forEach((item) => {
     const antibiotic = item.dataset.antibiotic;
     const pinned = isSameFocus(pinnedFocus, { antibiotic });
-    item.classList.toggle("is-pinned", pinned);
-    item.setAttribute("aria-pressed", String(pinned));
+    item.classList.toggle("is-pinned", pinned || partners.includes(antibiotic));
+    item.querySelector(".rx-pin").setAttribute("aria-pressed", String(pinned));
   });
 }
 
-// Clicking a panel entry pins the antibiotic in the matrix; again releases it.
+// Clicking a drug name pins it in the matrix (again releases it). The Dosis
+// chip only opens the dose and leaves the matrix selection alone.
 function bindTherapyPanel() {
   document.getElementById("sidebar-content").addEventListener("click", (event) => {
-    const item = event.target.closest(".rx-item");
-    if (!item) return;
-    const antibiotic = item.dataset.antibiotic;
+    const chip = event.target.closest(".rx-dose-chip");
+    if (chip) {
+      toggleDoseChip(chip);
+      return;
+    }
+    const pin = event.target.closest(".rx-pin");
+    if (!pin) return;
+    const antibiotic = pin.closest(".rx-item").dataset.antibiotic;
     if (isSameFocus(pinnedFocus, { antibiotic })) clearPin();
     else showAntibioticInMatrix(antibiotic);
   });
+
+  // The popup is fixed to the screen, so it would drift away from its chip.
+  document
+    .getElementById("right-sidebar")
+    .addEventListener("scroll", closeDoseChipPopup, { passive: true });
+  window.addEventListener("resize", closeDoseChipPopup);
 
   // A click on empty sidebar space releases the pin; controls keep it.
   ["left-sidebar", "right-sidebar"].forEach((id) => {
