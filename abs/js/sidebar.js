@@ -59,7 +59,7 @@ function selectSeverity(level) {
 
 // Replays the reveal; the forced reflow lets the same animation start again.
 function unfoldSidebar() {
-  const content = document.getElementById("sidebar-content");
+  const content = document.getElementById("sidebar-main");
   content.classList.remove("unfold");
   void content.offsetWidth;
   content.classList.add("unfold");
