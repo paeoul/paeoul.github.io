@@ -8,5 +8,6 @@
   "Klebsiella spp.": 0.035,
   "Methicillinresistenter Staph. aureus (MRSA)": 0.036,
   "Methicillinsensibler Staph. aureus (MSSA)": 0.036,
-  "Enterobacter cloacae": 0.01
+  "Enterobacter cloacae": 0.01,
+  "Pseudomonas aeruginosa": 0.01
 }
