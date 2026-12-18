@@ -553,7 +553,7 @@ kbd {
   margin-bottom: var(--s2);
 }
 
-/* Antibiotika-Auswahl: vertical segmented pill track */
+/* Antibiotika-Auswahl: vertical segmented control, white track with hairline */
 .three-way-toggle {
   display: flex;
   flex-direction: column;
@@ -562,7 +562,7 @@ kbd {
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: var(--radius-track);
-  background: var(--track);
+  background: var(--surface);
 }
 
 .three-way-toggle input[type="radio"] {
@@ -591,7 +591,7 @@ kbd {
 }
 
 .three-way-toggle label:hover {
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--surface-2);
   color: var(--ink);
 }
 
