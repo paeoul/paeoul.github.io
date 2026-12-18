@@ -9,7 +9,7 @@
   },
   "leicht_mit_pseudomonas": {
     "title": "Leichte Pneumonie mit Pseudomonas-Risiko",
-    "content": "Platzhaltertext – Leitlinientext folgt."
+    "content": "Patienten mit schwerer COPD und/oder Bronchiektasen können bereits initial antipseudomonal behandelt werden. Das orale Antibiotikum mit der besten Wirksamkeit gegen P. aeruginosa ist <strong>Ciprofloxacin</strong>, das allerdings aufgrund der Wirkschwäche gegenüber Pneumokokken nur in Kombination mit <strong>Amoxicillin</strong> eingesetzt werden sollte. <br/><br/>Eine Alternative ist <strong>Levofloxacin</strong>, das sowohl gegen P. aeruginosa als auch Pneumokokken wirksam ist."
   },
   "Mittelschwere Pneumonie": {
     "title": "Mittelschwere Pneumonie",
@@ -25,6 +25,6 @@
   },
   "schwer_mit_pseudomonas": {
     "title": "Schwere Pneumonie mit Pseudomonas-Risiko",
-    "content": "Platzhaltertext – Leitlinientext folgt."
+    "content": "Für diese Patienten wird eine kalkulierte Kombinationstherapie mit zwei Pseudomonas-wirksamen Antibiotika empfohlen, um die Wahrscheinlichkeit einer inadäquaten initialen Therapie zu reduzieren. "
   }
 }
