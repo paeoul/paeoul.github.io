@@ -58,7 +58,7 @@ function createSeverityButtons() {
       .append("div")
       .attr("class", "severity-variants")
       .selectAll("button")
-      .data(variants)
+      .data(variants.map((variant) => ({ ...variant, level })))
       .enter()
       .append("button")
       .attr("type", "button")
@@ -71,7 +71,7 @@ function createSeverityButtons() {
 }
 
 // Selects a patient group; selecting the active one again clears it.
-// Any change of group also drops the chosen option.
+// Any change of group also returns to its first option ("default").
 function selectSeverity(level) {
   selectedSeverityLevel = selectedSeverityLevel === level ? null : level;
   selectedVariant = "default";
@@ -80,24 +80,30 @@ function selectSeverity(level) {
   if (selectedSeverityLevel) unfoldSidebar();
 }
 
-// Selects an option of the open group; the active one again returns to default.
+// Selects an option of the open group. Radio-style: one option is always
+// active, so a click on the active one changes nothing.
 function selectVariant(key) {
-  if (!selectedSeverityLevel) return;
-  selectedVariant = selectedVariant === key ? "default" : key;
+  if (!selectedSeverityLevel || key === selectedVariant) return;
+  selectedVariant = key;
   syncSeveritySelection();
   refreshRecommendations();
   unfoldSidebar();
 }
 
-// Mirrors the selection onto the buttons; the options show only under the open group.
+// Mirrors the selection onto the buttons; the options show only under the open
+// group, and only an option of that group can be pressed (every group has a "default").
 function syncSeveritySelection() {
   d3.selectAll(".severity-button")
     .classed("pressed", (d) => d === selectedSeverityLevel)
     .attr("aria-pressed", (d) => String(d === selectedSeverityLevel));
   d3.selectAll(".severity-group").classed("open", (d) => d === selectedSeverityLevel);
   d3.selectAll(".severity-variant-button")
-    .classed("pressed", (d) => d.key === selectedVariant)
-    .attr("aria-pressed", (d) => String(d.key === selectedVariant));
+    .classed("pressed", isVariantPressed)
+    .attr("aria-pressed", (d) => String(isVariantPressed(d)));
+}
+
+function isVariantPressed(option) {
+  return option.level === selectedSeverityLevel && option.key === selectedVariant;
 }
 
 // Replays the reveal; the forced reflow lets the same animation start again.
@@ -168,8 +174,11 @@ function updateRightSidebar(severityLevel) {
     .attr("class", "sidebar-tag")
     .text("Leitlinienempfehlung");
 
-  // An option brings its own guideline text; without one the level's text applies.
-  const info = severityInfoData[selectedVariant] || severityInfoData[severityLevel];
+  // An option brings its own guideline text; the default and options without
+  // one use the level's text.
+  const info =
+    (selectedVariant !== "default" && severityInfoData[selectedVariant]) ||
+    severityInfoData[severityLevel];
 
   sidebarContent
     .append("h3")

@@ -6,13 +6,16 @@
     "severityLevels": ["Leichte Pneumonie", "Mittelschwere Pneumonie", "Schwere Pneumonie"],
     "severityVariants": {
       "Leichte Pneumonie": [
-        { "key": "leicht_mit_komorbiditaet", "label": "mit ≥1 stabiler Komorbidität" },
+        { "key": "default", "label": "ohne Komorbidität" },
+        { "key": "leicht_mit_komorbiditaet", "label": "mit ≥ 1 stabiler Komorbidität" },
         { "key": "leicht_mit_pseudomonas", "label": "mit Pseudomonas-Risiko" }
       ],
       "Mittelschwere Pneumonie": [
+        { "key": "default", "label": "ohne Pseudomonas-Risiko" },
         { "key": "mittelschwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko" }
       ],
       "Schwere Pneumonie": [
+        { "key": "default", "label": "ohne Pseudomonas-Risiko" },
         { "key": "schwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko" }
       ]
     },
