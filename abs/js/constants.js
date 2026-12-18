@@ -6,6 +6,7 @@ const desiredOrderAntibiotics = [
   "Pivmecillinam",
   "Flucloxacillin",
   "Amoxicillin",
+  "Amoxicillin/Clavulansäure",
   "Ampicillin",
   "Ampicillin/Sulbactam",
   "Piperacillin/Tazobactam",

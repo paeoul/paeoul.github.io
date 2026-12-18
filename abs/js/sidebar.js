@@ -34,27 +34,70 @@ function createSeverityButtons() {
       .on("click", openSeverityImage);
   }
 
-  const buttons = container
-    .selectAll(".severity-button")
+  // One group per level: its button, plus the options that unfold under it
+  const groups = container
+    .selectAll(".severity-group")
     .data(severityLevels)
     .enter()
+    .append("div")
+    .attr("class", "severity-group");
+
+  groups
     .append("button")
     .attr("type", "button")
     .attr("class", "severity-button")
     .attr("aria-pressed", "false")
-    .on("click", (event, d) => selectSeverity(d));
+    .on("click", (event, d) => selectSeverity(d))
+    .append("span")
+    .text((d) => d);
 
-  buttons.append("span").text((d) => d);
+  groups.each(function (level) {
+    const variants = severityVariants[level] || [];
+    if (!variants.length) return;
+    d3.select(this)
+      .append("div")
+      .attr("class", "severity-variants")
+      .selectAll("button")
+      .data(variants)
+      .enter()
+      .append("button")
+      .attr("type", "button")
+      .attr("class", "severity-variant-button")
+      .attr("aria-pressed", "false")
+      .on("click", (event, d) => selectVariant(d.key))
+      .append("span")
+      .text((d) => d.label);
+  });
 }
 
 // Selects a patient group; selecting the active one again clears it.
+// Any change of group also drops the chosen option.
 function selectSeverity(level) {
   selectedSeverityLevel = selectedSeverityLevel === level ? null : level;
+  selectedVariant = "default";
+  syncSeveritySelection();
+  refreshRecommendations();
+  if (selectedSeverityLevel) unfoldSidebar();
+}
+
+// Selects an option of the open group; the active one again returns to default.
+function selectVariant(key) {
+  if (!selectedSeverityLevel) return;
+  selectedVariant = selectedVariant === key ? "default" : key;
+  syncSeveritySelection();
+  refreshRecommendations();
+  unfoldSidebar();
+}
+
+// Mirrors the selection onto the buttons; the options show only under the open group.
+function syncSeveritySelection() {
   d3.selectAll(".severity-button")
     .classed("pressed", (d) => d === selectedSeverityLevel)
     .attr("aria-pressed", (d) => String(d === selectedSeverityLevel));
-  refreshRecommendations();
-  if (selectedSeverityLevel) unfoldSidebar();
+  d3.selectAll(".severity-group").classed("open", (d) => d === selectedSeverityLevel);
+  d3.selectAll(".severity-variant-button")
+    .classed("pressed", (d) => d.key === selectedVariant)
+    .attr("aria-pressed", (d) => String(d.key === selectedVariant));
 }
 
 // Replays the reveal; the forced reflow lets the same animation start again.
@@ -125,7 +168,8 @@ function updateRightSidebar(severityLevel) {
     .attr("class", "sidebar-tag")
     .text("Leitlinienempfehlung");
 
-  const info = severityInfoData[severityLevel];
+  // An option brings its own guideline text; without one the level's text applies.
+  const info = severityInfoData[selectedVariant] || severityInfoData[severityLevel];
 
   sidebarContent
     .append("h3")
@@ -151,7 +195,7 @@ function updateRightSidebar(severityLevel) {
     .html(info.content.replace(/(?:\s*<br\s*\/?>)+\s*$/i, ""));
   renderSourceMarkers(guidelineText.node(), "guideline");
 
-  renderRecommendationTiers(sidebarContent.node(), severityLevel, allergyKey);
+  renderRecommendationTiers(sidebarContent.node());
   const shownAntibiotics = [
     ...sidebarContent.node().querySelectorAll(".rx-item"),
   ].map((item) => item.dataset.antibiotic);
@@ -193,16 +237,16 @@ function updateRightSidebar(severityLevel) {
 }
 
 // Lists exactly the three tiers the matrix highlights, with the stored dosing.
-function renderRecommendationTiers(parent, severityLevel, allergyKey) {
-  const levelData = recommendationsData[severityLevel];
-  if (!levelData || !levelData[allergyKey]) return;
+function renderRecommendationTiers(parent) {
+  const recommendations = getActiveRecommendations();
+  if (!recommendations) return;
 
   const wrapper = createElement("section", "rx-list");
   parent.appendChild(wrapper);
 
   let total = 0;
   RECOMMENDATION_TIERS.forEach(({ key, tier, badge, label }) => {
-    const names = (levelData[allergyKey][key] || []).filter(Boolean);
+    const names = (recommendations[key] || []).filter(Boolean);
     if (!names.length) return;
     total += names.length;
 
@@ -214,7 +258,7 @@ function renderRecommendationTiers(parent, severityLevel, allergyKey) {
     );
     group.appendChild(heading);
     names.forEach((name) => group.appendChild(createRecommendationItem(name)));
-    if (tier === "primary") total += appendAddon(group, levelData[allergyKey]);
+    if (tier === "primary") total += appendAddon(group, recommendations);
     wrapper.appendChild(group);
   });
 
@@ -235,10 +279,12 @@ function appendAddon(group, recommendations) {
   if (!names.length) return 0;
 
   const required = isAddonRequired(recommendations);
+  // The drug class of the partner comes from the data; CAP's macrolide is the default.
+  const partner = `mit ${recommendations.primary_recommendation_addon_class || "Makrolid"}`;
   const heading = createElement("div", "rx-addon-head");
   heading.append(
     createElement("span", "rx-badge", required ? "+" : "±"),
-    createElement("span", "", required ? "mit Makrolid" : "ggf. mit Makrolid"),
+    createElement("span", "", required ? partner : `ggf. ${partner}`),
   );
   const box = createElement("div", "rx-addon");
   box.appendChild(heading);

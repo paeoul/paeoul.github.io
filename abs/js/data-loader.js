@@ -80,7 +80,9 @@ function loadDefaultData() {
     focusAntibioticsData = loadedFocusAntibioticsData;
 
     selectedSeverityLevel = null;
+    selectedVariant = "default";
     severityLevels = [];
+    severityVariants = {};
     resetAllergyState();
 
     d3.select("#severity-container").style("display", "none").html("");
@@ -118,7 +120,9 @@ function loadDiseaseData(disease) {
     severityInfoData = loadedSeverityInfoData;
 
     severityLevels = diseaseSettings.severityLevels;
+    severityVariants = diseaseSettings.severityVariants || {};
     selectedSeverityLevel = null;
+    selectedVariant = "default";
     resetAllergyState();
 
     d3.select("#severity-container").style("display", "flex");

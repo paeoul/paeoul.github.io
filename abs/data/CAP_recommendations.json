@@ -1,77 +1,160 @@
 {
   "Leichte Pneumonie": {
-    "no_penicillin_allergy": {
-      "primary_recommendation": ["Amoxicillin"],
-      "secondary_recommendation": [
-        "Doxycyclin",
-        "Azithromycin",
-        "Clarithromycin"
-      ],
-      "tertiary_recommendation": ["Moxifloxacin", "Levofloxacin"]
+    "default": {
+      "no_penicillin_allergy": {
+        "primary_recommendation": ["Amoxicillin"],
+        "secondary_recommendation": [
+          "Doxycyclin",
+          "Azithromycin",
+          "Clarithromycin"
+        ],
+        "tertiary_recommendation": ["Moxifloxacin", "Levofloxacin"]
+      },
+      "penicillin_allergy": {
+        "primary_recommendation": [
+          "Doxycyclin",
+          "Azithromycin",
+          "Clarithromycin"
+        ],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": ["Moxifloxacin", "Levofloxacin"]
+      },
+      "b_lactam_allergy": {
+        "primary_recommendation": [
+          "Doxycyclin",
+          "Azithromycin",
+          "Clarithromycin"
+        ],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": ["Moxifloxacin", "Levofloxacin"]
+      }
     },
-    "penicillin_allergy": {
-      "primary_recommendation": [
-        "Doxycyclin",
-        "Azithromycin",
-        "Clarithromycin"
-      ],
-      "secondary_recommendation": [],
-      "tertiary_recommendation": ["Moxifloxacin", "Levofloxacin"]
+    "leicht_mit_komorbiditaet": {
+      "no_penicillin_allergy": {
+        "primary_recommendation": ["Amoxicillin/Clavulansäure"],
+        "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
+        "tertiary_recommendation": []
+      },
+      "penicillin_allergy": {
+        "primary_recommendation": ["Moxifloxacin", "Levofloxacin"],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      },
+      "b_lactam_allergy": {
+        "primary_recommendation": ["Moxifloxacin", "Levofloxacin"],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      }
     },
-    "b_lactam_allergy": {
-      "primary_recommendation": [
-        "Doxycyclin",
-        "Azithromycin",
-        "Clarithromycin"
-      ],
-      "secondary_recommendation": [],
-      "tertiary_recommendation": ["Moxifloxacin", "Levofloxacin"]
+    "leicht_mit_pseudomonas": {
+      "no_penicillin_allergy": {
+        "primary_recommendation": ["Amoxicillin/Clavulansäure"],
+        "primary_recommendation_addon": ["Ciprofloxacin"],
+        "primary_recommendation_addon_mode": "required",
+        "primary_recommendation_addon_class": "Fluorchinolon",
+        "secondary_recommendation": ["Levofloxacin"],
+        "tertiary_recommendation": []
+      },
+      "penicillin_allergy": {
+        "primary_recommendation": ["Levofloxacin"],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      },
+      "b_lactam_allergy": {
+        "primary_recommendation": ["Levofloxacin"],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      }
     }
   },
   "Mittelschwere Pneumonie": {
-    "no_penicillin_allergy": {
-      "primary_recommendation": [
-        "Ampicillin/Sulbactam",
-        "Cefuroxim",
-        "Ceftriaxon"
-      ],
-      "primary_recommendation_addon": ["Azithromycin"],
-      "primary_recommendation_addon_mode": "optional",
-      "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
-      "tertiary_recommendation": []
+    "default": {
+      "no_penicillin_allergy": {
+        "primary_recommendation": [
+          "Ampicillin/Sulbactam",
+          "Cefuroxim",
+          "Ceftriaxon"
+        ],
+        "primary_recommendation_addon": ["Azithromycin"],
+        "primary_recommendation_addon_mode": "optional",
+        "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
+        "tertiary_recommendation": []
+      },
+      "penicillin_allergy": {
+        "primary_recommendation": ["Cefuroxim", "Ceftriaxon"],
+        "primary_recommendation_addon": ["Azithromycin"],
+        "primary_recommendation_addon_mode": "optional",
+        "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
+        "tertiary_recommendation": []
+      },
+      "b_lactam_allergy": {
+        "primary_recommendation": ["Moxifloxacin", "Levofloxacin"],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      }
     },
-    "penicillin_allergy": {
-      "primary_recommendation": ["Cefuroxim", "Ceftriaxon"],
-      "primary_recommendation_addon": ["Azithromycin"],
-      "primary_recommendation_addon_mode": "optional",
-      "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
-      "tertiary_recommendation": []
-    },
-    "b_lactam_allergy": {
-      "primary_recommendation": ["Moxifloxacin", "Levofloxacin"],
-      "secondary_recommendation": [],
-      "tertiary_recommendation": []
+    "mittelschwer_mit_pseudomonas": {
+      "no_penicillin_allergy": {
+        "primary_recommendation": ["Piperacillin/Tazobactam"],
+        "secondary_recommendation": ["Levofloxacin"],
+        "tertiary_recommendation": []
+      },
+      "penicillin_allergy": {
+        "primary_recommendation": ["Levofloxacin"],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      },
+      "b_lactam_allergy": {
+        "primary_recommendation": ["Levofloxacin"],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      }
     }
   },
   "Schwere Pneumonie": {
-    "no_penicillin_allergy": {
-      "primary_recommendation": ["Piperacillin/Tazobactam", "Ceftriaxon"],
-      "primary_recommendation_addon": ["Azithromycin"],
-      "primary_recommendation_addon_mode": "required",
-      "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
-      "tertiary_recommendation": []
+    "default": {
+      "no_penicillin_allergy": {
+        "primary_recommendation": ["Piperacillin/Tazobactam", "Ceftriaxon"],
+        "primary_recommendation_addon": ["Azithromycin"],
+        "primary_recommendation_addon_mode": "required",
+        "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
+        "tertiary_recommendation": []
+      },
+      "penicillin_allergy": {
+        "primary_recommendation": ["Ceftriaxon"],
+        "primary_recommendation_addon": ["Azithromycin"],
+        "primary_recommendation_addon_mode": "required",
+        "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
+        "tertiary_recommendation": []
+      },
+      "b_lactam_allergy": {
+        "primary_recommendation": ["Moxifloxacin", "Levofloxacin"],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      }
     },
-    "penicillin_allergy": {
-      "primary_recommendation": ["Ceftriaxon"],
-      "primary_recommendation_addon": ["Azithromycin"],
-      "primary_recommendation_addon_mode": "required",
-      "secondary_recommendation": ["Moxifloxacin", "Levofloxacin"],
-      "tertiary_recommendation": []
-    },
-    "b_lactam_allergy": {
-      "primary_recommendation": ["Moxifloxacin", "Levofloxacin"],
-      "secondary_recommendation": [],
-      "tertiary_recommendation": []
+    "schwer_mit_pseudomonas": {
+      "no_penicillin_allergy": {
+        "primary_recommendation": ["Piperacillin/Tazobactam"],
+        "primary_recommendation_addon": ["Ciprofloxacin"],
+        "primary_recommendation_addon_mode": "required",
+        "primary_recommendation_addon_class": "Fluorchinolon",
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      },
+      "penicillin_allergy": {
+        "primary_recommendation": ["Ceftazidim"],
+        "primary_recommendation_addon": ["Levofloxacin"],
+        "primary_recommendation_addon_mode": "required",
+        "primary_recommendation_addon_class": "Fluorchinolon",
+        "secondary_recommendation": ["Meropenem"],
+        "tertiary_recommendation": []
+      },
+      "b_lactam_allergy": {
+        "primary_recommendation": ["Levofloxacin"],
+        "secondary_recommendation": [],
+        "tertiary_recommendation": []
+      }
     }
   }
 }

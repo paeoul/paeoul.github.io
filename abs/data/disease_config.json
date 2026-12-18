@@ -4,6 +4,18 @@
     "prevalenceFile": "./abs/data/CAP_prevalence.json",
     "recommendationsFile": "./abs/data/CAP_recommendations.json",
     "severityLevels": ["Leichte Pneumonie", "Mittelschwere Pneumonie", "Schwere Pneumonie"],
+    "severityVariants": {
+      "Leichte Pneumonie": [
+        { "key": "leicht_mit_komorbiditaet", "label": "mit ≥1 stabiler Komorbidität" },
+        { "key": "leicht_mit_pseudomonas", "label": "mit Pseudomonas-Risiko" }
+      ],
+      "Mittelschwere Pneumonie": [
+        { "key": "mittelschwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko" }
+      ],
+      "Schwere Pneumonie": [
+        { "key": "schwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko" }
+      ]
+    },
     "focusAntibioticsFile": "./abs/data/CAP_focus_antibiotics.json",
     "highFocusAntibioticsFile": "./abs/data/CAP_high_focus_antibiotics.json",
     "severityInfoFile": "./abs/data/CAP_guideline_info.json",

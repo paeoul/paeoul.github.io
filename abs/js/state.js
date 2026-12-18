@@ -2,6 +2,7 @@
 
 // State variables
 let selectedSeverityLevel = null; // Track the selected severity level
+let selectedVariant = "default"; // Option under the selected level ("default" = none chosen)
 let penicillinAllergy = false; // Track the penicillin allergy toggle state
 let bLactamAllergy = false;
 let selectedDisease = null; // Currently selected disease
@@ -16,6 +17,7 @@ let focusAntibioticsData = {};
 let highFocusAntibioticsData = {};
 let severityInfoData = {};
 let severityLevels = [];
+let severityVariants = {}; // level -> [{ key, label }] options shown under that level
 let antibioticDosingData = {};
 let sourcesData = {}; // source registry (sources.json), by id
 let sourceMapData = {}; // which sources cover which part of a diagnosis

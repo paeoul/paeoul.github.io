@@ -539,6 +539,56 @@ kbd {
   box-shadow: inset 3px 0 0 var(--brand);
 }
 
+/* A level and the options that unfold under it once it is pressed */
+.severity-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.severity-variants {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: var(--s4);
+}
+
+.severity-group.open .severity-variants {
+  display: flex;
+}
+
+.severity-variant-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--control-h);
+  margin: 0;
+  padding: var(--s1) var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--fs-s);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.severity-variant-button:hover {
+  border-color: #b9c3d3;
+  color: var(--ink);
+}
+
+.severity-variant-button.pressed {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--navy);
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
 /* Bottom group: everything that changes which antibiotics are shown */
 .rail-bottom {
   display: flex;

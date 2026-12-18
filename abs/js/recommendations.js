@@ -16,6 +16,19 @@ function getActiveAllergyKey() {
   return allergyKey;
 }
 
+// The recommendation set for level + option + allergy. Levels with a "default"
+// key (CAP) hold one set per option; flat levels (UTI) hold the sets directly.
+// Shared by matrix highlighting and therapy panel so they cannot diverge.
+function getActiveRecommendations() {
+  if (!selectedSeverityLevel || !recommendationsData) return null;
+  const levelData = recommendationsData[selectedSeverityLevel];
+  if (!levelData) return null;
+  const sets = levelData.default
+    ? levelData[selectedVariant] || levelData.default
+    : levelData;
+  return sets[getActiveAllergyKey()] || null;
+}
+
 function updateRecommendationsHighlighting() {
   // 1. Define the D3 reference at the top
   const allergyContainer = d3.select("#allergy-toggle-container");
@@ -42,12 +55,8 @@ function updateRecommendationsHighlighting() {
 
   // --- HIGHLIGHT LOGIC (Selection Exists) ---
 
-  // 2. Determine which allergy key to use
-  const allergyKey = getActiveAllergyKey();
-
-  // 3. Get the data
-  const recommendations =
-    recommendationsData[selectedSeverityLevel][allergyKey];
+  // 2. Get the data for the selected level, option and allergy toggles
+  const recommendations = getActiveRecommendations() || {};
   const primary = recommendations.primary_recommendation || [];
   const secondary = recommendations.secondary_recommendation || [];
   const tertiary = recommendations.tertiary_recommendation || [];
@@ -55,7 +64,7 @@ function updateRecommendationsHighlighting() {
   const addon = recommendations.primary_recommendation_addon || [];
   const addonRequired = isAddonRequired(recommendations);
 
-  // 4. Apply the highlight classes
+  // 3. Apply the highlight classes
   d3.selectAll(".antibiotic-name")
     .classed("primary-recommendation", function () {
       const antibiotic = d3.select(this).datum();
@@ -88,9 +97,7 @@ function isAddonRequired(recommendations) {
 // Required combination partners of a primary antibiotic (CAP schwer: the
 // macrolide with each β-lactam). Optional add-ons have no partners here.
 function getCombinationPartners(antibiotic) {
-  if (!selectedSeverityLevel || !recommendationsData) return [];
-  const levelData = recommendationsData[selectedSeverityLevel];
-  const recommendations = levelData && levelData[getActiveAllergyKey()];
+  const recommendations = getActiveRecommendations();
   if (!recommendations || !isAddonRequired(recommendations)) return [];
   if (!(recommendations.primary_recommendation || []).includes(antibiotic)) {
     return [];
