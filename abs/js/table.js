@@ -5,6 +5,11 @@
 const bacteriumHeaderLabels = {
   "Methicillinsensibler Staph. aureus (MSSA)": "Staph. aureus (MSSA)",
   "Methicillinresistenter Staph. aureus (MRSA)": "Staph. aureus (MRSA)",
+  "Koagulasenegative Staphylokokken": "Koag.-neg. Staph. (KNS)",
+  "Staphylococcus saprophyticus": "Staph. saprophyticus",
+  "Stenotrophomonas maltophilia": "S. maltophilia",
+  "Neisseria gonorrhoeae (Gonokokken)": "Neisseria gonorrhoeae",
+  "Neisseria meningitidis (Meningokokken)": "Neisseria meningitidis",
 };
 
 function formatPrevalence(rawValue) {
