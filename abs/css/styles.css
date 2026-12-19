@@ -2046,6 +2046,17 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
   color: #fff;
 }
 
+/* Häufigkeit row: the circles stand in front of the label, so the gap is on their right */
+.prevalence-sources {
+  display: inline-flex;
+  gap: var(--s1);
+  margin-right: var(--s2);
+}
+
+.prevalence-sources .source-marker {
+  margin: 0;
+}
+
 /* Circles that do not follow a text, e.g. under the dose list */
 .source-row {
   display: flex;

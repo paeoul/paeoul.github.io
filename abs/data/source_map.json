@@ -1,14 +1,17 @@
 {
   "Ambulant erworbene Pneumonie": {
     "guideline": ["awmf-020-020"],
-    "dosing": []
+    "dosing": [],
+    "prevalence": ["platzhalter-haeufigkeit-1", "platzhalter-haeufigkeit-2"]
   },
   "Zystitis": {
     "guideline": ["awmf-043-044"],
-    "dosing": []
+    "dosing": [],
+    "prevalence": ["platzhalter-haeufigkeit-1", "platzhalter-haeufigkeit-2"]
   },
   "Pyelonephritis": {
     "guideline": ["awmf-043-044"],
-    "dosing": []
+    "dosing": [],
+    "prevalence": ["platzhalter-haeufigkeit-1", "platzhalter-haeufigkeit-2"]
   }
 }

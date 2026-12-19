@@ -344,6 +344,12 @@ function createTable() {
       .text("Häufigkeit ");
     prevalenceLabel.append("span").attr("class", "prevalence-approx").text("(ca.)");
 
+    // Sources of the Häufigkeit values: circles in front of the label
+    const prevalenceSources = createElement("span", "prevalence-sources");
+    if (renderSourceMarkers(prevalenceSources, "prevalence")) {
+      prevalenceLabel.node().prepend(prevalenceSources);
+    }
+
     bacteriaGroupsOrdered.forEach((bacteriumData) => {
       const cell = prevalenceRow
         .append("td")
@@ -387,6 +393,8 @@ function getFocusFromElement(element) {
 }
 
 function activateMatrixElement(element) {
+  // A source circle in the footer opens its popup (sources.js); it is no empty click.
+  if (element.closest(".source-marker")) return;
   const focus = getFocusFromElement(element);
   if (!focus) {
     clearPin();

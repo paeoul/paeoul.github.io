@@ -4,12 +4,27 @@
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-let sourceNumbers = new Map(); // source id -> number, in order of first appearance
 let openSourceMarker = null;
 
-// Numbers run through the whole side panel; start again whenever it is rebuilt.
-function resetSourceNumbering() {
-  sourceNumbers = new Map();
+// Order of the scopes for the page-wide numbering: the matrix footer first (it is
+// always on screen with a diagnosis), then the side panel (only once an Einteilung is chosen).
+const SOURCE_SCOPES = ["prevalence", "guideline", "dosing"];
+
+// One number per source for the whole page. It depends only on the diagnosis
+// (scope order, then order in the source map), not on what is drawn first, so
+// the side panel and the matrix can be rebuilt independently and never clash.
+function sourceNumber(id) {
+  const order = [];
+  const entry = sourceMapData[selectedDisease] || {};
+  SOURCE_SCOPES.forEach((scope) => {
+    const config = entry[scope];
+    if (!config) return;
+    const ids = Array.isArray(config) ? config : Object.values(config).flat();
+    ids.forEach((sourceId) => {
+      if (sourcesData[sourceId] && !order.includes(sourceId)) order.push(sourceId);
+    });
+  });
+  return order.indexOf(id) + 1;
 }
 
 // Sources of one scope ("guideline", "dosing", later "matrix") for the current
@@ -47,8 +62,7 @@ function renderSourceMarkers(parent, scope, items) {
       console.warn(`Source "${id}" (${scope}) is not in sources.json`);
       return;
     }
-    if (!sourceNumbers.has(id)) sourceNumbers.set(id, sourceNumbers.size + 1);
-    const number = sourceNumbers.get(id);
+    const number = sourceNumber(id);
 
     const marker = createElement("button", "source-marker", String(number));
     marker.type = "button";
@@ -180,16 +194,19 @@ function hideSourcePopover(returnFocus = false) {
   if (returnFocus && marker.isConnected) marker.focus();
 }
 
-// Bound once; the side panel is rebuilt often, so the clicks are delegated.
+// Bound once; the side panel and the matrix are rebuilt often, so the clicks are delegated.
 function bindSources() {
   const sidebar = document.getElementById("right-sidebar");
+  const matrix = document.getElementById("table-container");
 
-  sidebar.addEventListener("click", (event) => {
+  const onMarkerClick = (event) => {
     const marker = event.target.closest(".source-marker");
     if (!marker) return;
     if (marker === openSourceMarker) hideSourcePopover();
     else showSourcePopover(marker);
-  });
+  };
+  sidebar.addEventListener("click", onMarkerClick);
+  matrix.addEventListener("click", onMarkerClick);
 
   // Capture phase: the matrix stops its clicks from reaching the document.
   document.addEventListener(
@@ -204,5 +221,6 @@ function bindSources() {
 
   // The popup is fixed to the screen, so it would drift away from its circle.
   sidebar.addEventListener("scroll", () => hideSourcePopover(), { passive: true });
+  matrix.addEventListener("scroll", () => hideSourcePopover(), { passive: true });
   window.addEventListener("resize", () => hideSourcePopover());
 }

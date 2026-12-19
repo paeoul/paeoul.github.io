@@ -193,7 +193,6 @@ function updateRightSidebar(severityLevel) {
   const sidebarContent = d3.select("#sidebar-content");
   hideSourcePopover(); // its circle is about to be replaced
   closeDoseChipPopup(); // so is its chip
-  resetSourceNumbering();
   sidebarContent.html("");
 
   if (!severityLevel || !severityInfoData[severityLevel]) {

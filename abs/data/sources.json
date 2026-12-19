@@ -12,5 +12,13 @@
     "title": "S3-Leitlinie: Epidemiologie, Diagnostik, Therapie, Prävention und Management unkomplizierter, bakterieller, ambulant erworbener Harnwegsinfektionen bei erwachsenen Patienten – Update 2024",
     "url": "https://register.awmf.org/de/leitlinien/detail/043-044",
     "meta": "AWMF-Register 043-044 · S3 · Update 2024"
+  },
+  "platzhalter-haeufigkeit-1": {
+    "title": "Platzhalter: Quelle zur Häufigkeit 1",
+    "meta": "Platzhaltertext, hier folgt später die Quelle der Häufigkeitsangaben."
+  },
+  "platzhalter-haeufigkeit-2": {
+    "title": "Platzhalter: Quelle zur Häufigkeit 2",
+    "meta": "Platzhaltertext, hier folgt später die Quelle der Häufigkeitsangaben."
   }
 }
