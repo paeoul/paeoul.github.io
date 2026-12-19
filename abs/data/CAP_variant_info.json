@@ -1,0 +1,23 @@
+{
+  "komorbiditaet": {
+    "title": "Definierte stabile Komorbidität",
+    "intro": "Leichte Pneumonie bei mindestens einer dieser Komorbiditäten:",
+    "items": [
+      "chronische Herzinsuffizienz",
+      "ZNS-Erkrankungen mit Schluckstörungen",
+      "Bettlägerigkeit oder PEG-Sonde"
+    ],
+    "note": "Instabile Komorbidität (v. a. kardial) bedeutet mindestens mittelschwere Pneumonie.",
+    "reference": "S3-Leitlinie CAP 2021, Tab. 9 (S. 46)"
+  },
+  "pseudomonas": {
+    "title": "Pseudomonas-Risiko",
+    "intro": "Risikofaktoren für eine Pneumonie durch P. aeruginosa:",
+    "items": [
+      "schwere COPD (GOLD IV und/oder häufige Exazerbationen) oder Bronchiektasen",
+      "Ernährung über PEG-Sonde (Surrogatmarker für schlechte Funktionalität)"
+    ],
+    "note": "Bei leichter Pneumonie mit einem oder beiden Faktoren individuell abwägen, ob bereits kalkuliert Pseudomonas-wirksam behandelt wird.",
+    "reference": "S3-Leitlinie CAP 2021, Kap. 5.1.7.5 (S. 54–55)"
+  }
+}

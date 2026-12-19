@@ -123,6 +123,7 @@ button,
 #diagnosis-menu,
 #antibiotic-tooltip,
 #source-popover,
+#info-popover,
 .disclaimer-content,
 .disclaimer-btn,
 .help-card,
@@ -539,6 +540,17 @@ kbd {
   box-shadow: inset 3px 0 0 var(--brand);
 }
 
+/* The option row: the option itself, plus the (i) that explains its wording */
+.severity-variant-row {
+  position: relative;
+  display: flex;
+}
+
+.severity-variant-row .severity-variant-button {
+  /* room for the (i), so a long label never runs under it */
+  padding-right: calc(var(--s3) + 18px + var(--s2));
+}
+
 /* A level and the options that unfold under it once it is pressed */
 .severity-group {
   display: flex;
@@ -588,6 +600,35 @@ kbd {
   background: var(--surface);
   color: var(--navy);
   box-shadow: inset 3px 0 0 var(--brand);
+}
+
+/* (i) on an option: same circle as the Einteilung "Info" link, always visible */
+.variant-info-chip {
+  position: absolute;
+  top: 50%;
+  right: var(--s2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font: italic 700 12px / 1 serif;
+  transform: translateY(-50%);
+}
+
+.variant-info-chip:hover {
+  background: var(--navy);
+}
+
+.variant-info-chip[aria-expanded="true"] {
+  background: var(--navy);
+  box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
 /* Bottom group: everything that changes which antibiotics are shown */
@@ -1922,9 +1963,10 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
   background: var(--navy);
 }
 
-/* Dosing popover and source popup share one look */
+/* Dosing popover, source popup and option explanation share one look */
 #antibiotic-tooltip,
-#source-popover {
+#source-popover,
+#info-popover {
   position: fixed;
   z-index: 900;
   max-width: min(420px, calc(100vw - 16px));
@@ -1939,7 +1981,8 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 }
 
 #antibiotic-tooltip::before,
-#source-popover::before {
+#source-popover::before,
+#info-popover::before {
   content: "";
   position: absolute;
   top: -7px;
@@ -1953,7 +1996,8 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 }
 
 #antibiotic-tooltip.above::before,
-#source-popover.above::before {
+#source-popover.above::before,
+#info-popover.above::before {
   top: auto;
   bottom: -7px;
   transform: translateX(-50%) rotate(225deg);
@@ -1971,6 +2015,41 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 
 .antibiotic-dosing-name + br {
   display: none;
+}
+
+/* Option explanation popup */
+#info-popover {
+  width: min(340px, calc(100vw - 16px));
+  color: var(--ink-2);
+  font-size: var(--fs-m);
+}
+
+#info-popover:focus {
+  outline: none;
+}
+
+.info-title {
+  color: var(--brand);
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+  line-height: 1.35;
+}
+
+.info-intro {
+  margin: var(--s2) 0 0;
+}
+
+.info-list {
+  margin: var(--s2) 0 0;
+  padding-left: var(--s4);
+}
+
+.info-list li + li {
+  margin-top: var(--s1);
+}
+
+.info-note {
+  margin: var(--s2) 0 0;
 }
 
 /* Source popup */

@@ -9,6 +9,7 @@ function setHelpOpen(open) {
   if (open) {
     hideAntibioticTooltip();
     hideSourcePopover();
+    hideVariantInfo();
   }
 }
 
@@ -19,7 +20,8 @@ function toggleFullscreen() {
 
 // Esc closes the topmost thing first.
 function handleEscape() {
-  if (isSourcePopoverOpen()) hideSourcePopover(true);
+  if (isVariantInfoOpen()) hideVariantInfo(true);
+  else if (isSourcePopoverOpen()) hideSourcePopover(true);
   else if (isDiagnosisMenuOpen()) closeDiagnosisMenu(true);
   else if (isHelpOpen()) setHelpOpen(false);
   else if (isSeverityImageOpen()) closeSeverityImage();

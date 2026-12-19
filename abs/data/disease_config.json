@@ -7,18 +7,19 @@
     "severityVariants": {
       "Leichte Pneumonie": [
         { "key": "default", "label": "ohne Komorbidität" },
-        { "key": "leicht_mit_komorbiditaet", "label": "mit ≥ 1 stabiler Komorbidität" },
-        { "key": "leicht_mit_pseudomonas", "label": "mit Pseudomonas-Risiko" }
+        { "key": "leicht_mit_komorbiditaet", "label": "mit ≥ 1 stabiler Komorbidität", "info": "komorbiditaet" },
+        { "key": "leicht_mit_pseudomonas", "label": "mit Pseudomonas-Risiko", "info": "pseudomonas" }
       ],
       "Mittelschwere Pneumonie": [
         { "key": "default", "label": "ohne Pseudomonas-Risiko" },
-        { "key": "mittelschwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko" }
+        { "key": "mittelschwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko", "info": "pseudomonas" }
       ],
       "Schwere Pneumonie": [
         { "key": "default", "label": "ohne Pseudomonas-Risiko" },
-        { "key": "schwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko" }
+        { "key": "schwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko", "info": "pseudomonas" }
       ]
     },
+    "variantInfoFile": "./abs/data/CAP_variant_info.json",
     "focusAntibioticsFile": "./abs/data/CAP_focus_antibiotics.json",
     "highFocusAntibioticsFile": "./abs/data/CAP_high_focus_antibiotics.json",
     "severityInfoFile": "./abs/data/CAP_guideline_info.json",

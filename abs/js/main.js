@@ -23,6 +23,7 @@ bindMatrixEvents();
 bindAllergyToggles();
 bindTherapyPanel();
 bindSources();
+bindVariantInfo();
 bindImageModal();
 bindZoomControls();
 bindSearch();

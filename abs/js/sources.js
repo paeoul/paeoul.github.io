@@ -153,6 +153,7 @@ function showSourcePopover(marker) {
   if (!source) return;
 
   hideAntibioticTooltip();
+  hideVariantInfo();
   if (openSourceMarker && openSourceMarker !== marker) {
     openSourceMarker.setAttribute("aria-expanded", "false");
   }

@@ -29,6 +29,7 @@ let openDoseChip = null;
 
 function showAntibioticTooltip(referenceElement, text) {
   hideSourcePopover(); // one popover at a time
+  hideVariantInfo();
   releaseDoseChip();
   const tooltip = document.getElementById("antibiotic-tooltip");
   tooltip.innerHTML = text;

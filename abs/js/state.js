@@ -18,6 +18,7 @@ let highFocusAntibioticsData = {};
 let severityInfoData = {};
 let severityLevels = [];
 let severityVariants = {}; // level -> [{ key, label }] options shown under that level
+let variantInfoData = {}; // explanations behind the (i) on an option row, by info key
 let antibioticDosingData = {};
 let sourcesData = {}; // source registry (sources.json), by id
 let sourceMapData = {}; // which sources cover which part of a diagnosis

@@ -83,12 +83,23 @@ function loadDefaultData() {
     selectedVariant = "default";
     severityLevels = [];
     severityVariants = {};
+    variantInfoData = {};
     resetAllergyState();
 
+    hideVariantInfo();
     d3.select("#severity-container").style("display", "none").html("");
     d3.select("#allergy-toggle-container").classed("visible", false);
 
     renderDiseaseView();
+  });
+}
+
+// The explanations are optional: without them the options simply show no (i).
+function loadVariantInfo(path) {
+  if (!path) return Promise.resolve({});
+  return d3.json(path).catch((error) => {
+    console.warn(`${path} could not be loaded; no (i) will show on the options.`, error);
+    return {};
   });
 }
 
@@ -102,6 +113,7 @@ function loadDiseaseData(disease) {
     d3.json(diseaseSettings.focusAntibioticsFile),
     d3.json(diseaseSettings.highFocusAntibioticsFile),
     d3.json(diseaseSettings.severityInfoFile),
+    loadVariantInfo(diseaseSettings.variantInfoFile),
   ]).then(([
     loadedAntibioticsData,
     loadedPrevalenceData,
@@ -109,6 +121,7 @@ function loadDiseaseData(disease) {
     loadedFocusAntibioticsData,
     loadedHighFocusAntibioticsData,
     loadedSeverityInfoData,
+    loadedVariantInfoData,
   ]) => () => {
     selectedDisease = disease;
     currentSeverityImage = diseaseSettings.severityImage || null;
@@ -118,6 +131,7 @@ function loadDiseaseData(disease) {
     focusAntibioticsData = loadedFocusAntibioticsData;
     highFocusAntibioticsData = loadedHighFocusAntibioticsData;
     severityInfoData = loadedSeverityInfoData;
+    variantInfoData = loadedVariantInfoData;
 
     severityLevels = diseaseSettings.severityLevels;
     severityVariants = diseaseSettings.severityVariants || {};

@@ -9,6 +9,7 @@ const RECOMMENDATION_TIERS = [
 ];
 
 function createSeverityButtons() {
+  hideVariantInfo(); // its chip is about to be replaced
   const container = d3.select("#severity-container");
   container.html("");
 
@@ -54,12 +55,17 @@ function createSeverityButtons() {
   groups.each(function (level) {
     const variants = severityVariants[level] || [];
     if (!variants.length) return;
-    d3.select(this)
+    const rows = d3
+      .select(this)
       .append("div")
       .attr("class", "severity-variants")
-      .selectAll("button")
+      .selectAll(".severity-variant-row")
       .data(variants.map((variant) => ({ ...variant, level })))
       .enter()
+      .append("div")
+      .attr("class", "severity-variant-row");
+
+    rows
       .append("button")
       .attr("type", "button")
       .attr("class", "severity-variant-button")
@@ -67,12 +73,26 @@ function createSeverityButtons() {
       .on("click", (event, d) => selectVariant(d.key))
       .append("span")
       .text((d) => d.label);
+
+    // The (i) is a sibling of the option, never inside it: a click on it only explains.
+    rows
+      .filter((d) => d.info && variantInfoData[d.info])
+      .append("button")
+      .attr("type", "button")
+      .attr("class", "variant-info-chip")
+      .attr("data-info", (d) => d.info)
+      .attr("aria-haspopup", "dialog")
+      .attr("aria-expanded", "false")
+      .attr("aria-controls", "info-popover")
+      .attr("aria-label", (d) => `Erläuterung: ${variantInfoData[d.info].title}`)
+      .text("i");
   });
 }
 
 // Selects a patient group; selecting the active one again clears it.
 // Any change of group also returns to its first option ("default").
 function selectSeverity(level) {
+  hideVariantInfo();
   selectedSeverityLevel = selectedSeverityLevel === level ? null : level;
   selectedVariant = "default";
   syncSeveritySelection();
@@ -84,6 +104,7 @@ function selectSeverity(level) {
 // active, so a click on the active one changes nothing.
 function selectVariant(key) {
   if (!selectedSeverityLevel || key === selectedVariant) return;
+  hideVariantInfo();
   selectedVariant = key;
   syncSeveritySelection();
   refreshRecommendations();
