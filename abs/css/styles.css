@@ -1755,13 +1755,13 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
 
 /* A little airier on tall screens */
 #sidebar-content {
-  --rx-space-group: var(--s5);
+  --rx-space-group: calc(var(--s5) + var(--s2));
   --rx-space-item: var(--s2);
 }
 
 @media (min-height: 1000px) {
   #sidebar-content {
-    --rx-space-group: var(--s6);
+    --rx-space-group: calc(var(--s6) + var(--s2));
     --rx-space-item: var(--s3);
   }
 }
@@ -1794,7 +1794,7 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
 
 /* Combination partner inside the primary group. A junction row sits between
    the alternatives and the partner: the square badge on the tier rail (its bar
-   continues the rail, like the tier head), the label, and a 2px rule to the
+   continues the rail, like the tier head), the label, and a 3px rule to the
    edge. Required: rule in full tier colour, partner rows tinted. Optional (±):
    lighter rule, no tint. */
 .rx-junction {
@@ -1812,7 +1812,7 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
 .rx-junction::after {
   content: "";
   flex: 1;
-  height: 2px;
+  height: 3px;
   background: var(--rule);
 }
 
