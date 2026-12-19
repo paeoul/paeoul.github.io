@@ -12,6 +12,7 @@ let currentSeverityImage = null; // Variable to store the current disease's seve
 let diseaseConfig = {};
 let antibioticsData = {};
 let diseasePrevalenceData = {};
+let prevalenceDisplayData = {}; // bacterium -> label shown in the Häufigkeit row (display only)
 let recommendationsData = {};
 let focusAntibioticsData = {};
 let highFocusAntibioticsData = {};

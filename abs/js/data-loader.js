@@ -77,6 +77,7 @@ function loadDefaultData() {
     currentSeverityImage = null;
     antibioticsData = loadedAntibioticsData;
     diseasePrevalenceData = loadedPrevalenceData;
+    prevalenceDisplayData = {};
     focusAntibioticsData = loadedFocusAntibioticsData;
 
     selectedSeverityLevel = null;
@@ -103,12 +104,22 @@ function loadVariantInfo(path) {
   });
 }
 
+// The display labels are optional: without them the row falls back to the rounded raw value.
+function loadPrevalenceDisplay(path) {
+  if (!path) return Promise.resolve({});
+  return d3.json(path).catch((error) => {
+    console.warn(`${path} could not be loaded; Häufigkeit falls back to the raw values.`, error);
+    return {};
+  });
+}
+
 function loadDiseaseData(disease) {
   const diseaseSettings = diseaseConfig[disease];
 
   return Promise.all([
     d3.json(diseaseSettings.dataFile),
     d3.json(diseaseSettings.prevalenceFile),
+    loadPrevalenceDisplay(diseaseSettings.prevalenceDisplayFile),
     d3.json(diseaseSettings.recommendationsFile),
     d3.json(diseaseSettings.focusAntibioticsFile),
     d3.json(diseaseSettings.highFocusAntibioticsFile),
@@ -117,6 +128,7 @@ function loadDiseaseData(disease) {
   ]).then(([
     loadedAntibioticsData,
     loadedPrevalenceData,
+    loadedPrevalenceDisplayData,
     loadedRecommendationsData,
     loadedFocusAntibioticsData,
     loadedHighFocusAntibioticsData,
@@ -127,6 +139,7 @@ function loadDiseaseData(disease) {
     currentSeverityImage = diseaseSettings.severityImage || null;
     antibioticsData = loadedAntibioticsData;
     diseasePrevalenceData = loadedPrevalenceData;
+    prevalenceDisplayData = loadedPrevalenceDisplayData;
     recommendationsData = loadedRecommendationsData;
     focusAntibioticsData = loadedFocusAntibioticsData;
     highFocusAntibioticsData = loadedHighFocusAntibioticsData;

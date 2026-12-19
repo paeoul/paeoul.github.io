@@ -294,7 +294,10 @@ function createTable() {
       prevalenceRow
         .append("td")
         .attr("class", "prevalence-cell")
-        .text(formatPrevalence(diseasePrevalenceData[bacteriumData.name]));
+        .text(
+          prevalenceDisplayData[bacteriumData.name] ??
+            formatPrevalence(diseasePrevalenceData[bacteriumData.name]),
+        );
     });
   }
 

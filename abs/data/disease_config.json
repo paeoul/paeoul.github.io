@@ -2,6 +2,7 @@
   "Ambulant erworbene Pneumonie": {
     "dataFile": "./abs/data/CAP_antibiotics_data.json",
     "prevalenceFile": "./abs/data/CAP_prevalence.json",
+    "prevalenceDisplayFile": "./abs/data/CAP_prevalence_display.json",
     "recommendationsFile": "./abs/data/CAP_recommendations.json",
     "severityLevels": ["Leichte Pneumonie", "Mittelschwere Pneumonie", "Schwere Pneumonie"],
     "severityVariants": {
@@ -28,6 +29,7 @@
   "Zystitis": {
     "dataFile": "./abs/data/Zystitis_antibiotics_data.json",
     "prevalenceFile": "./abs/data/Zystitis_prevalence.json",
+    "prevalenceDisplayFile": "./abs/data/Zystitis_prevalence_display.json",
     "recommendationsFile": "./abs/data/Zystitis_recommendations.json",
     "severityLevels": ["Akute unkomplizierte Zystitis bei Frauen ohne relevante Begleiterkrankungen", "Akute unkomplizierte Zystitis bei Schwangeren", "Akute unkomplizierte Zystitis bei jüngeren Männern"],
     "focusAntibioticsFile": "./abs/data/Zystitis_focus_antibiotics.json",
@@ -39,6 +41,7 @@
   "Pyelonephritis": {
     "dataFile": "./abs/data/Pyelonephritis_antibiotics_data.json",
     "prevalenceFile": "./abs/data/Pyelonephritis_prevalence.json",
+    "prevalenceDisplayFile": "./abs/data/Pyelonephritis_prevalence_display.json",
     "recommendationsFile": "./abs/data/Pyelonephritis_recommendations.json",
     "severityLevels": ["Frauen ohne relevante Begleiterkrankungen mit akuter unkomplizierter Pyelonephritis", "Akute unkomplizierte Pyelonephritis bei Schwangeren", "Akute unkomplizierte Pyelonephritis bei jüngeren Männern"],
     "focusAntibioticsFile": "./abs/data/Pyelonephritis_focus_antibiotics.json",
