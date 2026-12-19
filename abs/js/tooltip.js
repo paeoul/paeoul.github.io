@@ -54,8 +54,8 @@ function toggleDoseChip(chip) {
     hideAntibioticTooltip();
     return;
   }
-  const dose = getDoseForAntibiotic(chip.dataset.antibiotic);
-  if (!dose) return;
+  const name = chip.dataset.antibiotic;
+  const dose = getDoseForAntibiotic(name) || missingDoseHtml(name);
   showAntibioticTooltip(chip, dose);
   openDoseChip = chip;
   chip.setAttribute("aria-expanded", "true");

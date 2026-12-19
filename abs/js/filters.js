@@ -17,6 +17,14 @@ function getDoseForAntibiotic(antibioticName) {
   return doseInfo[selectedDisease] || null;
 }
 
+// Popup content for a drug without a stored dose (same layout as a stored dose).
+function missingDoseHtml(antibioticName) {
+  const name = document.createElement("span");
+  name.className = "antibiotic-dosing-name";
+  name.textContent = antibioticName;
+  return `${name.outerHTML}<br/><span class='dose-missing'>keine Dosierung hinterlegt</span>`;
+}
+
 function initThreeWayToggle() {
   const radioButtons = document.querySelectorAll(
     '.three-way-toggle input[type="radio"]',

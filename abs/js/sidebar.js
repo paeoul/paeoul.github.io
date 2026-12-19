@@ -331,14 +331,23 @@ function appendAddon(group, recommendations) {
 
   const required = isAddonRequired(recommendations);
   // The drug class of the partner comes from the data; CAP's macrolide is the default.
-  const partner = `mit ${recommendations.primary_recommendation_addon_class || "Makrolid"}`;
-  const heading = createElement("div", "rx-addon-head");
-  heading.append(
-    createElement("span", "rx-badge", required ? "+" : "±"),
-    createElement("span", "", required ? partner : `ggf. ${partner}`),
+  const partner = `Kombination mit ${recommendations.primary_recommendation_addon_class || "Makrolid"}`;
+  // Junction between the alternatives and the partner: the square badge sits
+  // on the tier rail (it doubles as the matrix legend), a rule runs to the edge.
+  const junction = createElement(
+    "div",
+    `rx-junction ${required ? "is-required" : "is-optional"}`,
   );
-  const box = createElement("div", "rx-addon");
-  box.appendChild(heading);
+  junction.append(
+    createElement("span", "rx-badge", required ? "+" : "±"),
+    createElement("span", "rx-junction-label", required ? partner : `ggf. ${partner}`),
+  );
+  group.appendChild(junction);
+
+  const box = createElement(
+    "div",
+    `rx-addon ${required ? "is-required" : "is-optional"}`,
+  );
   names.forEach((name) => box.appendChild(createRecommendationItem(name)));
   group.appendChild(box);
   return names.length;
@@ -369,20 +378,15 @@ function createRecommendationItem(antibiotic) {
   head.appendChild(title);
   item.appendChild(head);
 
-  if (getDoseForAntibiotic(antibiotic)) {
-    const chip = createElement("button", "rx-dose-chip", "Dosis");
-    chip.type = "button";
-    chip.dataset.antibiotic = antibiotic;
-    chip.setAttribute("aria-haspopup", "dialog");
-    chip.setAttribute("aria-expanded", "false");
-    chip.setAttribute("aria-controls", "antibiotic-tooltip");
-    chip.setAttribute("aria-label", `Dosierung ${antibiotic}`);
-    head.appendChild(chip);
-  } else {
-    item.appendChild(
-      createElement("span", "rx-dose is-missing", "keine Dosierung hinterlegt"),
-    );
-  }
+  // Every row has the chip; a drug without a stored dose opens a note instead.
+  const chip = createElement("button", "rx-dose-chip", "Dosis");
+  chip.type = "button";
+  chip.dataset.antibiotic = antibiotic;
+  chip.setAttribute("aria-haspopup", "dialog");
+  chip.setAttribute("aria-expanded", "false");
+  chip.setAttribute("aria-controls", "antibiotic-tooltip");
+  chip.setAttribute("aria-label", `Dosierung ${antibiotic}`);
+  head.appendChild(chip);
   return item;
 }
 
