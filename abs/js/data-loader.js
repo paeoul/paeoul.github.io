@@ -78,6 +78,7 @@ function loadDefaultData() {
     antibioticsData = loadedAntibioticsData;
     diseasePrevalenceData = loadedPrevalenceData;
     prevalenceDisplayData = {};
+    prevalenceBasis = null;
     focusAntibioticsData = loadedFocusAntibioticsData;
 
     selectedSeverityLevel = null;
@@ -140,6 +141,7 @@ function loadDiseaseData(disease) {
     antibioticsData = loadedAntibioticsData;
     diseasePrevalenceData = loadedPrevalenceData;
     prevalenceDisplayData = loadedPrevalenceDisplayData;
+    prevalenceBasis = diseaseSettings.prevalenceBasis || null;
     recommendationsData = loadedRecommendationsData;
     focusAntibioticsData = loadedFocusAntibioticsData;
     highFocusAntibioticsData = loadedHighFocusAntibioticsData;

@@ -3,6 +3,7 @@
     "dataFile": "./abs/data/CAP_antibiotics_data.json",
     "prevalenceFile": "./abs/data/CAP_prevalence.json",
     "prevalenceDisplayFile": "./abs/data/CAP_prevalence_display.json",
+    "prevalenceBasis": "bei bakt. Erregernachweis",
     "recommendationsFile": "./abs/data/CAP_recommendations.json",
     "severityLevels": ["Leichte Pneumonie", "Mittelschwere Pneumonie", "Schwere Pneumonie"],
     "severityVariants": {

@@ -1273,6 +1273,15 @@ tr.group-row span {
   text-transform: none;
 }
 
+/* Basis of the values, e.g. "bei bakt. Erregernachweis" */
+#table-container td.prevalence-label .prevalence-basis {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
 #table-container td.prevalence-cell {
   overflow: visible;
   font-size: var(--fs-m);

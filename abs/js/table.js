@@ -343,6 +343,10 @@ function createTable() {
       .attr("colspan", labelColumns)
       .text("Häufigkeit ");
     prevalenceLabel.append("span").attr("class", "prevalence-approx").text("(ca.)");
+    // What the values are a share of, as a muted second line
+    if (prevalenceBasis) {
+      prevalenceLabel.append("span").attr("class", "prevalence-basis").text(prevalenceBasis);
+    }
 
     // Sources of the Häufigkeit values: circles in front of the label
     const prevalenceSources = createElement("span", "prevalence-sources");

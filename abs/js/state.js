@@ -13,6 +13,7 @@ let diseaseConfig = {};
 let antibioticsData = {};
 let diseasePrevalenceData = {};
 let prevalenceDisplayData = {}; // bacterium -> label shown in the Häufigkeit row (display only)
+let prevalenceBasis = null; // what the Häufigkeit values are a share of, shown under the label
 let recommendationsData = {};
 let focusAntibioticsData = {};
 let highFocusAntibioticsData = {};
