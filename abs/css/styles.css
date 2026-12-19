@@ -2029,15 +2029,16 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--track);
+  /* A step darker than --track, which is only 1.1:1 on the tinted sidebar */
+  background: #c9d3e2;
   color: var(--ink-2);
   font: var(--fw-bold) 10px / 1 var(--font);
   vertical-align: 1px; /* the number sits on the text baseline */
 }
 
 .source-marker:hover {
-  background: var(--brand-soft);
-  color: var(--brand);
+  background: #bed0f0;
+  color: var(--navy);
 }
 
 .source-marker[aria-expanded="true"] {
