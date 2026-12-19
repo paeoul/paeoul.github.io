@@ -1,13 +1,13 @@
 {
-  "Streptococcus pneumoniae": "40%",
-  "Haemophilus influenzae": "20%",
-  "Mycoplasma pneumoniae": "10%",
-  "Chlamydophila pneumoniae": "5%",
+  "Streptococcus pneumoniae": "45%",
+  "Haemophilus influenzae": "13%",
+  "Mycoplasma pneumoniae": "7%",
+  "Chlamydophila pneumoniae": "2%",
   "Legionella spp.": "5%",
-  "Escherichia coli": "3%",
-  "Klebsiella spp.": "4%",
-  "Methicillinresistenter Staph. aureus (MRSA)": "1%",
+  "Escherichia coli": "5%",
+  "Klebsiella spp.": "<5%",
+  "Methicillinresistenter Staph. aureus (MRSA)": "<1%",
   "Methicillinsensibler Staph. aureus (MSSA)": "5%",
   "Enterobacter cloacae": "1%",
-  "Pseudomonas aeruginosa": "3%"
+  "Pseudomonas aeruginosa": "<3%"
 }

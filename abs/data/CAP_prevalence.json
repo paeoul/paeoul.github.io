@@ -1,13 +1,13 @@
 {
-  "Streptococcus pneumoniae": 0.375,
-  "Haemophilus influenzae": 0.208,
-  "Mycoplasma pneumoniae": 0.123,
-  "Chlamydophila pneumoniae": 0.05,
+  "Streptococcus pneumoniae": 0.45,
+  "Haemophilus influenzae": 0.13,
+  "Mycoplasma pneumoniae": 0.07,
+  "Chlamydophila pneumoniae": 0.023,
   "Legionella spp.": 0.05,
-  "Escherichia coli": 0.025,
+  "Escherichia coli": 0.05,
   "Klebsiella spp.": 0.035,
-  "Methicillinresistenter Staph. aureus (MRSA)": 0.036,
-  "Methicillinsensibler Staph. aureus (MSSA)": 0.036,
+  "Methicillinresistenter Staph. aureus (MRSA)": 0.005,
+  "Methicillinsensibler Staph. aureus (MSSA)": 0.05,
   "Enterobacter cloacae": 0.01,
-  "Pseudomonas aeruginosa": 0.01
+  "Pseudomonas aeruginosa": 0.03
 }
