@@ -341,17 +341,18 @@ function createTable() {
       .append("td")
       .attr("class", "prevalence-label")
       .attr("colspan", labelColumns)
-      .text("Häufigkeit ");
+      .text("Anteil ");
     prevalenceLabel.append("span").attr("class", "prevalence-approx").text("(ca.)");
     // What the values are a share of, as a muted second line
     if (prevalenceBasis) {
+      prevalenceLabel.classed("has-basis", true);
       prevalenceLabel.append("span").attr("class", "prevalence-basis").text(prevalenceBasis);
     }
 
-    // Sources of the Häufigkeit values: circles in front of the label
+    // Sources of the Anteil values: circles on their own line below the label
     const prevalenceSources = createElement("span", "prevalence-sources");
     if (renderSourceMarkers(prevalenceSources, "prevalence")) {
-      prevalenceLabel.node().prepend(prevalenceSources);
+      prevalenceLabel.node().appendChild(prevalenceSources);
     }
 
     bacteriaGroupsOrdered.forEach((bacteriumData) => {

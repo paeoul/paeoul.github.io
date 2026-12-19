@@ -1273,9 +1273,15 @@ tr.group-row span {
   text-transform: none;
 }
 
+/* With a basis line (CAP) the heading is a touch larger */
+#table-container td.prevalence-label.has-basis {
+  font-size: var(--fs-l);
+}
+
 /* Basis of the values, e.g. "bei bakt. Erregernachweis" */
 #table-container td.prevalence-label .prevalence-basis {
   display: block;
+  font-size: var(--fs-s);
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -2055,11 +2061,12 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
   color: #fff;
 }
 
-/* Häufigkeit row: the circles stand in front of the label, so the gap is on their right */
+/* Anteil row: the circles sit on their own line below the label, right-aligned with it */
 .prevalence-sources {
-  display: inline-flex;
+  display: flex;
+  justify-content: flex-end;
   gap: var(--s1);
-  margin-right: var(--s2);
+  margin-top: var(--s1);
 }
 
 .prevalence-sources .source-marker {
