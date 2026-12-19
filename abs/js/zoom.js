@@ -43,9 +43,13 @@ function distributeWidths(shares, total, min) {
 // Column widths encode prevalence in a diagnosis view, otherwise they are equal.
 function setColumnWidths(table, sizes, bacteriaTotal) {
   const weighted = hasPrevalenceView();
-  const shares = globalBacteriaList.map((b) =>
-    weighted ? diseasePrevalenceData[b] || 0 : 1,
-  );
+  // A pressed option can single out one column: it is sized as if it had that share.
+  const emphasis = getActiveEmphasis();
+  const shares = globalBacteriaList.map((b) => {
+    if (!weighted) return 1;
+    if (emphasis && emphasis.bacterium === b) return emphasis.share;
+    return diseasePrevalenceData[b] || 0;
+  });
   const widths = distributeWidths(shares, bacteriaTotal, sizes.minBacterium);
 
   const groupCol = table.querySelector("col.group-col");

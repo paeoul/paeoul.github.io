@@ -9,15 +9,15 @@
       "Leichte Pneumonie": [
         { "key": "default", "label": "ohne Komorbidität" },
         { "key": "leicht_mit_komorbiditaet", "label": "mit ≥ 1 stabiler Komorbidität", "info": "komorbiditaet" },
-        { "key": "leicht_mit_pseudomonas", "label": "mit Pseudomonas-Risiko", "info": "pseudomonas" }
+        { "key": "leicht_mit_pseudomonas", "label": "mit Pseudomonas-Risiko", "info": "pseudomonas", "emphasis": { "bacterium": "Pseudomonas aeruginosa", "share": 0.15, "marker": "erhöht", "note": "individuelle Risikofaktoren beachten" } }
       ],
       "Mittelschwere Pneumonie": [
         { "key": "default", "label": "ohne Pseudomonas-Risiko" },
-        { "key": "mittelschwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko", "info": "pseudomonas" }
+        { "key": "mittelschwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko", "info": "pseudomonas", "emphasis": { "bacterium": "Pseudomonas aeruginosa", "share": 0.15, "marker": "erhöht", "note": "individuelle Risikofaktoren beachten" } }
       ],
       "Schwere Pneumonie": [
         { "key": "default", "label": "ohne Pseudomonas-Risiko" },
-        { "key": "schwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko", "info": "pseudomonas" }
+        { "key": "schwer_mit_pseudomonas", "label": "mit Pseudomonas-Risiko", "info": "pseudomonas", "emphasis": { "bacterium": "Pseudomonas aeruginosa", "share": 0.15, "marker": "erhöht", "note": "individuelle Risikofaktoren beachten" } }
       ]
     },
     "variantInfoFile": "./abs/data/CAP_variant_info.json",

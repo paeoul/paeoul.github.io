@@ -39,6 +39,16 @@
   --rx-secondary: #eab308;
   --rx-tertiary: #ea580c;
 
+  /* A column the pressed option singles out (e.g. Pseudomonas-Risiko): frame and footer marker */
+  --risk: #9b1c2e;
+  --risk-w: 3px;
+
+  /* How far the matrix fades its cells: Hervorheben, a pinned selection, live search.
+     Shared with the risk column, whose frame must not fade (see "Risk column"). */
+  --dim-spotlight: 0.26;
+  --dim-pinned: 0.22;
+  --dim-search: 0.14;
+
   --radius: 6px; /* controls and popups; the data grid stays square */
   --radius-track: 8px;
   --track: #e8edf5;
@@ -1365,7 +1375,7 @@ tr.group-row span {
 
 /* Spotlight: fade antibiotics without a mark */
 table.spotlight tbody tr:not(.is-recommended) td.data-cell {
-  opacity: 0.26;
+  opacity: var(--dim-spotlight);
 }
 
 table.spotlight tbody tr:not(.is-recommended) td.antibiotic-name {
@@ -1411,7 +1421,7 @@ td.highlighted-column {
 table.is-pinned
   tbody
   td.data-cell:not(.highlighted-row):not(.highlighted-column) {
-  opacity: 0.22;
+  opacity: var(--dim-pinned);
 }
 
 table.is-pinned tbody tr td.data-cell.highlighted-row,
@@ -1462,11 +1472,175 @@ table.is-pinned tbody tr td.data-cell.highlighted-column,
 /* Live search */
 #table-container td.data-cell.search-dim,
 #table-container th.search-dim .bacterium-label {
-  opacity: 0.14;
+  opacity: var(--dim-search);
 }
 
 #table-container td.antibiotic-name.search-dim .ab-inner {
   opacity: 0.25;
+}
+
+/* Risk column: the pressed option (e.g. mit Pseudomonas-Risiko) singles out one
+   pathogen. Square frame around the header and the matrix cells (not the footer).
+   It is drawn over the cells, not as their borders: the white seams of the matrix
+   stay exactly as in every other column, and the line has no corners where a seam
+   could cut a notch into it. */
+#table-container td.data-cell.risk-column {
+  position: relative; /* holds the line; stays under the sticky name column and header */
+  overflow: visible; /* data cells hold no text; lets the line reach over the seam above */
+}
+
+#table-container th.bacterium.risk-column::after,
+#table-container td.data-cell.risk-column::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: var(--risk-w) solid var(--risk);
+  border-right: var(--risk-w) solid var(--risk);
+  pointer-events: none; /* the reach-over must not take hover from the cell above */
+}
+
+#table-container th.bacterium.risk-column {
+  overflow: visible; /* the label fits; lets the line reach over the seam below */
+}
+
+/* The sticky header is painted above the matrix, so its own white bottom seam would
+   cover the first row's reach-over: the header's line reaches over that seam itself. */
+#table-container th.bacterium.risk-column::after {
+  bottom: -2px;
+  border-top: var(--risk-w) solid var(--risk);
+}
+
+/* Each matrix segment reaches up over the seams above it (1px row seam plus a 3px
+   group gap, with margin). The overlap lands on the same line, so it is invisible. */
+#table-container td.data-cell.risk-column::after {
+  top: -6px;
+}
+
+#table-container tbody tr:last-child td.data-cell.risk-column::after {
+  border-bottom: var(--risk-w) solid var(--risk);
+}
+
+/* The frame never fades. Hervorheben, a pinned selection and live search fade a
+   cell with opacity, which would fade its border too. These cells stay at full
+   opacity instead and fade their fill: the same mix of colour and surface that
+   opacity gives. --dim is set by a copy of each fade rule (same selector plus
+   .risk-column, so the same rule wins as for opacity: opacity does not stack). */
+#table-container td.data-cell.risk-column {
+  opacity: 1;
+  background-color: color-mix(
+    in srgb,
+    var(--cell-color) calc(var(--dim, 1) * 100%),
+    var(--surface)
+  );
+}
+
+#table-container td.data-cell.risk-column.sensitivity-high {
+  --cell-color: var(--sens-high);
+}
+
+#table-container td.data-cell.risk-column.sensitivity-medium {
+  --cell-color: var(--sens-medium);
+}
+
+#table-container td.data-cell.risk-column.sensitivity-low {
+  --cell-color: var(--sens-low);
+}
+
+#table-container td.data-cell.risk-column.sensitivity-unknown {
+  --cell-color: var(--sens-unknown);
+}
+
+table.spotlight tbody tr:not(.is-recommended) td.data-cell.risk-column {
+  --dim: var(--dim-spotlight);
+}
+
+table.is-pinned
+  tbody
+  td.data-cell.risk-column:not(.highlighted-row):not(.highlighted-column) {
+  --dim: var(--dim-pinned);
+}
+
+/* As in the rules above: the pinned row / column is not faded by Hervorheben,
+   and a hovered cell is not faded at all. */
+table.is-pinned tbody tr td.data-cell.risk-column.highlighted-row,
+table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
+  --dim: 1;
+}
+
+#table-container td.data-cell.risk-column.search-dim {
+  --dim: var(--dim-search);
+}
+
+#table-container tbody tr td.data-cell.risk-column.data-cell-hover {
+  --dim: 1;
+}
+
+#table-container th.risk-column .bacterium-label {
+  color: var(--risk);
+  font-weight: var(--fw-bold);
+}
+
+/* Footer marker instead of a number: label line like HÄUFIGKEIT, then a short note */
+#table-container td.prevalence-cell.risk-column {
+  padding-right: 2px;
+  padding-left: 2px;
+  color: var(--risk);
+  white-space: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* The box is the container the width queries below look at */
+.risk-box {
+  container-type: inline-size;
+}
+
+.risk-marker,
+.risk-note {
+  display: block;
+}
+
+.risk-marker {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.risk-note {
+  font-size: var(--fs-s);
+  line-height: 14px;
+  text-wrap: balance;
+}
+
+/* A narrow column (small windows) cannot hold the note: drop it first, then
+   set the label in lower case, then drop the label. The frame alone still marks
+   the column, and the footer never shows its old number. */
+@container (max-width: 59px) {
+  .risk-note {
+    display: none;
+  }
+}
+
+@container (max-width: 47px) {
+  .risk-marker {
+    font-size: 11px;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+}
+
+@container (max-width: 31px) {
+  .risk-marker {
+    display: none;
+  }
+}
+
+/* Reserve the marker's height so the matrix does not re-zoom when it appears:
+   24px gap + label line + four note lines + bottom padding */
+#table-container table.has-risk-marker tfoot td {
+  height: 102px;
 }
 
 /* ------------------------------- 8 Therapy panel ------------------------- */

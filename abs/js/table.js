@@ -7,6 +7,45 @@ function formatPrevalence(rawValue) {
   return Math.round(absolutePercentage) + "%";
 }
 
+// Fills one footer cell: the prevalence label, or the marker of the emphasised column.
+function fillPrevalenceCell(cell, bacterium) {
+  const emphasis = getActiveEmphasis();
+  const marked = !!emphasis && emphasis.bacterium === bacterium;
+  cell.classed("risk-column", marked).text("");
+  if (marked) {
+    const box = cell.append("div").attr("class", "risk-box");
+    box.append("span").attr("class", "risk-marker").text(emphasis.marker);
+    box.append("span").attr("class", "risk-note").text(emphasis.note);
+  } else {
+    cell.text(
+      prevalenceDisplayData[bacterium] ??
+        formatPrevalence(diseasePrevalenceData[bacterium]),
+    );
+  }
+}
+
+// Frames the emphasised column and swaps its footer label. Safe to run on every
+// state change: it only toggles classes and rewrites the footer cells.
+function applyColumnEmphasis() {
+  const table = document.querySelector("#table-container table");
+  if (!table) return;
+  const emphasis = getActiveEmphasis();
+  const marked = emphasis ? emphasis.bacterium : null;
+
+  Object.entries(bacteriumHeaderCells).forEach(([name, header]) => {
+    header.classed("risk-column", name === marked);
+  });
+  Object.entries(dataCellsByBacterium).forEach(([name, entries]) => {
+    entries.forEach((entry) => entry.cell.classed("risk-column", name === marked));
+  });
+  d3.select(table)
+    .selectAll("td.prevalence-cell")
+    .each(function () {
+      const cell = d3.select(this);
+      fillPrevalenceCell(cell, cell.attr("data-bacterium"));
+    });
+}
+
 // True when the diagnosis view has real prevalence values to encode.
 function hasPrevalenceView() {
   const total = globalBacteriaList.reduce(
@@ -145,7 +184,10 @@ function createTable() {
   const showPrevalence = hasPrevalenceView();
 
   // --- 4. BUILD TABLE --- (column widths are set by fitTable)
-  const table = container.append("table").classed("compact", compact);
+  const table = container
+    .append("table")
+    .classed("compact", compact)
+    .classed("has-risk-marker", showPrevalence && diseaseHasEmphasis());
 
   const colgroup = table.append("colgroup");
   if (!compact) colgroup.append("col").attr("class", "group-col");
@@ -291,13 +333,11 @@ function createTable() {
     prevalenceLabel.append("span").attr("class", "prevalence-approx").text("(ca.)");
 
     bacteriaGroupsOrdered.forEach((bacteriumData) => {
-      prevalenceRow
+      const cell = prevalenceRow
         .append("td")
         .attr("class", "prevalence-cell")
-        .text(
-          prevalenceDisplayData[bacteriumData.name] ??
-            formatPrevalence(diseasePrevalenceData[bacteriumData.name]),
-        );
+        .attr("data-bacterium", bacteriumData.name);
+      fillPrevalenceCell(cell, bacteriumData.name);
     });
   }
 

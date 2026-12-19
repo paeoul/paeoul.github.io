@@ -97,6 +97,7 @@ function selectSeverity(level) {
   selectedVariant = "default";
   syncSeveritySelection();
   refreshRecommendations();
+  fitTable();
   if (selectedSeverityLevel) unfoldSidebar();
 }
 
@@ -108,6 +109,7 @@ function selectVariant(key) {
   selectedVariant = key;
   syncSeveritySelection();
   refreshRecommendations();
+  fitTable();
   unfoldSidebar();
 }
 
@@ -127,6 +129,24 @@ function isVariantPressed(option) {
   return option.level === selectedSeverityLevel && option.key === selectedVariant;
 }
 
+// The column the pressed option singles out (see "emphasis" in disease_config.json),
+// or null. Shared by the column widths and the frame / footer marker.
+function getActiveEmphasis() {
+  if (!selectedSeverityLevel || !hasPrevalenceView()) return null;
+  const option = (severityVariants[selectedSeverityLevel] || []).find(
+    (variant) => variant.key === selectedVariant,
+  );
+  const emphasis = option && option.emphasis;
+  return emphasis && bacteriumHeaderCells[emphasis.bacterium] ? emphasis : null;
+}
+
+// True when the open disease has any option with an emphasis (reserves the footer height).
+function diseaseHasEmphasis() {
+  return Object.values(severityVariants).some((variants) =>
+    variants.some((variant) => variant.emphasis),
+  );
+}
+
 // Replays the reveal; the forced reflow lets the same animation start again.
 function unfoldSidebar() {
   const content = document.getElementById("sidebar-main");
@@ -138,6 +158,7 @@ function unfoldSidebar() {
 // One entry point after any change of severity, allergy or table content.
 function refreshRecommendations() {
   updateRecommendationsHighlighting();
+  applyColumnEmphasis();
   updateRightSidebar(selectedSeverityLevel);
   applySpotlight();
   renderFocus(); // a pinned β-lactam gains or loses its partner row
