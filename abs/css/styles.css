@@ -1317,10 +1317,13 @@ tr.group-row span {
   --tier: var(--rx-tertiary);
 }
 
-/* Tint is mixed with white, not transparent: the column is sticky */
+/* Tint is mixed with white, not transparent: the column is sticky.
+   A required combination partner gets the full ★ look; an optional one (±)
+   only carries its badge. */
 #table-container
   td:is(
     .primary-recommendation,
+    .addon-required,
     .secondary-recommendation,
     .tertiary-recommendation
   ) {
@@ -1358,7 +1361,7 @@ tr.group-row span {
   content: "A2";
 }
 
-/* Combination partner of the primary tier: "+" required, "±" optional */
+/* Combination partner of the primary tier: "+" required (full green mark), "±" optional */
 .addon-required .ab-inner::after {
   content: "+";
 }
@@ -1405,6 +1408,7 @@ th.bacterium-name-hover {
 #table-container
   td:is(
     .primary-recommendation,
+    .addon-required,
     .secondary-recommendation,
     .tertiary-recommendation
   ).antibiotic-name-hover {

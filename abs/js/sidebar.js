@@ -424,12 +424,21 @@ function bindTherapyPanel() {
     .addEventListener("scroll", closeDoseChipPopup, { passive: true });
   window.addEventListener("resize", closeDoseChipPopup);
 
-  // A click on empty sidebar space releases the pin; controls keep it.
-  ["left-sidebar", "right-sidebar"].forEach((id) => {
-    document.getElementById(id).addEventListener("click", (event) => {
-      if (!event.target.closest("button, a, input, label")) clearPin();
-    });
-  });
+  // A click anywhere outside the pin's own field releases it: the matrix (it
+  // manages its pin itself), the dose popup and the pinned row with its Dosis
+  // chip stay. Capture phase, so the pin ends before the click's own handler
+  // runs and can set a new one (another drug, a search result).
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (!pinnedFocus) return;
+      if (event.target.closest("#table-container, #antibiotic-tooltip, .rx-item.is-pinned")) {
+        return;
+      }
+      clearPin();
+    },
+    true,
+  );
 }
 
 function showAntibioticInMatrix(antibiotic) {
