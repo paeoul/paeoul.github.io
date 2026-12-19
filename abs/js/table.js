@@ -1,5 +1,12 @@
 // ABS – matrix rendering and matrix / allergy-toggle events.
 
+// Shorter column-header text so the label does not wrap. Display only: data
+// keys, search and the pathogen names elsewhere keep the full name.
+const bacteriumHeaderLabels = {
+  "Methicillinsensibler Staph. aureus (MSSA)": "Staph. aureus (MSSA)",
+  "Methicillinresistenter Staph. aureus (MRSA)": "Staph. aureus (MRSA)",
+};
+
 function formatPrevalence(rawValue) {
   const absolutePercentage = (rawValue || 0) * 100;
   if (absolutePercentage === 0) return "-";
@@ -242,7 +249,7 @@ function createTable() {
     })
     .append("span")
     .attr("class", "bacterium-label")
-    .text((d) => d.name);
+    .text((d) => bacteriumHeaderLabels[d.name] || d.name);
 
   // TBODY
   const tbody = table.append("tbody");
