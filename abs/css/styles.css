@@ -86,6 +86,12 @@
   box-sizing: border-box;
 }
 
+/* Thin, quiet scrollbars: a soft thumb on no track */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 40%, transparent) transparent;
+}
+
 body {
   margin: 0;
   font-family: var(--font);
@@ -96,6 +102,8 @@ body {
   height: 100dvh;
   overflow: hidden;
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
@@ -147,7 +155,7 @@ button,
 }
 
 :focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -237,11 +245,6 @@ kbd {
 #logo-img {
   width: 104px;
   height: auto;
-  transition: transform 0.2s;
-}
-
-#logo-img:hover {
-  transform: scale(1.04);
 }
 
 /* The title is the diagnosis switcher; it shortens with an ellipsis, never hides */
@@ -385,7 +388,7 @@ kbd {
 }
 
 .diagnosis-option:focus-visible {
-  outline-offset: -3px;
+  outline-offset: -2px;
 }
 
 .diagnosis-option[aria-selected="true"] {
@@ -528,18 +531,13 @@ kbd {
   hyphens: auto;
   transition:
     border-color 0.15s,
-    background-color 0.15s,
-    transform 0.1s;
+    background-color 0.15s;
 }
 
 /* Hover stays white, so it never looks selected */
 .severity-button:hover {
   border-color: #b9c3d3;
   color: var(--ink);
-}
-
-.severity-button:active {
-  transform: scale(0.98);
 }
 
 /* Same weight as unpressed: labels never re-wrap on click */
@@ -705,8 +703,8 @@ kbd {
 }
 
 .three-way-toggle input[type="radio"]:focus-visible + label {
-  outline: 3px solid var(--brand);
-  outline-offset: -3px;
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
 }
 
 /* Allergy toggles: shown once a patient group is selected */
@@ -794,7 +792,7 @@ kbd {
 }
 
 .toggle-switch input:focus-visible + .toggle-slider {
-  outline: 3px solid var(--brand);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -1919,8 +1917,8 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
 }
 
 .rx-pin:focus-visible::after {
-  outline: 3px solid var(--brand);
-  outline-offset: -3px;
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
 }
 
 .rx-item:hover:not(.is-disabled) .rx-name,
@@ -2118,7 +2116,7 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
   color: var(--ink);
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
 }
 
 .disclaimer-title::before {
@@ -2165,7 +2163,7 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
   z-index: 900;
   max-width: min(420px, calc(100vw - 16px));
   padding: var(--s3) var(--s4);
-  border: 1px solid var(--navy);
+  border: 1px solid var(--line);
   background: var(--surface);
   box-shadow: var(--shadow-pop);
   font-size: var(--fs-l);
@@ -2183,8 +2181,8 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
   left: var(--arrow-left, 50%);
   width: 12px;
   height: 12px;
-  border-top: 1px solid var(--navy);
-  border-left: 1px solid var(--navy);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
   background: var(--surface);
   transform: translateX(-50%) rotate(45deg);
 }
