@@ -1746,7 +1746,7 @@ table.is-pinned tbody tr td.data-cell.risk-column.highlighted-column {
 .right-sidebar-content {
   margin-bottom: var(--rx-space-group);
   color: var(--muted);
-  font-size: var(--fs-m);
+  font-size: 14px; /* the one reading text: a step above --fs-m */
   line-height: 1.6;
   overflow-wrap: break-word;
 }
